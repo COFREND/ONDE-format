@@ -42,13 +42,7 @@ related to analysis, reporting…).
   the migration from MFMC to ONDE, a compatibility with MFMC 2.0 specification
   has been added to the present specification.
 
-- The format aims at finding the best compromise between two approaches: a very generic one with
-  essentially raw geometric descriptions and a NDT oriented one with a representation of the objects familiar to the
-  engineers. Considering that the transformation from NDT objects to the generic representation was straightforward, it
-  was decided to systematically keep the generic representation and to allow to complement this representation with
-  optional fields describing the objects in order to facilitate advanced analysis and visualisation. This approach was
-  essentially adopted for three objects, namely the probe, the
-  trajectory and the setup of the electronic laws.
+SI units are used.
 
 - From an HDF5 structure perspective, architecture (flat or hierarchical) is not imposed. The relations between HDF5
   groups are translated into HDF5 references. The location of the HDF5 groups in the file is left open to the discretion
@@ -58,9 +52,12 @@ related to analysis, reporting…).
   In order to allow the proposed file format to coexist with other hdf5 file formats, the raw data (arrays of signals or
   array of images which typically represents the vast majority of the file weight) can be anywhere
   in the file structure.
+The eddy current values themselves are agnostic in terms of units. All operations on eddy current data are supposing binary unit. Ex : add an offset will be done with offset specified in bits.
 
-- All quantities are defined with SI units. Units are therefore expressed in meters, kilograms,
-  seconds. However, degrees are used instead of radians.
+Three states are defined: Mandatory, Optional and Implicit (implicit means that value can be derived from other mandatory data). For implicit field, one reasonable rule to make such derivation is given either in the description column or in the notes subsection following each table. 
+
+Data types will be converted to HDF5 classes, the data will be given one of the three states above and be defined as Dataset or Attribute.
+
 
 - The formal Single Source of Truth for the data model is defined via YAML files, which are compiled to generate this
   documentation. A unified CSV export is also provided (see [ONDE_fields.csv](ONDE_fields.csv)). This CSV file is
@@ -69,43 +66,19 @@ related to analysis, reporting…).
 
 ## Tables legend
 
-In the following sections, the data structure is described by blocks presented in tables.
+Hereafter, when pointing to ultrasonic HDF5 file format, we refer to specification document xxxx [yyy].
 
-Hereafter, when pointing to ECUF and MFMC, we refer to MFMC specification document 2.0.0b[^1] and ECUF 1.0[^2].
 
 **Variables used in structure definition:**
 
-Definitions (derived from MFMC 2.0.0b specification)
+Definitions 
 
-- Ultrasonic Element -- an ultrasonic transduction device that can be excited through an electric signal externally
-  driven and/or that can reversely convert ultrasound into a signal
-- Ultrasonic Probe -- a collection of ultrasonic elements that are assembled together so that their relative positions
-  and orientations are fixed during the acquisition process -- note that probes that possess the ability to adapt to the
-  surface during the acquisition are not handled in this version of the specification
-- Specimen -- object which is the subject of the inspection
-- Frame -- position and orientation of a given object related to an acquisition
-- Probe Element Combination (PEC) -- the system used within an MFMC structure to identify a specific element in a
-  specific probe, comprising an HDF5 reference to the probe group and the index of an element in that probe;
-- Focal law -- a set of instructions that specify how one or more PECs are used together;
-- Transmit focal law -- a focal law relating to transmission of ultrasound from one or more PECs;
-- Receive focal law -- a focal law relating to reception of ultrasound from one or more PECs;
-- A-Scan -- a time-domain, ultrasonic signal (comprising amplitude measurements regularly sampled in time at a specified
-  sampling frequency) that is recorded for a combination of transmit focal law and receive focal law; this can be used
-  to represent both summed signals and elementary channels
-- DataFrame -- a collection of coherent data obtained for a particular triggering event consisting of one of the
-  following:
-    - A-scans obtained using different transmit and receive focal laws for each A-scan;
-    - Reconstructed images corresponding to specific reconstruction zones
-    - Scalar data (peak-related or corresponding to particular post-treatments)
-- Dataset -- a collection of dataframes in which all acquisition parameters are fixed from one dataframe to another;
-- Ultrasonic time -- timescale over which an individual ultrasonic A-scan is recorded, which is assumed to be
-  instantaneous compared to timescale associated with mechanical movement of probes;
-- Propagation line -- string of connected segments representing the ultrasonic propagation for a given focal law;
-- Trajectory -- set of frames representing the different position of a device;
-- Acquisition grid -- particular trajectory corresponding to a cartesian grid located at the surface of a plane or
-  cylindrical component;
-- Image zone -- 2D or 3D regular cartesian grid used to define the reconstruction points creating the images during a
-  TFM or PWI-like acquisition;
+- ET data point : a demodulated complex number (operating point) obtained at one frequency.
+-	Probe
+-	Sensor group : collection of sensors (topology) which gives coherent data 
+-	Dataset : a collection of coherent data obtained at a particular probe position consisting of at least one of the following:
+     - Demodulated data obtained using different emitters and receivers combination for each excitation frequency; 
+     - Encoder data and/or temporal data and/or rotation synchronization
 
 | **Variable**  | **Description**                                                         |
 |---------------|-------------------------------------------------------------------------|
@@ -126,7 +99,9 @@ Definitions (derived from MFMC 2.0.0b specification)
 | N_V\<m\>      | Number of acquisition positions in the V direction for the m-th dataset |
 | N_bytes       | Number of bytes                                                         |
 
-Note: N_DF\<m\> = N_U\<m\> x N_V\<m\>
+
+
+Note : if N_U and N_V are defined (grid-like acquisition), N_DF\<m\> = N_U\<m\> x N_V\<m\>
 
 ## Data Model
 
@@ -201,11 +176,11 @@ describe summed signals or elementary channels data. For Cscan block, it is poss
 elementary channels. A link to the setup can be specified: it is attached to the raw data if it is available, to the
 post-processed data (Cscan or Tscan) otherwise.
 
-The setup description is organized in two blocks defining the ultrasonic setup and the geometric setup. In the
-ultrasonic setup we find the description of the electronic settings, with blocks describing the emitter and receive laws
-and the phased array setup for acquisition with multielement transducers.
+The setup description is organized in two blocks defining the eddy current setup and the geometric setup. In the
+eddy current setup we find the description of the electronic settings, with blocks describing the reference to an array
+of sensors (sensor group).
 
-The geometric setup contains the dynamic description of the scene: inspected component, probes and acquisition
+The geometric setup contains the dynamic description of the scene : inspected component, probes and acquisition
 trajectories. It is possible to define different trajectories for different probes or to have probes sharing the same
 trajectory, offsets retrieving the set of different probe positions from the trajectory.
 
@@ -218,13 +193,11 @@ described above.
 
 ### Entry points for navigating files in the UT implementation
 
-The blocks defined in the general structure are implemented as HDF5 groups, the
-name of which is free but which have a mandatory 'ONDE:TYPE' attribute that
-defines their nature. The entry points are the xxx_DATASET_yyy groups (namely
-groups that have as a ONDE:TYPE attribute ONDE_DATASET_UT_ASCAN,
-ONDE_DATASET_UT_TSCAN or ONDE_DATASET_UT_CSCAN)
+The blocks defined in the general structure are implemented as HDF5 groups, the name of which is free but which have a
+mandatory 'ONDE:TYPE' attribute that defines their nature. The entry points are the Dataset groups (namely groups that have as a ONDE:TYPE attribute
+ ONDE_DATASET_ET_CSCAN or ONDE_DATASET_ET_RAW) 
 
-When discovering the content of a given file, the following procedure must therefore be applied:
+When discovering the content of a given file, the following procedure must therefore be applied :
 
 - Read the 'ONDE:FILETYPE' and 'ONDE:VERSION' attributes at root level and verify the compatibility of the version
   number with the
@@ -246,7 +219,7 @@ When discovering the content of a given file, the following procedure must there
 
 Figure 2 displays the different frames and convention involved in the positioning systems. The PCF (Probe Coordinate
 Frame) is the frame that is related to a specific probe or set of probes. It can be arbitrarily chosen to be centered
-along the piezoelectric cell, the index point, the carrier system, the Probe Center Separation for TOFD systems, etc.
+along one of the sensor center, the index point, the carrier system etc...
 Through a rigid-body offset, it is related to the Trajectory Frame (TF), which for a given position is defined in
 relation to the Reference Frame. The list of these positions are defined in an Acquisition Trajectory block.
 
@@ -264,24 +237,23 @@ ambiguity (as opposed to Euler angles which require defining an ordering of the 
 The Wikipedia pages related to quaternion and rotation matrices provide formulae for the transition from the quaternion
 shape to rotation matrices and the reverse operation: <https://en.wikipedia.org/wiki/Rotation_matrix#Quaternion>.
 
-Throughout the document, a frame is provided for the following objects:
+Throughout the document, a frame is provided for the following objects :
 
 - The specimen frame,
 - The trajectory frames (a frame for each position in the trajectory)
 - The probe coordinate frames
-- The elements
-- The TFM Zones
+- The sensors groups
 - The index points
 
 The diagram displayed in Figure 3 defines the hierarchy between these frames:
 
-![Hierarchy of the frames used for the geometric representation of the objects](../images/media/frames_hierarchy.png "Figure 3")
+![Hierarchy of the frames used for the geometric representation of the objects](../images/media/frames_hierarchy.svg "Figure 3")
 
 *Figure 3: Hierarchy of the frames used for the geometric representation of the objects*
 
 ### 2D Frames
 
-In order to refer to frames on unfolded 2D surfaces, we introduce the following transformation: the transformation
+In order to refer to frames on unfolded 2D surfaces, we introduce the following transformation : the transformation
 between frame (O,u,v) and (O',u',v') is expressed in the (O,a,b) frame by the (∆a,∆b,α) triplet.
 
 ![Definition of the (∆a,∆b,α) triplet defining transformation between two 2D frames](../images/media/2d_frames_transformation.png "Figure 4")
