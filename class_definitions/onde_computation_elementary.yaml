@@ -7,6 +7,14 @@ description: |-
     A class to describe and inform elementary data signal process
 
 fields:
+  LABEL:
+    full_name: ONDE_COMPUTATION_ELEMENTARY:LABEL
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: A human-readable label for the computation.
+    description: ''
+    dimensions: '1'
   COMPUTATION:
     full_name: ONDE_COMPUTATION_ELEMENTARY:COMPUTATION
     required: false

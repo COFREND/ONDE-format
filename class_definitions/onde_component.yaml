@@ -92,12 +92,13 @@ description: |-
     *[Figure 11](onde_component.md): Convention for the positioning of the visualization CAD in a cylindrical component*
 fields:
   LABEL:
-    full_name: ONDE:LABEL
+    full_name: ONDE_COMPONENT:LABEL
     required: false
     storage: attribute
     hdf5_type: H5T_STRING
     short_description: A human-readable label or name for the component.
     description: ''
+    dimensions: '1'
   TYPE_TAGS:
     full_name: ONDE:TYPE_TAGS
     required: true

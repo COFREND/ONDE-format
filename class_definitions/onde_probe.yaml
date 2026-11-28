@@ -7,7 +7,7 @@ description: |-
 
 fields:
   LABEL:
-    full_name: ONDE:LABEL
+    full_name: ONDE_PROBE:LABEL
     required: false
     storage: attribute
     hdf5_type: H5T_STRING

@@ -70,7 +70,7 @@ description: |-
     available, the missing one should be replaced by a NaN).
 fields:
   LABEL:
-    full_name: ONDE:LABEL
+    full_name: ONDE_WEDGE:LABEL
     required: false
     storage: attribute
     hdf5_type: H5T_STRING
