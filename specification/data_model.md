@@ -23,11 +23,16 @@ The linkage between ONDE objects can be represented in the form of a graph of in
 
 ### File type
 The extension of the HDF5 file is ".onde" (for Open Non Destructive Evaluation format).
-The HDF5 root group must contain an attribute called `ONDE:FILETYPE` and a `ONDE:VERSION` attribute which are described by a "ONDE_MODALITY". The file is identified as an ONDE file because of the `ONDE:FILETYPE` attribute which is given at the root of the structure. The `ONDE:FILETYPE` attribute is a list of strings that is treated as a set of tags indicating how the file should be interpreted or processed (order of multiple tags is not significant). In this version of the specification, only two tags are defined: 'ONDE_DATASET', which indicates that this file should be searched for HDF5 groups representing instances of the ONDE_DATASET class or subclasses as discussed in [the ONDE overview](overview.md); and 'ONDE_UT', which indicates that the file contains one or more UT datasets (instances of ONDE_DATASET_UT or subclasses thereof). The `ONDE:VERSION` attribute is a string that identifies the version number of the present specification.
+The HDF5 root group must contain an attribute called `ONDE:FILETYPE` and a `ONDE:VERSION` attribute which are described by a "ONDE_MODALITY". The file is identified as an ONDE file because of the `ONDE:FILETYPE` attribute which is given at the root of the structure. The `ONDE:FILETYPE` attribute is a list of strings that is treated as a set of tags indicating how the file should be interpreted or processed (order of multiple tags is not significant). Two kinds of tags are defined:
+
+- `'ONDE_DATASET'`, which indicates that this file should be searched for HDF5 groups representing instances of the ONDE_DATASET class or subclasses as discussed in [the ONDE overview](overview.md);
+- one tag per modality, which is the name of the modality (see [Representation of a modality](#representation-of-a-modality-in-the-yaml-schemas)) and indicates that the file contains one or more datasets of this modality. For instance, `'ONDE_UT'` indicates that the file contains UT datasets (instances of ONDE_DATASET_UT or subclasses thereof).
+
+The `ONDE:VERSION` attribute is a string that identifies the version number of the present specification.
 
 ### Representation of a modality in the YAML schemas
 
-A modality describes an NDE technique supported by the ONDE format (for instance ultrasonic testing, `ONDE_UT`).
+A modality describes an NDE technique supported by the ONDE format (for instance ultrasonic testing, `ONDE_UT`, or eddy current testing, `ONDE_ET`).
 A modality is not a class: it is not instantiated as an HDF5 group and has no `ONDE:TYPE` attribute. It plays two roles:
 
 - it defines the **top-level fields** of an ONDE file of this modality, i.e. the attributes and datasets located in the
@@ -80,7 +85,7 @@ fields:
 The root group of an HDF5 file of this modality will contain an attribute `ONDE:FILETYPE` including
 `"ONDE_DATASET"` and `"ONDE_MYMODALITY"`, and an attribute `ONDE:VERSION`.
 
-The symbolic dimensions specific to a modality (for instance `N_Elem<p>` for UT) are defined in the
+The symbolic dimensions specific to a modality (for instance `N_Elem<p>` for UT or `N_SENSOR<g>` for ET) are defined in the
 [ONDE overview](overview.md), and can be used in the `dimensions` property of the fields of the classes of relevance.
 
 

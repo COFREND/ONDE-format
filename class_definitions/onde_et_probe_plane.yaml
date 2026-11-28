@@ -1,0 +1,37 @@
+onde_class: ONDE_ET_PROBE_PLANE
+inherits:
+- ONDE_ET_PROBE
+accessories: {}
+description: |
+
+  ### Probes description in a planar referential
+  
+  
+  The intent of this class is to allow the description of a probe in a 2D planar referential.
+  
+  
+
+
+
+fields:
+  BOX_LENGTH:
+    full_name: ONDE_ET_PROBE_PLANE:BOX_LENGTH
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: Dimension of the encapsulating box in the sweeping direction
+    dimensions: '1'
+  BOX_WIDTH:
+    full_name: ONDE_ET_PROBE_PLANE:BOX_WIDTH
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: Dimension of the encapsulating box perpendicular to the sweeping direction
+    dimensions: '1'
+  BOX_HEIGHT:
+    full_name: ONDE_ET_PROBE_PLANE:BOX_HEIGHT
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: Dimension of the encapsulating box perpendicular to the surface
+    dimensions: '1'

@@ -1,0 +1,20 @@
+onde_class: ONDE_ET_SENSOR_GROUP_CYLINDRICAL
+inherits:
+  - ONDE_ET_SENSOR_GROUP
+description: ''
+fields:
+  SENSORS_POSITION:
+    full_name: ONDE_ET_SENSOR_GROUP_CYLINDRICAL:SENSORS_POSITION
+    required: true
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: Position of the zone of maximum sensitivity of each sensor in the probe frame.
+    description: 'Cylindrical coordinates (theta, z) of the zone of maximum sensitivity of each sensor in the probe frame, theta being an angle in degrees and z in meters.'
+    dimensions: '[N_SENSOR<g>,2]'
+  COVERAGE:
+    full_name: ONDE_ET_SENSOR_GROUP_CYLINDRICAL:COVERAGE
+    required: true
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    description: 'Extent of the sensitive zone of each sensor, expressed in the cylindrical frame of the probe.'
+    dimensions: '[N_SENSOR<g>,6]'

@@ -21,6 +21,7 @@ expected_classes:
   - ONDE_2DCAD
   - ONDE_3DCAD
   - ONDE_WELD
+  - ONDE_MATERIAL_UT
   - ONDE_PROBE
   - ONDE_UT_PROBE
   - ONDE_UT_ELEMENTS
@@ -70,4 +71,4 @@ fields:
     short_description: 'Specifies the version of the ONDE UT specification that this file conforms to.'
     description: ''
     dimensions: '1'
-    allowed_values: '"0.9.1"'
+    allowed_values: '"0.9.2"'

@@ -1,0 +1,18 @@
+onde_class: ONDE_COMPUTATION_ELEMENTARY_INIT
+inherits:
+  - ONDE_COMPUTATION_ELEMENTARY
+description: |-
+
+    ## Elementary computation initiation
+
+    A class to denote the first process. Links data with elementary computation processes
+
+
+fields:
+  DATA:
+    full_name: ONDE_COMPUTATION_ELEMENTARY_INIT:DATA
+    required: false
+    storage: dataset
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_DATASET>
+    description: 'A link to the initial data'
+    dimensions: '[1]'

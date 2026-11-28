@@ -1,4 +1,3 @@
-.ideabuild/
 build/
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -74,3 +73,9 @@ venv.bak/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Brouillons de spécification (hors git)
+drafts/
+
+# Logs de génération de la doc
+generate_docs.log

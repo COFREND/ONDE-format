@@ -1,0 +1,25 @@
+onde_class: ONDE_ET_PROBE_TUBE
+inherits:
+- ONDE_ET_PROBE
+accessories: {}
+description: |
+
+  ### Probes for tubes
+  
+  The intent of this class is to allow the description of a probe in a 2D cylindrical referential.
+
+fields:
+  DIAMETER:
+    full_name: ONDE_ET_PROBE_TUBE:DIAMETER
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: Diameter of the tube probe, in meters.
+    dimensions: '1'
+  LENGTH:
+    full_name: ONDE_ET_PROBE_TUBE:LENGTH
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: Length of the tube probe, in meters.
+    dimensions: '1'

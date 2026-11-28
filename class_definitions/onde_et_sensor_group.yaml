@@ -1,0 +1,113 @@
+onde_class: ONDE_ET_SENSOR_GROUP
+inherits: []
+accessories: {}
+description: |
+
+  ### Sensor group
+
+  A sensor group is a collection of sensors of the same probe sharing a common topology. The topology, and therefore
+  the frame in which the sensors are positioned, is given by the subclass:
+   * ONDE_ET_SENSOR_GROUP_PLANE: Cartesian frame, used with planar probes;
+   * ONDE_ET_SENSOR_GROUP_CYLINDRICAL: cylindrical frame, used with tube probes;
+   * ONDE_ET_SENSOR_GROUP_RANDOM: 3D frame, the position of each sensor being given by an offset and a quaternion.
+
+  As for the probe, the intent is not to track the detailed deformation of the probe and of each sensor.
+
+  #### What a sensor is
+
+  A sensor is an abstraction of a measurement channel, not a physical coil:
+
+   * a sensor is the source of one signal at a given frequency (one row of the data of the acquisition group, see
+     ONDE_DATASET_ET_RAW);
+   * a sensor can be made of one coil (absolute measurement) or of several coils combined by the instrument (for
+     instance two coils in opposition for a differential measurement). The coils themselves are not described;
+   * the position of a sensor (SENSORS_POSITION) is the position of its zone of maximum sensitivity, not the
+     position of its coil(s). Its coverage (COVERAGE) is the extent of its sensitive zone;
+   * all the sensors of a sensor group are measured in the same way. The same coils can therefore be used by
+     several sensor groups.
+
+  *Example*: a differential bobbin probe with two coils, used both in absolute and in differential modes, has two
+  sensor groups:
+
+   * an absolute sensor group with two sensors, one per coil, each positioned at the center of its coil;
+   * a differential sensor group with one sensor, positioned midway between the two coils (where the differential
+     signal is maximum), its coverage spanning the two coils.
+
+  Each sensor group is used by its own acquisition groups (one per frequency).
+
+fields:
+  LABEL:
+    full_name: ONDE_ET_SENSOR_GROUP:LABEL
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    description: 'A name that describes the sensor group'
+    dimensions: '1'
+  SENSOR_NUMBER:
+    full_name: ONDE_ET_SENSOR_GROUP:SENSOR_NUMBER
+    required: true
+    storage: attribute
+    hdf5_type: H5T_INTEGER
+    short_description: Number of sensors of the sensor group (N_SENSOR<g>).
+    description: |-
+      Number of sensors of the sensor group. It defines N_SENSOR<g>: every [N_SENSOR<g>] array of the sensor group,
+      of the acquisition groups that use it and of their datasets has this size (in particular SENSORS_POSITION).
+    dimensions: '1'
+    min_value: '1'
+  DEAD_ELEMENT:
+    full_name: ONDE_ET_SENSOR_GROUP:DEAD_ELEMENT
+    required: false
+    storage: dataset
+    hdf5_type: H5T_INTEGER
+    short_description: 'Logical flags indicating non-functioning sensors in the sensor group.'
+    description: |-
+      Datafield of logical values used to flag non-functioning sensors in the sensor group. Only two
+      values are allowed: 1 (true) for a non-functioning sensor and 0 (false) for a functioning sensor.
+      If not present, assumption should be that all sensors are performing correctly.
+    dimensions: '[N_SENSOR<g>]'
+    allowed_values: '[0, 1]'
+  CENTRAL_FREQUENCY:
+    full_name: ONDE_ET_SENSOR_GROUP:CENTRAL_FREQUENCY
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    description: Central frequency of each sensor, in Hz.
+    dimensions: '[N_SENSOR<g>]'
+  FREQUENCY_RANGE:
+    full_name: ONDE_ET_SENSOR_GROUP:FREQUENCY_RANGE
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    description: Frequency range of each sensor, given as (minimum, maximum) frequencies, in Hz.
+    dimensions: '[N_SENSOR<g>,2]'
+  SENSOR_POLARITY:
+    full_name: ONDE_ET_SENSOR_GROUP:SENSOR_POLARITY
+    required: false
+    storage: dataset
+    hdf5_type: H5T_INTEGER
+    short_description: 'Sensitivity polarity of each sensor: 1 = majority direction, -1 = inverted.'
+    description: |-
+      Sign of the response of each sensor with respect to the majority of the sensors of the group, used to take
+      into account sensitivity inversions (for instance, in a differential sensor group, a sensor whose coils are
+      combined in the opposite order). Only two values are allowed: 1 for a sensor oriented in the majority
+      direction and -1 for an inverted sensor. If not present, all sensors are assumed to be oriented in the
+      majority direction.
+    dimensions: '[N_SENSOR<g>]'
+    allowed_values: '[-1, 1]'
+  MANUFACTURING_LIFT_OFF:
+    full_name: ONDE_ET_SENSOR_GROUP:MANUFACTURING_LIFT_OFF
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: Lift-off induced by the manufacturing process, for each sensor.
+    description: |
+      Lift-off of the zone of maximum sensitivity of each sensor induced by the manufacturing process, in meters.
+      It is radial for ONDE_ET_SENSOR_GROUP_CYLINDRICAL and along the z axis for ONDE_ET_SENSOR_GROUP_PLANE.
+    dimensions: '[N_SENSOR<g>]'
+  PROBE:
+    full_name: ONDE_ET_SENSOR_GROUP:PROBE
+    required: true
+    storage: attribute
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_ET_PROBE>
+    description: The reference to the probe which contains the sensor group.
+    dimensions: '1'

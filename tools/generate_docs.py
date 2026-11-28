@@ -697,33 +697,49 @@ details.field-details[open] > summary {
     # Copy overview.md to docs/index.md
     overview_src = 'specification/overview.md'
     if os.path.isfile(overview_src):
-        # Generate master diagram
-        master_lines = []
-        unique_classes = set()
-        for cls_name, cls_obj in sorted(parsed_classes.items()):
-            unique_classes.add(cls_name)
-            for parent in cls_obj.inherits:
-                master_lines.append(f"  {parent} <|-- {cls_name}")
-                unique_classes.add(parent)
-            for fname, field in cls_obj.fields.items():
-                refs = get_ref_targets(field.hdf5_type)
-                for ref in refs:
-                    if ref in parsed_classes:
-                        master_lines.append(f"  {cls_name} o-- {ref} : {fname}")
-                        unique_classes.add(ref)
-                    
-        for c in sorted(unique_classes):
-            master_lines.append(f'  click {c} href "{get_relative_html_link(None, c)}"')
-            
-        master_mermaid = "classDiagram\n" + "\n".join(master_lines)
-        
+        # Generate master diagram, restricted to the classes of a modality when one is given
+        def build_master_mermaid(allowed=None):
+            master_lines = []
+            unique_classes = set()
+            for cls_name, cls_obj in sorted(parsed_classes.items()):
+                if allowed is not None and cls_name not in allowed: continue
+                unique_classes.add(cls_name)
+                for parent in cls_obj.inherits:
+                    if allowed is not None and parent not in allowed: continue
+                    master_lines.append(f"  {parent} <|-- {cls_name}")
+                    unique_classes.add(parent)
+                for fname, field in cls_obj.fields.items():
+                    refs = get_ref_targets(field.hdf5_type)
+                    for ref in refs:
+                        if ref in parsed_classes and (allowed is None or ref in allowed):
+                            master_lines.append(f"  {cls_name} o-- {ref} : {fname}")
+                            unique_classes.add(ref)
+
+            for c in sorted(unique_classes):
+                master_lines.append(f'  click {c} href "{get_relative_html_link(None, c)}"')
+
+            return "classDiagram\n" + "\n".join(master_lines)
+
+        def replace_diagram_marker(match):
+            mod_name = match.group(1)
+            if mod_name is None:
+                return f"```mermaid\n{build_master_mermaid()}\n```"
+            if mod_name not in parsed_modalities:
+                print(f"Warning: unknown modality '{mod_name}' in AUTO_GENERATED_DATA_MODEL marker")
+                return match.group(0)
+            # Accessory classes are not shown in the diagram
+            accessory_names = {a for c in parsed_classes.values() for a in c.accessories}
+            allowed = set(parsed_modalities[mod_name].expected_classes) - accessory_names
+            return f"```mermaid\n{build_master_mermaid(allowed)}\n```"
+
         with open(overview_src, 'r', encoding='utf-8') as f:
             overview_content = f.read()
-            
+
         overview_content = overview_content.replace('../images/', 'images/')
-        overview_content = overview_content.replace('\\<p\\>', '(p)').replace('\\<m\\>', '(m)').replace('\\<k\\>', '(k)')
-            
-        overview_content = overview_content.replace('<!-- AUTO_GENERATED_DATA_MODEL -->', f"```mermaid\n{master_mermaid}\n```")
+        overview_content = overview_content.replace('\\<p\\>', '(p)').replace('\\<m\\>', '(m)').replace('\\<k\\>', '(k)').replace('\\<g\\>', '(g)')
+
+        # <!-- AUTO_GENERATED_DATA_MODEL --> : all classes ; <!-- AUTO_GENERATED_DATA_MODEL:ONDE_XX --> : classes of modality ONDE_XX
+        overview_content = re.sub(r'<!-- AUTO_GENERATED_DATA_MODEL(?::(\w+))? -->', replace_diagram_marker, overview_content)
         
         with open(os.path.join(docs_dir, 'index.md'), 'w', encoding='utf-8') as f:
             f.write(overview_content)

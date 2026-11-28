@@ -1,0 +1,16 @@
+onde_class: ONDE_COMPUTATION_ELEMENTARY
+inherits:
+  - ONDE_COMPUTATION
+description: |-
+
+    ##Elementary computation
+    A class to describe and inform elementary data signal process
+
+fields:
+  COMPUTATION:
+    full_name: ONDE_COMPUTATION_ELEMENTARY:COMPUTATION
+    required: false
+    storage: dataset
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_COMPUTATION_ELEMENTARY>
+    description: 'A link to the previous process applied to data'
+    dimensions: '[N_Process<m>]'
