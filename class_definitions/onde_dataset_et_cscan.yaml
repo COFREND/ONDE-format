@@ -2,39 +2,47 @@ onde_class: ONDE_DATASET_ET_CSCAN
 inherits:
 - ONDE_DATASET_ET
 description: |+
-   ### CScan datasets
-  
-   The choice of the working group is to represent the eddy current as a set of cscan. The data 
-   themseleves are stored as a complex format. Complex format can be stored as native type of HDFS5, or using the 
-   existing mecanism (compound) to create herited types.
-  
-   DATA contains a vector of references to datasets containing scalar raw data. The size of the data can be either
-   N_DF\\<m\\> x N_Ascan\\<m\\> arrays (for data resulting from analysis of signals or N_DF\\<m\\> arrays for encoder 
-   data or data resulting from Tscan or monoelement scans.
-  
-   **Data description**
-  
-   The DATATYPE field contains a name defining the nature of the data- the name can be either custom 
-   (MY_MATERIAL_PROPERTY for instance) or a standardized name: THICKNESS, TIME_OF_FLIGHT, DEPTH, AMAX.
-   
-   **Data numbering**
-   
-   To be efficient for relatively small amounts of data, as opposed to other blocks, the Cscan block allows for the 
-   handling of several data inside the block. The DATA, DATA_TYPE vectors must have the same length and be ordered
-   coherently.
-   
-   **Data positioning**
-   
-   The Cscan data must be positioned through a trajectory block which is of grid type and is referenced by the 
-   CSCAN_GRID attribute.
-   
-   **Underlying raw data**   
-   
-   UNDERLYING_DATA is used to point to the dataset that corresponds to the originating raw data. 
-   LINKED_DATASET_REFERENCE gives the correspondence between the scalar data and the originating scan. For a A-Scan, the
-   correspondence to the scan is expressed in terms of (dataframe, law). For a 2D Tscan, it will be (dataframe, column),
-   for a 3D Tscan, it will be (dataframe, plane, column).
+  ### Cscan datasets
 
+  Cscan datasets are the entry points for the description of eddy current data that is stored as a map of scalar
+  values over the acquisition positions. Each Cscan dataset corresponds to a single frequency and a single acquisition
+  group: data acquired at several frequencies or with several acquisition groups is stored in as many Cscan datasets.
+  A Cscan dataset is either direct or reconstructed:
+
+   * a direct Cscan gives, as the UT Cscan datasets, one value per probe position and per sensor of the sensor group
+     of the acquisition group. Its grid (CSCAN_GRID) is a grid of probe positions;
+   * a reconstructed Cscan gives one value per cell of a grid of the component surface, obtained by gathering the
+     samples of the sensors that fall in each cell and keeping one of them (see
+     ONDE_COMPUTATION_ELEMENTARY_CSCAN_GRIDDING). Its grid is a grid of positions on the component surface, and its
+     COMPUTATION field references the gridding computation (last step of its processing chain). It is used for
+     rotating probes, which acquire many more samples than the Cscan displays, and for overlapping passes.
+
+  #### Data storage
+
+  Each value of the map is an ET data point, i.e. a demodulated complex number. The data is stored either with the
+  native complex type of HDF5 (H5T_COMPLEX) or as a compound type made of a real part and an imaginary part of a basic
+  type (H5T_FLOAT or H5T_INTEGER). To allow continuity with existing HDF5 formats, the DATA field can be either an HDF5
+  dataset or a reference to a dataset located in another part of the HDF5 structure. The data is always stored in a
+  3-dimensional dataset:
+
+   * direct Cscan: [N_U<m>, N_V<m>, N_SENSOR<g>]; the first two dimensions are the probe positions on the
+     acquisition grid, the third one follows the order of the sensors in the sensor group. For a probe with a single
+     sensor, the third dimension is of size 1;
+   * reconstructed Cscan: [N_U<m>, N_V<m>, 1]; the first two dimensions are the cells of the grid of the component
+     surface, the sensors being merged. A cell without sample is stored as NaN.
+
+  #### Data positioning
+
+  The Cscan data must be positioned through a trajectory block which is of grid type and is referenced by the
+  CSCAN_GRID attribute. For a direct Cscan, as in UT, the grid gives the positions of the probe (N_V<m> = 1 for a 1D
+  acquisition); the position of each sensor on the component is obtained from the position of the probe and from the
+  SENSORS_POSITION of the sensor group. For a reconstructed Cscan, the grid gives the positions of the cells on the
+  component surface.
+
+  #### Underlying raw data
+
+  UNDERLYING_DATA is used to point to the raw dataset (ONDE_DATASET_ET_RAW) from which the Cscan data originates, when
+  it is recorded.
 
 fields:
   DATA:
@@ -42,37 +50,35 @@ fields:
     required: true
     storage: A or D
     hdf5_type: H5T_STD_REF_OBJ<data> or H5T_COMPLEX or H5T_COMPOUND
-    short_description: Reference to an array containing the Cscan data or array containing the CScan data.
+    short_description: Reference to an array containing the Cscan data or array containing the Cscan data.
     description: |-
-      The field contains either an array containing the CScan data (2D hdf5 dataset) or a reference to this array (hdf5 reference stored as an attribute).
-      Dimensions of this array are [N_U<m>, N_V<m>, N_A<m>], N_A<m> being the number of scans at each point. 
-      In the case of monoelement scans, the third dimension is therefore of size 1.
-    dimensions: '[N_U<m>,N_V<m>,N_A<m>]'
+      The field contains either an array containing the Cscan data (3D HDF5 dataset) or a reference to this array (HDF5
+      reference stored as an attribute). The ET data points are stored either with the native complex type of HDF5
+      (H5T_COMPLEX) or as a compound type made of a real part and an imaginary part of a basic type (H5T_FLOAT or
+      H5T_INTEGER).
+      Dimensions of this array are [N_U<m>, N_V<m>, N_SENSOR<g>] for a direct Cscan (one value per probe position and
+      per sensor of the sensor group of the acquisition group) and [N_U<m>, N_V<m>, 1] for a reconstructed Cscan (one
+      value per cell of the grid of the component surface). A Cscan dataset corresponds to a single frequency and a
+      single acquisition group.
+    dimensions: '[N_U<m>,N_V<m>,N_SENSOR<g>] or [N_U<m>,N_V<m>,1]'
   UNDERLYING_DATA:
     full_name: ONDE_DATASET_ET_CSCAN:UNDERLYING_DATA
     required: false
     storage: attribute
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_ET_RAW>
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_DATASET_ET_RAW>
     short_description: A reference to the dataset containing the originating underlying raw data.
-    description: reference to the dataset containing the underlying data
-    dimensions: '1'
-  UNDERLYING_DATA_REFERENCE:
-    full_name: ONDE_DATASET_ET_CSCAN:UNDERLYING_DATA_REFERENCE
-    required: true
-    storage: dataset
-    hdf5_type: H5T_INTEGER
-    short_description: A mapping that provides the correspondence between the C-scan scalar data and its originating scan.
     description: |-
-      Correspondancy between the C-Scan scalar data and the scan originating.
-      For a A-Scan, the scan is expressed in terms of (dataframe, law). For a 2D
-      Tscan, it will be (dataframe, column), for a 3D Tscan, it will be
-      (dataframe, plane, column)
-    dimensions: '[N_U<m>,N_V<m>,2] or [N_U<m>,N_V<m>,3]'
+      HDF5 reference to the raw dataset (ONDE_DATASET_ET_RAW) from which the Cscan data originates. This field is
+      omitted when the underlying raw data is not recorded.
+    dimensions: '1'
   CSCAN_GRID:
     full_name: ONDE_DATASET_ET_CSCAN:CSCAN_GRID
     required: true
     storage: attribute
     hdf5_type: H5T_STD_REF_OBJ<ONDE_ACQUISITION_GRID>
-    short_description: A reference to a grid-type trajectory block used to position the C-scan data.
-    description: ''
+    short_description: A reference to a grid-type trajectory block used to position the Cscan data.
+    description: |-
+      HDF5 reference to the acquisition grid (ONDE_ACQUISITION_GRID) of the Cscan map: grid of probe positions for a
+      direct Cscan, grid of positions on the component surface for a reconstructed Cscan. The grid must have N_U<m> positions in the U direction and N_V<m> positions in the V direction,
+      consistently with the dimensions of DATA.
     dimensions: '1'

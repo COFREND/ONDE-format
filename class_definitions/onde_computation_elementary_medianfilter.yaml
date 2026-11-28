@@ -18,9 +18,9 @@ fields:
     full_name: ONDE_COMPUTATION_ELEMENTARY_MEDIANFILTER:TYPE
     required: true
     storage: dataset
-    hdf5_type: STRING
+    hdf5_type: H5T_STRING
     description: 'Type of filtering'
-    dimensions: '[N_SENSOR<p>]'
+    dimensions: '[N_SENSOR<g>]'
     allowed_values: 'HIGH|LOW'
   POINTS:
     full_name: ONDE_COMPUTATION_ELEMENTARY_MEDIANFILTER:POINTS
@@ -28,4 +28,4 @@ fields:
     storage: dataset
     hdf5_type: H5T_INTEGER
     description: 'The number of points on which median is calculated. If not present, supposed to be infinite (all the points)'
-    dimensions: '[N_SENSOR<p>]'
+    dimensions: '[N_SENSOR<g>]'

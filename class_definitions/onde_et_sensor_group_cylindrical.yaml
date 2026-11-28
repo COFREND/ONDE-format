@@ -4,17 +4,17 @@ inherits:
 description: ''
 fields:
   SENSORS_POSITION:
-    full_name: ONDE:SENSORS_POSITION
+    full_name: ONDE_ET_SENSOR_GROUP_CYLINDRICAL:SENSORS_POSITION
     required: true
     storage: dataset
     hdf5_type: H5T_FLOAT
-    description: 'Position of sensitive area in the probe referential. Coordinate are cylindrical with Theta is an angle
-     in degree and z is in meter.'
-    dimensions: '[SENSOR_NUMBER<p>, 2]'
-  MANUFACTURING_LIFT_OFF:
-    full_name: ONDE_ET_SENSOR_GROUP_CYLINDRICAL:MANUFACTURING_LIFT_OFF
-    required: false
+    short_description: Position of the zone of maximum sensitivity of each sensor in the probe frame.
+    description: 'Cylindrical coordinates (theta, z) of the zone of maximum sensitivity of each sensor in the probe frame, theta being an angle in degrees and z in meters.'
+    dimensions: '[N_SENSOR<g>,2]'
+  COVERAGE:
+    full_name: ONDE_ET_SENSOR_GROUP_CYLINDRICAL:COVERAGE
+    required: true
     storage: dataset
     hdf5_type: H5T_FLOAT
-    description: Lift off induced by the manufacturing process (in meters). Supposed to be radial.
-    dimensions: '[SENSOR_NUMBER<p>]'
+    description: 'Extent of the sensitive zone of each sensor, expressed in the cylindrical frame of the probe.'
+    dimensions: '[N_SENSOR<g>,6]'

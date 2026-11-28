@@ -7,7 +7,7 @@ description: |
   This class specifies the ET file type and provides a place for including top level fields. It explicitly references 
   all of the classes that are allowed in this file type.
 
-allowed_classes:
+expected_classes:
   - ONDE_DATASET
   - ONDE_DATASET_ET
   - ONDE_DATASET_ET_CSCAN
@@ -37,9 +37,14 @@ allowed_classes:
   - ONDE_ET_SENSOR_GROUP_RANDOM
   - ONDE_COMPUTATION
   - ONDE_COMPUTATION_ELEMENTARY
+  - ONDE_COMPUTATION_ELEMENTARY_2FREQUENCIESMIX
+  - ONDE_COMPUTATION_ELEMENTARY_CSCAN_GRIDDING
   - ONDE_COMPUTATION_ELEMENTARY_FILTER
+  - ONDE_COMPUTATION_ELEMENTARY_INIT
+  - ONDE_COMPUTATION_ELEMENTARY_INTERPOLATE
   - ONDE_COMPUTATION_ELEMENTARY_MEDIANFILTER
   - ONDE_COMPUTATION_ELEMENTARY_STANDARDISATION
+  - ONDE_MATERIAL_ET
 
 fields:
   FILETYPE:
@@ -47,14 +52,18 @@ fields:
     required: true
     storage: attribute
     hdf5_type: H5T_STRING
-    description: For detailed information, see https://github.com/COFREND/ONDE-format/blob/main/ET_specification/ET_file_format.md
-    dimensions: '1'
-    allowed_values: '"ONDE_ET"'
+    short_description: 'Specifies that the file should be searched for HDF5 groups containing one or more datasets to be loaded (ONDE_DATASET) and that the file contains ET datasets (ONDE_ET)'
+    description: |-
+      For detailed information, see
+      the [data model specification](../data_model.md)
+    dimensions: '[*]'
+    allowed_values: '["ONDE_DATASET","ONDE_ET"]'
   VERSION:
     full_name: ONDE:VERSION
     required: true
     storage: attribute
     hdf5_type: H5T_STRING
+    short_description: 'Specifies the version of the ONDE ET specification that this file conforms to.'
     description: ''
     dimensions: '1'
-    allowed_values: '"0.9.1"'
+    allowed_values: '"0.9.2"'

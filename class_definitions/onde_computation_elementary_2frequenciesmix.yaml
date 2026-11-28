@@ -23,18 +23,22 @@ description: |-
   
     That formula covers 4 and 2 coefficients mixing. In the latter case, $k_3$ and $k_2$ are 0.
 
+    $S_1$ is the signal given by the COMPUTATION field (inherited from ONDE_COMPUTATION_ELEMENTARY) and $S_2$ the
+    signal given by the COMPUTATION2 field. The frequency of $S_1$ is the principal frequency: it is the reference
+    frequency of the mixed data.
+
 fields:
   COEFFICIENTS:
     full_name: ONDE_COMPUTATION_ELEMENTARY_2FREQUENCIESMIX:COEFFICIENTS
     required: true
-    storage: attribute
+    storage: dataset
     hdf5_type: H5T_FLOAT
     description: 'A vector that contains $k_1$, $k_2$, $k_3$ and $k_4$ in that order for each channels.'
     dimensions: '[N_Process<m>, 4]'
   COMPUTATION2:
-    full_name: ONDE_COMPUTATION_ELEMENTARY_2FREQUENCIESMIX:PROCESS2
+    full_name: ONDE_COMPUTATION_ELEMENTARY_2FREQUENCIESMIX:COMPUTATION2
     required: true
-    storage: dataset
+    storage: attribute
     hdf5_type: H5T_STD_REF_OBJ<ONDE_COMPUTATION_ELEMENTARY>
     description: 'A link to the second previous computation applied to data'
-    dimensions: '[N_Process<m>]'
+    dimensions: '1'

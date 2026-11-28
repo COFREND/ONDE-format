@@ -11,6 +11,17 @@ description: |
 
   To allow continuity with existing HDF5 formats, the DATA field can be either a HDF5
   dataset or a reference to a dataset located in another part of the HDF5 structure.
+
+  #### Positioning of the time samples
+
+  The k-th time sample (index k of the N_Time<m> dimension) is acquired at the k-th position of the acquisition
+  trajectory of the probe, given by the geometric setup of the dataset:
+
+   * for an ONDE_TIME_TRAJECTORY, the k-th sample is acquired at the time k / ACQUISITION_RATE;
+   * for an ONDE_SPATIAL_TRAJECTORY or an ONDE_ACQUISITION_GRID, N_Time<m> = N_U<m> x N_V<m> and the U index varies
+     fastest: the k-th sample corresponds to the position (u, v) with k = v x N_U<m> + u. For a RASTER grid
+     (SCAN_TYPE), the U index is reversed every second line (k = v x N_U<m> + (N_U<m> - 1 - u) for odd v). The
+     measured encoder positions of the samples are given by U_ENCODER and V_ENCODER ([N_V<m>, N_U<m>]).
   
 
 fields:
@@ -24,4 +35,4 @@ fields:
       this field is possible, in the event when Cscan data is recorded but the underlying RAW data is not.
       The Eddy current data are stored as complex data or by a compound of data with a real part and an imaginary part 
       of a basic type ( H5T_FLOAT or H5T_INTEGER).
-    dimensions: 1 or [NTime<m>]
+    dimensions: 1 or [N_Time<m>]

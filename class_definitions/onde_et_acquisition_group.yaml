@@ -1,13 +1,16 @@
 onde_class: ONDE_ET_ACQUISITION_GROUP
 inherits: []
-accessories: []
-description: '### Acquisition group
-  This object contains the electronic setup. There is one acquisition group per frequency/sensor group.
+accessories: {}
+description:  |-
+  
+  ### Acquisition group
 
+  An acquisition group contains the electronic setup (frequency, probe drive, gain, measurement rate) applied to one
+  sensor group at one frequency. There is one acquisition group per frequency and per sensor group: for instance, a
+  probe used in absolute and in differential modes at two frequencies has two sensor groups (see
+  ONDE_ET_SENSOR_GROUP) and four acquisition groups.
 
-
-'
-
+  The data of an acquisition group are stored in the datasets whose setup (ONDE_SETUP_ET) references it.
 
 fields:
   LABEL:
@@ -19,11 +22,16 @@ fields:
     dimensions: '1'
   FREQUENCY:
     full_name: ONDE_ET_ACQUISITION_GROUP:FREQUENCY
-    required: false
+    required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
-    description: 'Frequency in Hz'
+    short_description: Excitation frequency of the acquisition group, in Hz.
+    description: |-
+      Excitation frequency of the acquisition group, in Hz. Each acquisition group has a single frequency. For data
+      combining several frequencies (for instance a two-frequency mix), the reference frequency is the principal
+      frequency, i.e. the frequency of the signal S1 of the mix (see ONDE_COMPUTATION_ELEMENTARY_2FREQUENCIESMIX).
     dimensions: '1'
+    min_value: '0'
   SENSOR_GROUP:
     full_name: ONDE_ET_ACQUISITION_GROUP:SENSOR_GROUP
     required: false
@@ -37,25 +45,25 @@ fields:
     storage: dataset
     hdf5_type: H5T_STRING
     description: “CURRENT” or “TENSION” driving of the probe
-    allowed values: "[CURRENT]|[TENSION]"
-  PROBE_DRIVE:
-    full_name: ONDE_ET_ACQUISITION_GROUP:PROBE_DRIVE
+    allowed_values: '["CURRENT", "TENSION"]'
+  PROBE_DRIVE_VALUE:
+    full_name: ONDE_ET_ACQUISITION_GROUP:PROBE_DRIVE_VALUE
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
     description: 'Probe drive in Ampere if PROBE DRIVE TYPE is current or Volts if PROBE DRIVE TYPE is TENSION'
-    dimensions: '[SENSOR_NUMBER<p>]'
+    dimensions: '[N_SENSOR<g>]'
   GAIN_HARD:
     full_name: ONDE_ET_ACQUISITION_GROUP:GAIN_HARD
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
     description: 'Total gain with which data are collected, in dB. Only amplifiers known by the instrument will be reported.'
-    dimensions: '[SENSOR_NUMBER<p>]'
+    dimensions: '[N_SENSOR<g>]'
   MEASUREMENT_RATE:
     full_name: ONDE_ET_ACQUISITION_GROUP:MEASUREMENT_RATE
     required: false
-    storage: dataset
+    storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Number of data frame per unit of time (s)'
     dimensions: '1'
