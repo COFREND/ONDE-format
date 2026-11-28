@@ -81,6 +81,7 @@ classDiagram
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
+    {% if f.required_values %}<tr><td>Required values:</td><td><code>{{ f.required_values | e }}</code></td></tr>{% endif %}
     {% if f.min_value %}<tr><td>Min:</td><td><code>{{ f.min_value | e }}</code></td></tr>{% endif %}
     {% if f.max_value %}<tr><td>Max:</td><td><code>{{ f.max_value | e }}</code></td></tr>{% endif %}
   </tbody>
@@ -131,6 +132,7 @@ MODALITY_TEMPLATE = """\
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
+    {% if f.required_values %}<tr><td>Required values:</td><td><code>{{ f.required_values | e }}</code></td></tr>{% endif %}
     {% if f.min_value %}<tr><td>Min:</td><td><code>{{ f.min_value | e }}</code></td></tr>{% endif %}
     {% if f.max_value %}<tr><td>Max:</td><td><code>{{ f.max_value | e }}</code></td></tr>{% endif %}
   </tbody>
@@ -648,6 +650,7 @@ details.field-details[open] > summary {
                 'html_type': html_type,
                 'dimensions': dims,
                 'allowed': allowed,
+                'required_values': f.required_values or '',
                 'min_value': min_val,
                 'max_value': max_val,
                 'short_desc': short_desc,
@@ -822,6 +825,7 @@ details.field-details[open] > summary {
                         'html_type': html_type,
                         'dimensions': field.dimensions or '',
                         'allowed': field.allowed_values or '',
+                        'required_values': field.required_values or '',
                         'min_value': field.min_value or '',
                         'max_value': field.max_value or '',
                         'short_desc': short_desc,

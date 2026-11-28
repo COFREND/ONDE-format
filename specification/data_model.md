@@ -72,7 +72,7 @@ fields:
     storage: attribute
     hdf5_type: H5T_STRING
     dimensions: '[*]'
-    allowed_values: '["ONDE_DATASET","ONDE_MYMODALITY"]'
+    required_values: '["ONDE_DATASET", "ONDE_MYMODALITY"]'
   VERSION:
     full_name: ONDE:VERSION
     required: true
@@ -158,7 +158,8 @@ Each field is defined with the following properties:
 - `hdf5_type` – The HDF5 class type. The value can be a single value or a choice of type seperated by `òr` key woord `H5T_INTEGER`, `H5T_FLOAT`, `H5T_COMPLEX` or `H5T_COMPOUND`. The intention, in particular for dataset, is to leave the choice to optimize the use of the data afterwards.
 - `description` / `short_description` – Human-readable explanations of the field
 - `dimensions` – Can be actual values or symbols to indicate variable sizes. The value '1' indicates that the field is stored as a scalar (incompatible with dataset storage). Brackets indicate array storage. For example, '[]' specifies a zero-dimensional (scalar) array containing a single element. In contrast, '[1]' specifies a one-dimensional array containing a single element, and '[2,3]' specifies a two-dimensional array containing six elements. Particular dimensions specified in the description of the NDE modalities are also used in order to define the allowed cardinalities : for instance, for UT testing, [N_Elem<p>] specifies that the dataset is one-dimensional with a number of values corresponding to the number of elements in the transducer. Wildcards are also allowed: '[*]' specifies a one-dimensional array containing an unspecified number of elements. The `dimensions` field also sometimes contains several alternatives.
-- `allowed_values` – A list of permissible string values, if applicable
+- `allowed_values` – The list of permissible values, if applicable: each value stored in the field must belong to this list
+- `required_values` – The list of values that must be present in a multi-valued field, if applicable: other values may also be present (for instance, the `ONDE:FILETYPE` attribute of a file containing UT and ET datasets contains `ONDE_DATASET`, `ONDE_UT` and `ONDE_ET`, which satisfies the `required_values` of both modalities)
 - `min_value` / `max_value` – Minimum and maximum values for numeric quantities, if relevant
 
 ### Representation of a class in the YAML schemas

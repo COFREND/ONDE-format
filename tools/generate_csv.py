@@ -98,7 +98,7 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                     'D' if field.get('storage') == 'dataset' else 'A',
                     field.get('hdf5_type', ''),
                     field.get('dimensions', ''),
-                    field.get('allowed_values', ''),
+                    field.get('allowed_values') or field.get('required_values', ''),
                     field.get('min_value', ''),
                     field.get('max_value', ''),
                     ''
@@ -144,7 +144,7 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                     d_a,
                     hdf5_type,
                     field.get('dimensions', ''),
-                    field.get('allowed_values', ''),
+                    field.get('allowed_values') or field.get('required_values', ''),
                     field.get('min_value', ''),
                     field.get('max_value', ''),
                     ''

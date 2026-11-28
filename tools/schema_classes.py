@@ -12,6 +12,7 @@ class OndeField(BaseModel):
     short_description: Optional[str] = None
     dimensions: Optional[str] = None
     allowed_values: Optional[str] = None
+    required_values: Optional[str] = None
     min_value: Optional[str] = None
     max_value: Optional[str] = None
 
