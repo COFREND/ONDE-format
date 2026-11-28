@@ -76,7 +76,8 @@ fields:
     description: |-
       Defines the shape of the surface on which the elements are arranged —if
       absent, FLAT is assumed
-    allowed_values: '"FLAT"|"CYLINDRICAL_INC"|"CYLINDRICAL_PERP"|"SPHERICAL"|"BIFOCAL"|"TRIFOCAL"'
+    allowed_values: '["FLAT", "CYLINDRICAL_INC", "CYLINDRICAL_PERP", "SPHERICAL", "BIFOCAL", "TRIFOCAL"]'
+    dimensions: '1'
   FOCUSING_SURFACE_PARAMETERS:
     full_name: ONDE_UT_PROBE:FOCUSING_SURFACE_PARAMETERS
     required: false

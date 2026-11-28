@@ -22,5 +22,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install pydantic pyyaml
           
+      - name: Test the schema validator
+        run: python -m unittest discover -s tools/tests
+
       - name: Validate YAML files against Pydantic schema
         run: python tools/validate_schema.py

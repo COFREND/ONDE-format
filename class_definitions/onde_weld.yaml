@@ -13,7 +13,7 @@ fields:
       The extrusion type determines how the weld is represented in 3D space and affects the interpretation of the component dimensions.'
     short_description: 'Specifies the type of extrusion for the weld geometry.'
     dimensions: '1'
-    allowed_values: '"PLANE"|"CIRCUMFERENTIAL_CYLINDRICAL"|"AXIAL_CYLINDRICAL"'
+    allowed_values: '["PLANE", "CIRCUMFERENTIAL_CYLINDRICAL", "AXIAL_CYLINDRICAL"]'
   COMPONENT_DIMENSIONS:
     full_name: ONDE_WELD:COMPONENT_DIMENSIONS
     required: true
@@ -36,7 +36,7 @@ fields:
     description: ''
     short_description: 'Specifies the shape type of the weld groove (e.g., V or U).'
     dimensions: '1'
-    allowed_values: '"V"|"U"'
+    allowed_values: '["V", "U"]'
   WELD_SYMMETRY:
     full_name: ONDE_WELD:WELD_SYMMETRY
     required: true
@@ -45,7 +45,7 @@ fields:
     description: ''
     short_description: 'Describes the symmetry configuration of the weld geometry.'
     dimensions: '1'
-    allowed_values: '"SYMMETRIC"|"STRAIGHT_LEFT"|"STRAIGHT_RIGHT"'
+    allowed_values: '["SYMMETRIC", "STRAIGHT_LEFT", "STRAIGHT_RIGHT"]'
   WELD_UPPER_CAP_WIDTH:
     full_name: ONDE_WELD:WELD_UPPER_CAP_WIDTH
     required: true

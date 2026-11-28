@@ -102,7 +102,8 @@ fields:
     description: |-
       Type of the wedge contact surface - PLANAR, SPHERICAL, CYLINDRICAL_MAJOR,
       CYLINDRICAL_MINOR - If missing PLANAR assumed
-    allowed_values: '"PLANAR"|"SPHERICAL"|"CYLINDRICAL_MAJOR"|"CYLINDRICAL_MINOR"'
+    allowed_values: '["PLANAR", "SPHERICAL", "CYLINDRICAL_MAJOR", "CYLINDRICAL_MINOR"]'
+    dimensions: '1'
   CURVATURE_RADIUS:
     full_name: ONDE_WEDGE:CURVATURE_RADIUS
     required: false

@@ -73,7 +73,7 @@ fields:
     short_description: "Specifies the peak or flank detection mode for the gate."
     description: ''
     dimensions: '1'
-    allowed_values: '"FIRST_PEAK"|"LAST_PEAK"|"MAX_PEAK"|"FIRST_FLANK"|"LAST_FLANK"|"MAX_FLANK"'
+    allowed_values: '["FIRST_PEAK", "LAST_PEAK", "MAX_PEAK", "FIRST_FLANK", "LAST_FLANK", "MAX_FLANK"]'
   POLARITY:
     full_name: ONDE_UT_GATE:POLARITY
     required: false
@@ -82,7 +82,7 @@ fields:
     short_description: "Specifies the polarity used for gate detection."
     description: ''
     dimensions: '1'
-    allowed_values: '"ABSOLUTE"|"POSITIVE"|"NEGATIVE"'
+    allowed_values: '["ABSOLUTE", "POSITIVE", "NEGATIVE"]'
   SYNCHRONIZATION_SOURCE:
     full_name: ONDE_UT_GATE:SYNCHRONIZATION_SOURCE
     required: false

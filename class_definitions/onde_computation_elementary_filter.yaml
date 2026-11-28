@@ -16,7 +16,7 @@ fields:
     hdf5_type: H5T_STRING
     description: 'Type of filtering'
     dimensions: '[N_SENSOR<g>]'
-    allowed_values: 'HIGH|LOW|THROUGH|CUT'
+    allowed_values: '["HIGH", "LOW", "THROUGH", "CUT"]'
   HICUT:
     full_name: ONDE_COMPUTATION_ELEMENTARY_FILTER:HICUT
     required: false

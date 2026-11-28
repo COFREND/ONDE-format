@@ -47,7 +47,7 @@ fields:
     description: |-
       Defines the type of extraction. The allowed values are *TIME_OF_FLIGHT*, *AMPLITUDE*, *DEPTH* or *ALARM*.
     dimensions: '1'
-    allowed_values: '"TIME_OF_FLIGHT"|"AMPLITUDE"|"DEPTH"|"ALARM"'
+    allowed_values: '["TIME_OF_FLIGHT", "AMPLITUDE", "DEPTH", "ALARM"]'
   VELOCITY:
     full_name: ONDE_UT_EXTRACTION:VELOCITY
     required: false

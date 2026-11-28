@@ -32,7 +32,7 @@ fields:
     short_description: 'Specifies the type of 2D extrusion, either PLANE or CYLINDER.'
     description: ''
     dimensions: '1'
-    allowed_values: '"PLANE"|"CYLINDER"'
+    allowed_values: '["PLANE", "CYLINDER"]'
   EXTRUSION_DIMENSION:
     full_name: ONDE_2DCAD:EXTRUSION_DIMENSION
     required: true

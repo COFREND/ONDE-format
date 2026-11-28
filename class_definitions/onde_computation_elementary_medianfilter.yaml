@@ -21,7 +21,7 @@ fields:
     hdf5_type: H5T_STRING
     description: 'Type of filtering'
     dimensions: '[N_SENSOR<g>]'
-    allowed_values: 'HIGH|LOW'
+    allowed_values: '["HIGH", "LOW"]'
   POINTS:
     full_name: ONDE_COMPUTATION_ELEMENTARY_MEDIANFILTER:POINTS
     required: false

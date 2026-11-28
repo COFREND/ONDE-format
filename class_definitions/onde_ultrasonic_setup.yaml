@@ -96,7 +96,8 @@ fields:
     description: |-
       Defines if the data are FULL_WAVE or RECTIFIED_POSITIVE,
       RECTIFIED_NEGATIVE, RECTIFIED_FULL
-    allowed_values: '"FULL_WAVE","RECTIFIED_POSITIVE","RECTIFIED_NEGATIVE","RECTIFIED_FULL"'
+    allowed_values: '["FULL_WAVE", "RECTIFIED_POSITIVE", "RECTIFIED_NEGATIVE", "RECTIFIED_FULL"]'
+    dimensions: '1'
   FILTER_TYPE:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_TYPE
     required: false
@@ -106,7 +107,8 @@ fields:
     description: |-
       Defines the type of filtering applied to the signals: NO_FILTER,
       LOW_PASS, HIGH_PASS, BAND_PASS, OTHER
-    allowed_values: '"NO_FILTER","LOW_PASS","HIGH_PASS","BAND_PASS","OTHER"'
+    allowed_values: '["NO_FILTER", "LOW_PASS", "HIGH_PASS", "BAND_PASS", "OTHER"]'
+    dimensions: '1'
   FILTER_PARAMETERS:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_PARAMETERS
     required: false
@@ -138,7 +140,7 @@ fields:
   ASCAN_START:
     full_name: ONDE_ULTRASONIC_SETUP:ASCAN_START
     required: true
-    storage: dataset
+    storage: A or D
     hdf5_type: H5T_FLOAT
     short_description: 'The starting time for data acquisition.'
     description: |-
