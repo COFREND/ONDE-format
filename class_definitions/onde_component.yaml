@@ -2,7 +2,6 @@ onde_class: ONDE_COMPONENT
 inherits: []
 accessories:
 - ONDE_MATERIAL_UT
-- ONDE_MATERIAL_ET
 description: |-
     ### Component
 
