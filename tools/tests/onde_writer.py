@@ -27,7 +27,7 @@ TOOLS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ROOT_DIR = os.path.join(TOOLS_DIR, "..")
 sys.path.insert(0, TOOLS_DIR)
 
-VERSION = "0.9.2"
+VERSION = "1.0.0"
 DATE = "2026-11-28T10:00:00+00:00"
 UUID_NAMESPACE = uuid.UUID("6f1c3d1e-7a63-4a0e-9f4e-0b5d2a8c9e10")
 
