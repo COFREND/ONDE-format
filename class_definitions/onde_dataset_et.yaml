@@ -1,13 +1,18 @@
 onde_class: ONDE_DATASET_ET
 inherits:
 - ONDE_DATASET
-description: ''
+description: |
+  ### ET datasets
+
+  ONDE_DATASET_ET is the parent class of the eddy current datasets (ONDE_DATASET_ET_RAW and ONDE_DATASET_ET_CSCAN).
+  The processing steps applied to the data of a dataset (filtering, standardisation, mixing, etc.) are referenced by
+  the COMPUTATION field.
 fields:
   COMPUTATION:
-    full_name: ONDE_DATASET_ET:ONDE_COMPUTATION
+    full_name: ONDE_DATASET_ET:COMPUTATION
     required: false
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_PROCESS>
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_COMPUTATION_ELEMENTARY>
     description: 'A link to the last process applied to data'
     dimensions: '[N_Process<m>]'
   DATA:
@@ -15,10 +20,10 @@ fields:
     required: false
     storage: A or D
     hdf5_type: H5T_STD_REF_OBJ<data> or H5T_COMPLEX
-    short_description: Eddy current data for one channel (one probe/One sensor/one frequency/)
+    short_description: Eddy current data of one acquisition group (one sensor group at one frequency).
     description: |-
       Data can be either an array or a reference to an array. Omitting this
-      field is possible, in the event when Tscan or Cscan data is recorded but
-      the underlying Ascan data is not. The dimensions of the dataset are
+      field is possible, in the event when Cscan data is recorded but the
+      underlying raw data is not. The dimensions of the dataset are
       application dependent, subclasses can override and specify the dimensions.
-    dimensions: '[N_SENSOR<p>]'
+    dimensions: '[*]'

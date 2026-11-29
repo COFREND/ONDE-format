@@ -5,7 +5,7 @@ description: |-
 
     ##Signal standardisation
 
-    A class to inform eddy current standardisation of signal.
+    A class to inform eddy current filtering of signal.
 
 
 fields:
@@ -13,21 +13,21 @@ fields:
     full_name: ONDE_COMPUTATION_ELEMENTARY_FILTER:TYPE
     required: true
     storage: dataset
-    hdf5_type: STRING
+    hdf5_type: H5T_STRING
     description: 'Type of filtering'
-    dimensions: '[N_SENSOR<p>]'
-    allowed_values: 'HIGH|LOW|THROUGH|CUT'
+    dimensions: '[N_SENSOR<g>]'
+    allowed_values: '["HIGH", "LOW", "THROUGH", "CUT"]'
   HICUT:
     full_name: ONDE_COMPUTATION_ELEMENTARY_FILTER:HICUT
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
     description: 'A number, in Hz which decribe Hi cut frequency (@-6dB by default) '
-    dimensions: '[N_SENSOR<p>]'
+    dimensions: '[N_SENSOR<g>]'
   LOWCUT:
     full_name: ONDE_COMPUTATION_ELEMENTARY_FILTER:LOWCUT
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
     description: 'A number, in Hz which describe Hi cut frequency (@-6dB by default)'
-    dimensions: '[N_SENSOR<p>]'
+    dimensions: '[N_SENSOR<g>]'

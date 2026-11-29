@@ -23,8 +23,8 @@ fields:
   TYPE:
     full_name:  ONDE_COMPUTATION_ELEMENTARY_INTERPOLATE:TYPE
     required: true
-    storage: dataset
+    storage: attribute
     hdf5_type: H5T_STRING
     description: 'Definition of interpolation type that has been used.'
     dimensions: '[1]'
-    allowed_values: "[LINEAR|CUBIC_SPLINE]"
+    allowed_values: '["LINEAR", "CUBIC_SPLINE"]'

@@ -1,0 +1,34 @@
+onde_class: ONDE_MATERIAL_ET
+inherits: []
+description: |-
+    ### Description of ET parameters of a material
+
+    ONDE_MATERIAL_ET is an accessory class of ONDE_COMPONENT: its fields are
+    stored in the component group, and ONDE:TYPE_TAGS contains "ONDE_MATERIAL_ET".
+
+    For ET a simple homogeneous, isotropic and linear description is proposed. The material has two parameters:
+    the electrical conductivity (in S/m) and the relative magnetic permeability (without unit).
+
+
+
+fields:
+  CONDUCTIVITY:
+    full_name: ONDE_MATERIAL_ET:CONDUCTIVITY
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: Electrical conductivity of the specimen, in S/m.
+    description: 'Electrical conductivity of the specimen material, in siemens per meter (S/m).'
+    dimensions: '1'
+    min_value: '0'
+  PERMEABILITY:
+    full_name: ONDE_MATERIAL_ET:PERMEABILITY
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: Relative magnetic permeability of the specimen, without unit.
+    description: |-
+      Relative magnetic permeability of the specimen material (ratio of its permeability to the permeability of
+      vacuum), without unit: about 1 for a non-magnetic material.
+    dimensions: '1'
+    min_value: '0'

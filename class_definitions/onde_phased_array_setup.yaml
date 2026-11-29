@@ -45,4 +45,5 @@ fields:
     hdf5_type: H5T_STRING
     short_description: "Specifies the wave propagation mode used for the setup sequence, such as longitudinal (L) or transverse (T)."
     description: ''
-    allowed_values: '"L"|"T"'
+    allowed_values: '["L", "T"]'
+    dimensions: '1'

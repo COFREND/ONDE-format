@@ -1,0 +1,64 @@
+onde_class: ONDE_COMPUTATION_ELEMENTARY_CSCAN_GRIDDING
+inherits:
+  - ONDE_COMPUTATION_ELEMENTARY
+description: |-
+    ## Cscan gridding
+
+    A class to describe the reconstruction of a Cscan on a grid of the component surface from eddy current
+    signals. It is used when the probe records more samples than the Cscan displays (for instance a rotating probe,
+    which acquires many samples per revolution), or when several samples fall at the same place (for instance the
+    overlapping passes of an array probe).
+
+    #### Cells
+
+    The grid is the acquisition grid referenced by the CSCAN_GRID field of the reconstructed Cscan dataset: it is
+    a grid of positions on the component surface, not a grid of probe positions. Each node of this grid defines a
+    cell, centred on the node and extending half-way to the neighbouring nodes. The position of each sample on the
+    component surface is the position of the zone of maximum sensitivity of its sensor: position of the probe at the
+    time of the sample (acquisition trajectory) combined with the SENSORS_POSITION of the sensor.
+
+    #### Selection
+
+    All the samples of the selected sensors whose position falls in a cell are gathered, and a single complex value
+    is kept for the cell, according to the SELECTION rule:
+
+     * NEAREST: the sample whose position is the closest to the node of the cell;
+     * MAX_AMPLITUDE: the sample of largest modulus;
+     * MAX_VERTICAL: the sample of largest absolute imaginary part (vertical component of the impedance plane);
+     * MAX_HORIZONTAL: the sample of largest absolute real part (horizontal component of the impedance plane);
+     * MEAN: the mean of the samples (real and imaginary parts averaged separately);
+     * MEDIAN: the median of the samples (real and imaginary parts taken separately);
+     * FIRST: the first sample in the acquisition order;
+     * LAST: the last sample in the acquisition order.
+
+    A cell that contains no sample has no value: it is stored as NaN (real and imaginary parts).
+
+    #### Result
+
+    The reconstructed Cscan dataset references this computation through its COMPUTATION field. Its data have the
+    dimensions [N_U<m>, N_V<m>, 1] of its CSCAN_GRID: the sensors are merged, the third dimension is of size 1.
+
+fields:
+  SELECTION:
+    full_name: ONDE_COMPUTATION_ELEMENTARY_CSCAN_GRIDDING:SELECTION
+    required: true
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: Rule used to keep a single value per cell of the grid.
+    description: |-
+      Rule used to keep a single value among the samples that fall in a cell of the grid (see the class
+      description). Other rules may be added in future versions.
+    dimensions: '1'
+    allowed_values: '["NEAREST", "MAX_AMPLITUDE", "MAX_VERTICAL", "MAX_HORIZONTAL", "MEAN", "MEDIAN", "FIRST", "LAST"]'
+  SENSOR_SELECTION:
+    full_name: ONDE_COMPUTATION_ELEMENTARY_CSCAN_GRIDDING:SENSOR_SELECTION
+    required: false
+    storage: dataset
+    hdf5_type: H5T_INTEGER
+    short_description: Sensors whose samples are used for the reconstruction (1 = used, 0 = not used).
+    description: |-
+      Datafield of logical values (1 = used, 0 = not used) giving the sensors whose samples are used for the
+      reconstruction, in the order of the sensor group. If not present, all the sensors are used, except those
+      flagged by DEAD_ELEMENT.
+    dimensions: '[N_SENSOR<g>]'
+    allowed_values: '[0, 1]'

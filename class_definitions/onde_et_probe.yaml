@@ -1,7 +1,15 @@
 onde_class: ONDE_ET_PROBE
 inherits: [ONDE_PROBE]
-accessories: []
-description: ''
+accessories: {}
+description: |
+  
+  ## ET Probe
+  
+  Many modern probes are flexible and can adapt to the geometry of the inspected surface. In most applications, tracking
+  the probe deformation is neither required nor practical. Consequently, the data model introduces a set of convenient 
+  probe abstractions intended to provide reference frames in which probe characteristics, geometry, and positioning can 
+  be described independently of their actual deformation.
+
 
 fields:
   INDEX_POINT_FRAME:

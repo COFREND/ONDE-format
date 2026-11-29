@@ -69,8 +69,8 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
         new_fields.update(fields)
         c_data['fields'] = new_fields
             
-    # Sort to ensure consistent output based on modality allowed_classes
-    ordered_classes = modalities_data[0].get('allowed_classes', []) if modalities_data else []
+    # Sort to ensure consistent output based on modality expected_classes
+    ordered_classes = modalities_data[0].get('expected_classes', []) if modalities_data else []
     
     def get_sort_key(x):
         c_name = x.get('onde_class', '')
@@ -98,7 +98,7 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                     'D' if field.get('storage') == 'dataset' else 'A',
                     field.get('hdf5_type', ''),
                     field.get('dimensions', ''),
-                    field.get('allowed_values', ''),
+                    field.get('allowed_values') or field.get('required_values', ''),
                     field.get('min_value', ''),
                     field.get('max_value', ''),
                     ''
@@ -144,7 +144,7 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                     d_a,
                     hdf5_type,
                     field.get('dimensions', ''),
-                    field.get('allowed_values', ''),
+                    field.get('allowed_values') or field.get('required_values', ''),
                     field.get('min_value', ''),
                     field.get('max_value', ''),
                     ''

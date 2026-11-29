@@ -2,7 +2,7 @@ onde_class: ONDE_COMPUTATION_ELEMENTARY_STANDARDISATION
 inherits:
   - ONDE_COMPUTATION_ELEMENTARY
 description: |-
-    ##Signal standardisation
+    ## Signal standardisation
     
     A class to inform eddy current standardisation of signal
     
@@ -15,19 +15,19 @@ fields:
     required: true
     storage: dataset
     hdf5_type: H5T_FLOAT
-    description: 'A human readable description of the process.'
-    dimensions: '[N_SENSOR<p>]'
+    description: 'Amplitude gain $A$ applied to the signal of each sensor (unitless).'
+    dimensions: '[N_SENSOR<g>]'
   PHASE:
     full_name: ONDE_COMPUTATION_ELEMENTARY_STANDARDISATION:PHASE
     required: true
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_PROCESS>
-    description: 'A link to the previous process applied to data'
-    dimensions: '[N_SENSOR<p>]'
+    hdf5_type: H5T_FLOAT
+    description: 'Phase rotation $\phi$ applied to the signal of each sensor, in degrees.'
+    dimensions: '[N_SENSOR<g>]'
   OFFSET:
     full_name: ONDE_COMPUTATION_ELEMENTARY_STANDARDISATION:OFFSET
     required: true
     storage: dataset
     hdf5_type: H5T_COMPLEX or H5T_COMPOUND
-    description: 'A link to the previous process applied to data'
-    dimensions: '[N_SENSOR<p>]'
+    description: 'Complex offset added to the signal of each sensor, after the gain and the phase rotation.'
+    dimensions: '[N_SENSOR<g>]'

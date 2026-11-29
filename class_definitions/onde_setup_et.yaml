@@ -2,17 +2,29 @@ onde_class: ONDE_SETUP_ET
 inherits:
 - ONDE_SETUP
 description: |
-  ### Eddy Current setup
-  
-  Add link to the proper object to have access to an eddy current setup. 
-  
+  ### Eddy current setup
+
+  An eddy current setup describes the acquisition of the data of one acquisition group: it references the geometric
+  setup (inherited from ONDE_SETUP) and the acquisition group, which gives the frequency, the electronic settings and,
+  through its sensor group, the sensors of the probe.
+
+  An ONDE_SETUP_ET describes a single acquisition group. Data acquired at several frequencies, or with several sensor
+  groups, are stored in as many datasets, each one referencing the setup of its acquisition group. Several datasets
+  of the same acquisition (for instance the raw data and the Cscan extracted from them) can share the same setup, and
+  the setups of a file can share the same geometric setup.
+
+  The ACQUISITION_GROUP field is present for acquired data. It is absent for data computed from several acquisition
+  groups (for instance a two-frequency mix): the origin of these data is then given by the COMPUTATION field of the
+  dataset.
 
 fields:
-  ET_SETUP:
+  ACQUISITION_GROUP:
     full_name: ONDE_SETUP_ET:ACQUISITION_GROUP
     required: false
-    storage: dataset
+    storage: attribute
     hdf5_type: H5T_STD_REF_OBJ<ONDE_ET_ACQUISITION_GROUP>
-    short_description: 'List of all groups used in the sequence'
-    description: ''
-    dimensions: '[N_Acquisition_Group]'
+    short_description: 'Reference to the acquisition group whose data are described by this setup.'
+    description: |-
+      HDF5 reference to the acquisition group (one sensor group at one frequency) whose data are described by this
+      setup. Absent for data computed from several acquisition groups.
+    dimensions: '1'

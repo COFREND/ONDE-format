@@ -1,16 +1,29 @@
 onde_class: ONDE_COMPONENT
 inherits: []
+accessories:
+  ONDE_MATERIAL_UT:
+    required: false
+  ONDE_MATERIAL_ET:
+    required: false
 description: |-
     ### Component
 
-    #### Velocities
+    #### Material
 
-    The two values of the VELOCITIES array indicate the inspected component
-    longitudinal and shear wave velocity respectively. If both velocities
-    (Longitudinal and Shear) are not available, the missing one should be
-    replaced by a NaN).
+    The material properties of the component are given by accessory classes,
+    one per modality: ONDE_MATERIAL_UT for ultrasonic properties (velocities,
+    density) and ONDE_MATERIAL_ET for eddy current properties (conductivity,
+    permeability). Their fields are stored directly in the component group, and
+    the ONDE:TYPE_TAGS attribute lists the material accessory classes that are
+    present. Several of them can be present at the same time, for instance when
+    the same component is inspected with UT and ET:
 
-    This version of the format handles only isotropic materials.
+        ONDE:TYPE: ['ONDE_COMPONENT', 'ONDE_PLANE']
+        ONDE:TYPE_TAGS: ['ONDE_MATERIAL_UT', 'ONDE_MATERIAL_ET']
+        ONDE_MATERIAL_UT:VELOCITIES: [5900, 3230]
+        ONDE_MATERIAL_ET:CONDUCTIVITY: 1.4e6
+
+    In an ONDE_UT file, the ONDE_MATERIAL_UT accessory class is mandatory.
 
     #### Shape and dimensions
 
@@ -79,28 +92,22 @@ description: |-
     *[Figure 11](onde_component.md): Convention for the positioning of the visualization CAD in a cylindrical component*
 fields:
   LABEL:
-    full_name: ONDE:LABEL
+    full_name: ONDE_COMPONENT:LABEL
     required: false
     storage: attribute
     hdf5_type: H5T_STRING
     short_description: A human-readable label or name for the component.
     description: ''
-  CONDUCTIVITY:
-    full_name: ONDE_COMPONENT:CONDUCTIVITY
-    required: false
-    storage: attribute
-    hdf5_type: H5T_FLOAT
-    short_description: The value of the array indicate the specimen conductivity. Units are siemens (remember SI units)
-    description: ''
     dimensions: '1'
-  PERMEABILITY:
-    full_name: ONDE_COMPONENT:PERMEABILITY
-    required: false
+  TYPE_TAGS:
+    full_name: ONDE:TYPE_TAGS
+    required: true
     storage: attribute
-    hdf5_type: H5T_FLOAT
-    short_description: This indicates the magnetic permeability of the specimen.
-    description : ''
-    dimensions: '1'
+    hdf5_type: H5T_STRING
+    short_description: 'Type tags for the component material.'
+    description: 'Lists the material accessory classes present in the component group.'
+    dimensions: '[*]'
+    allowed_values: '["ONDE_MATERIAL_UT", "ONDE_MATERIAL_ET"]'
   VISUALIZATION_CAD:
     full_name: ONDE_COMPONENT:VISUALIZATION_CAD
     required: false

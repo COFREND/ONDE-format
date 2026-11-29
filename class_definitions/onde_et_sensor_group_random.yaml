@@ -6,22 +6,16 @@ description: ''
 fields:
   SENSORS_POSITION:
     full_name: ONDE_ET_SENSOR_GROUP_RANDOM:SENSORS_POSITION
-    required: false
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    description: 'RANDOM means 3D, thus quaternions should be used'
-    dimensions: '[SENSOR_NUMBER<p>,7]'
-  COVERAGE:
-    full_name: ONDE_ET_SENSOR_GROUP_RANDOM:COVERAGE
     required: true
     storage: dataset
     hdf5_type: H5T_FLOAT
-    description: ''
-    dimensions: '[SENSOR_NUMBER<p>,6]'
-  MANUFACTURING_LIFT_OFF:
-    full_name: ONDE_ET_SENSOR_GROUP_PLANE:MANUFACTURING_LIFT_OFF
+    short_description: Position of the zone of maximum sensitivity of each sensor in the probe frame.
+    description: '3D frame of the zone of maximum sensitivity of each sensor in the probe frame, given by an offset (3 values, in meters) and a quaternion (4 values).'
+    dimensions: '[N_SENSOR<g>,7]'
+  COVERAGE:
+    full_name: ONDE_ET_SENSOR_GROUP_RANDOM:COVERAGE
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
-    description: "Lift off induced by the manufacturing process (in meters)"
-    dimensions: '[SENSOR_NUMBER<p>,7]'
+    description: 'Extent of the sensitive zone of each sensor, expressed in the generic 3D frame of the probe.'
+    dimensions: '[N_SENSOR<g>,6]'

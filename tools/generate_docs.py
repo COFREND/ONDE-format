@@ -66,11 +66,11 @@ classDiagram
 <div class="field-summary-header" markdown="span">
   <strong class="field-name" id="{{ cls.onde_class | lower }}-{{ name | lower | replace(' ', '-') }}"><code>{{ name }}</code></strong>
   <span class="field-type" markdown="span">{{ f.html_type }}</span>
-  {% if f.req_str == 'Yes' %}<span class="req-badge req-yes">Required</span>{% else %}<span class="req-badge req-no">Optional</span>{% endif %}
+  {% if f.req_str == 'Yes' %}<span class="req-badge req-yes">Required</span>{% elif f.req_str == 'With accessory' %}<span class="req-badge req-cond">Required with accessory</span>{% else %}<span class="req-badge req-no">Optional</span>{% endif %}
   {% if f.is_inherited %}
     <span class="inherited-badge" markdown="span">Inherited from [{{ f.source }}]({{ f.source | lower }}.md)</span>
   {% elif f.is_accessory %}
-    <span class="accessory-badge" markdown="span">From accessory class [{{ f.source }}]({{ f.source | lower }}.md)</span>
+    <span class="accessory-badge" markdown="span">From {{ 'optional' if f.accessory_optional else 'required' }} accessory class [{{ f.source }}]({{ f.source | lower }}.md)</span>
   {% endif %}
 </div>
 {% if f.short_desc %}
@@ -81,6 +81,7 @@ classDiagram
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
+    {% if f.required_values %}<tr><td>Required values:</td><td><code>{{ f.required_values | e }}</code></td></tr>{% endif %}
     {% if f.min_value %}<tr><td>Min:</td><td><code>{{ f.min_value | e }}</code></td></tr>{% endif %}
     {% if f.max_value %}<tr><td>Max:</td><td><code>{{ f.max_value | e }}</code></td></tr>{% endif %}
   </tbody>
@@ -131,6 +132,7 @@ MODALITY_TEMPLATE = """\
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
+    {% if f.required_values %}<tr><td>Required values:</td><td><code>{{ f.required_values | e }}</code></td></tr>{% endif %}
     {% if f.min_value %}<tr><td>Min:</td><td><code>{{ f.min_value | e }}</code></td></tr>{% endif %}
     {% if f.max_value %}<tr><td>Max:</td><td><code>{{ f.max_value | e }}</code></td></tr>{% endif %}
   </tbody>
@@ -157,12 +159,12 @@ MODALITY_TEMPLATE = """\
 </div>
 {% endif %}
 
-{% if mod.allowed_classes %}
+{% if mod.expected_classes %}
 ## Classes of Relevance
 
 The following classes are allowed in this modality in order:
 
-{% for c_name, c_link in allowed_classes_links -%}
+{% for c_name, c_link in expected_classes_links -%}
 {% if c_link %}- [{{ c_name }}]({{ c_link }}){% else %}- {{ c_name }}{% endif %}
 {% endfor %}
 {% endif %}
@@ -377,6 +379,11 @@ details.field-details > summary .field-summary-header .req-yes {
     color: #d32f2f;
     border: 1px solid rgba(220, 53, 69, 0.2);
 }
+details.field-details > summary .field-summary-header .req-cond {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: #bf360c;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
 details.field-details > summary .field-summary-header .req-no {
     background-color: rgba(108, 117, 125, 0.1);
     color: #6c757d;
@@ -573,7 +580,7 @@ details.field-details[open] > summary {
         mermaid_graph = "\n".join(mermaid_lines)
         
         # Prepare template variables
-        def get_all_fields(c_name, visited=None, branch_type=None):
+        def get_all_fields(c_name, visited=None, branch_type=None, acc_required=None):
             if visited is None: visited = set()
             if c_name in visited or c_name not in parsed_classes: return {}
             visited.add(c_name)
@@ -582,15 +589,17 @@ details.field-details[open] > summary {
             all_f = {}
             
             for parent in getattr(c_obj, 'inherits', []):
-                for k, v in get_all_fields(parent, visited, branch_type or 'inherited').items():
+                for k, v in get_all_fields(parent, visited, branch_type or 'inherited', acc_required).items():
                     all_f[k] = v
                     
-            for acc in getattr(c_obj, 'accessories', []):
-                for k, v in get_all_fields(acc, visited, 'accessory').items():
+            for acc, acc_obj in getattr(c_obj, 'accessories', {}).items():
+                # An accessory of an optional accessory class is itself optional
+                required = acc_obj.required and acc_required is not False
+                for k, v in get_all_fields(acc, visited, 'accessory', required).items():
                     all_f[k] = v
                     
             for k, v in c_obj.fields.items():
-                all_f[k] = {'field': v, 'source': c_name, 'branch_type': branch_type}
+                all_f[k] = {'field': v, 'source': c_name, 'branch_type': branch_type, 'acc_required': acc_required}
                 
             return all_f
 
@@ -603,6 +612,14 @@ details.field-details[open] > summary {
             
             is_inherited = (source != cls_name and b_type == 'inherited')
             is_accessory = (source != cls_name and b_type == 'accessory')
+            accessory_optional = is_accessory and not f_data['acc_required']
+
+            # A required field of an optional accessory class is only required when that class is used
+            if f.required and accessory_optional:
+                req_str = 'With accessory'
+            else:
+                req_str = 'Yes' if f.required else 'No'
+
             # Build short desc
             short_desc = f.short_description or ""
             if not short_desc:
@@ -628,17 +645,19 @@ details.field-details[open] > summary {
             
             meta = {
                 'full_name': f.full_name,
-                'req_str': 'Yes' if f.required else 'No',
+                'req_str': req_str,
                 'storage': f.storage or '',
                 'html_type': html_type,
                 'dimensions': dims,
                 'allowed': allowed,
+                'required_values': f.required_values or '',
                 'min_value': min_val,
                 'max_value': max_val,
                 'short_desc': short_desc,
                 'description': f.description,
                 'is_inherited': is_inherited,
                 'is_accessory': is_accessory,
+                'accessory_optional': accessory_optional,
                 'source': source
             }
             fields_meta.append((fname, meta))
@@ -681,33 +700,49 @@ details.field-details[open] > summary {
     # Copy overview.md to docs/index.md
     overview_src = 'specification/overview.md'
     if os.path.isfile(overview_src):
-        # Generate master diagram
-        master_lines = []
-        unique_classes = set()
-        for cls_name, cls_obj in sorted(parsed_classes.items()):
-            unique_classes.add(cls_name)
-            for parent in cls_obj.inherits:
-                master_lines.append(f"  {parent} <|-- {cls_name}")
-                unique_classes.add(parent)
-            for fname, field in cls_obj.fields.items():
-                refs = get_ref_targets(field.hdf5_type)
-                for ref in refs:
-                    if ref in parsed_classes:
-                        master_lines.append(f"  {cls_name} o-- {ref} : {fname}")
-                        unique_classes.add(ref)
-                    
-        for c in sorted(unique_classes):
-            master_lines.append(f'  click {c} href "{get_relative_html_link(None, c)}"')
-            
-        master_mermaid = "classDiagram\n" + "\n".join(master_lines)
-        
+        # Generate master diagram, restricted to the classes of a modality when one is given
+        def build_master_mermaid(allowed=None):
+            master_lines = []
+            unique_classes = set()
+            for cls_name, cls_obj in sorted(parsed_classes.items()):
+                if allowed is not None and cls_name not in allowed: continue
+                unique_classes.add(cls_name)
+                for parent in cls_obj.inherits:
+                    if allowed is not None and parent not in allowed: continue
+                    master_lines.append(f"  {parent} <|-- {cls_name}")
+                    unique_classes.add(parent)
+                for fname, field in cls_obj.fields.items():
+                    refs = get_ref_targets(field.hdf5_type)
+                    for ref in refs:
+                        if ref in parsed_classes and (allowed is None or ref in allowed):
+                            master_lines.append(f"  {cls_name} o-- {ref} : {fname}")
+                            unique_classes.add(ref)
+
+            for c in sorted(unique_classes):
+                master_lines.append(f'  click {c} href "{get_relative_html_link(None, c)}"')
+
+            return "classDiagram\n" + "\n".join(master_lines)
+
+        def replace_diagram_marker(match):
+            mod_name = match.group(1)
+            if mod_name is None:
+                return f"```mermaid\n{build_master_mermaid()}\n```"
+            if mod_name not in parsed_modalities:
+                print(f"Warning: unknown modality '{mod_name}' in AUTO_GENERATED_DATA_MODEL marker")
+                return match.group(0)
+            # Accessory classes are not shown in the diagram
+            accessory_names = {a for c in parsed_classes.values() for a in c.accessories}
+            allowed = set(parsed_modalities[mod_name].expected_classes) - accessory_names
+            return f"```mermaid\n{build_master_mermaid(allowed)}\n```"
+
         with open(overview_src, 'r', encoding='utf-8') as f:
             overview_content = f.read()
-            
+
         overview_content = overview_content.replace('../images/', 'images/')
-        overview_content = overview_content.replace('\\<p\\>', '(p)').replace('\\<m\\>', '(m)').replace('\\<k\\>', '(k)')
-            
-        overview_content = overview_content.replace('<!-- AUTO_GENERATED_DATA_MODEL -->', f"```mermaid\n{master_mermaid}\n```")
+        overview_content = overview_content.replace('\\<p\\>', '(p)').replace('\\<m\\>', '(m)').replace('\\<k\\>', '(k)').replace('\\<g\\>', '(g)')
+
+        # <!-- AUTO_GENERATED_DATA_MODEL --> : all classes ; <!-- AUTO_GENERATED_DATA_MODEL:ONDE_XX --> : classes of modality ONDE_XX
+        overview_content = re.sub(r'<!-- AUTO_GENERATED_DATA_MODEL(?::(\w+))? -->', replace_diagram_marker, overview_content)
         
         with open(os.path.join(docs_dir, 'index.md'), 'w', encoding='utf-8') as f:
             f.write(overview_content)
@@ -717,6 +752,8 @@ details.field-details[open] > summary {
     if os.path.isfile(data_model_src):
         with open(data_model_src, 'r', encoding='utf-8') as f:
             dm_content = f.read()
+        # overview.md is published as the site index
+        dm_content = dm_content.replace('(overview.md)', '(index.md)')
         with open(os.path.join(docs_dir, 'data_model.md'), 'w', encoding='utf-8') as f:
             f.write(dm_content)
             
@@ -788,6 +825,7 @@ details.field-details[open] > summary {
                         'html_type': html_type,
                         'dimensions': field.dimensions or '',
                         'allowed': field.allowed_values or '',
+                        'required_values': field.required_values or '',
                         'min_value': field.min_value or '',
                         'max_value': field.max_value or '',
                         'short_desc': short_desc,
@@ -798,16 +836,16 @@ details.field-details[open] > summary {
                     }
                     fields_meta.append((fname, meta))
                     
-                allowed_classes_links = []
-                for c_name in mod_obj.allowed_classes:
+                expected_classes_links = []
+                for c_name in mod_obj.expected_classes:
                     to_chain = get_inheritance_chain(c_name)
                     link = "../" + "/".join(c.lower() for c in to_chain) + "/index.md" if to_chain else ""
-                    allowed_classes_links.append((c_name, link))
+                    expected_classes_links.append((c_name, link))
                     
                 md_content = Template(MODALITY_TEMPLATE).render(
                     mod=mod_obj,
                     fields_meta=fields_meta,
-                    allowed_classes_links=allowed_classes_links
+                    expected_classes_links=expected_classes_links
                 )
                 f.write(md_content)
             nav_lines.append(f"    - {mod_name}: implementations/{mod_filename}")

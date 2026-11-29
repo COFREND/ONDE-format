@@ -50,7 +50,8 @@ fields:
     short_description: Specifies whether the grid is on the inner or outer surface.
     description: Defines whether the grid is expressed in the inner surface of the
       cylinder or on the outer surface
-    allowed_values: '"INNER"|"OUTER"'
+    allowed_values: '["INNER", "OUTER"]'
+    dimensions: '1'
   UV_GRID_FRAME:
     full_name: ONDE_ACQUISITION_GRID:UV_GRID_FRAME
     required: false
@@ -88,7 +89,7 @@ fields:
       Defines whether the data is ordered in the same direction for each scan
       (COMB) or is inversed every second scan (RASTER)
     dimensions: '1'
-    allowed_values: '"COMB"|"RASTER"'
+    allowed_values: '["COMB", "RASTER"]'
   U_ENCODER:
     full_name: ONDE_ACQUISITION_GRID:U_ENCODER
     required: false
