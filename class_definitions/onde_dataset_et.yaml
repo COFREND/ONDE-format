@@ -20,10 +20,10 @@ fields:
     required: false
     storage: A or D
     hdf5_type: H5T_STD_REF_OBJ<data> or H5T_COMPLEX
-    short_description: Eddy current data for one channel (one probe/One sensor/one frequency/)
+    short_description: Eddy current data of one acquisition group (one sensor group at one frequency).
     description: |-
       Data can be either an array or a reference to an array. Omitting this
       field is possible, in the event when Cscan data is recorded but the
       underlying raw data is not. The dimensions of the dataset are
       application dependent, subclasses can override and specify the dimensions.
-    dimensions: '[N_SENSOR<g>]'
+    dimensions: '[*]'

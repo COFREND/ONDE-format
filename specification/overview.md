@@ -176,7 +176,6 @@ Variables specific to ET
 | **Variable**              | **Description**                                                         |
 |---------------------------|-------------------------------------------------------------------------|
 | N_SENSOR\<g\>             | Number of sensors in the g-th sensor group (ONDE_ET_SENSOR_GROUP:SENSOR_NUMBER) |
-| N_Acquisition_Group\<m\>  | Number of acquisition groups in the m-th dataset                        |
 | N_Process\<m\>            | Number of processing steps applied to the data of the m-th dataset      |
 
 ## Data Model
@@ -258,13 +257,13 @@ The data are contained in dataset blocks, which depend on the modality:
   either to describe summed signals or elementary channels data. For Cscan block, it is possible to keep the track to
   the raw data (either Tscan or Ascan) from which the Cscan data originates. For Tscan blocks, it is possible to keep
   the track to the elementary channels;
-* for ET, two block types contain the data: namely, RAW and Cscan blocks. RAW blocks can be used either to describe
-  time dependent signals or elementary channels data. For Cscan block, it is possible to keep the track to the raw
-  data from which the Cscan data originates. The processing applied to the data (filtering, frequency mixing,
-  interpolation, median filter, standardisation, Cscan gridding) is described by a chain of computation blocks, each
-  one referencing the previous one. A Cscan is either direct (as in UT, one value per probe position and per sensor)
-  or reconstructed on a grid of the component surface by a gridding computation, which keeps one value per cell among
-  the samples that fall in it (rotating probes, overlapping passes).
+* for ET, two block types contain the data: namely, RAW and Cscan blocks. A RAW block contains the time signals of the
+  sensors of one acquisition group, i.e. of one sensor group at one frequency. For Cscan block, it is possible to keep
+  the track to the raw data from which the Cscan data originates. The processing applied to the data (filtering,
+  frequency mixing, interpolation, median filter, standardisation, Cscan gridding) is described by a chain of
+  computation blocks, each one referencing the previous one. A Cscan is either direct (as in UT, one value per probe
+  position and per sensor) or reconstructed on a grid of the component surface by a gridding computation, which keeps
+  one value per cell among the samples that fall in it (rotating probes, overlapping passes).
 
 For all modalities, a link to the setup can be specified: it is attached to the raw data if it is available, to the
 post-processed data (Cscan or Tscan) otherwise.
@@ -273,10 +272,13 @@ The setup description is organized in two blocks: a block specific to the modali
 
 * For UT, the ultrasonic setup contains the description of the electronic settings, with blocks describing the
   emitter and receive laws and the phased array setup for acquisition with multielement transducers.
-* For ET, the eddy current setup lists the acquisition groups. Each acquisition group contains the electronic settings
-  applied to one sensor group (an array of sensors of the probe) at one frequency. In a raw dataset, the k-th time
-  sample corresponds to the k-th position of the acquisition trajectory of the probe (for a grid, the U index varying
-  fastest).
+* For ET, the eddy current setup references one acquisition group, which contains the electronic settings applied to
+  one sensor group (an array of sensors of the probe) at one frequency. Data acquired at several frequencies are
+  therefore stored in several datasets, one per acquisition group; in a raw dataset, the signals of the sensors are
+  stored along the first dimension, in the order of the sensor group, and the k-th time sample corresponds to the k-th
+  position of the acquisition trajectory of the probe (for a grid, the U index varying fastest). Data computed from
+  several acquisition groups (for instance a two-frequency mix) have a setup without acquisition group, their origin
+  being given by the processing chain.
 
 The geometric setup contains the dynamic description of the scene: inspected component, probes and acquisition
 trajectories. It is possible to define different trajectories for different probes or to have probes sharing the same

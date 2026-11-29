@@ -7,7 +7,8 @@ description: |
 
 
   RAW datasets are the entry points for the description of data that is stored as
-  time signals. 
+  time signals. A RAW dataset contains the signals of all the sensors of one acquisition group
+  (one sensor group at one frequency), given by its setup (ONDE_SETUP_ET:ACQUISITION_GROUP).
 
   To allow continuity with existing HDF5 formats, the DATA field can be either a HDF5
   dataset or a reference to a dataset located in another part of the HDF5 structure.
@@ -31,8 +32,12 @@ fields:
     required: false
     storage: A or D
     hdf5_type: H5T_STD_REF_OBJ<data> or H5T_COMPLEX
-    description: Data can be either an array or a reference to an array. Omitting
-      this field is possible, in the event when Cscan data is recorded but the underlying RAW data is not.
-      The Eddy current data are stored as complex data or by a compound of data with a real part and an imaginary part 
-      of a basic type ( H5T_FLOAT or H5T_INTEGER).
-    dimensions: 1 or [N_Time<m>]
+    short_description: Time signals of the sensors of the acquisition group, or a reference to them.
+    description: |-
+      Data can be either an array or a reference to an array. Omitting this field is possible, in the event when
+      Cscan data is recorded but the underlying raw data is not.
+      The array contains the time signal of each sensor of the acquisition group: its first dimension follows the
+      order of the sensors in the sensor group of the acquisition group (the order of SENSORS_POSITION,
+      SENSOR_POLARITY, etc.). The eddy current data are stored as complex data or as a compound of a real part and
+      an imaginary part of a basic type (H5T_FLOAT or H5T_INTEGER).
+    dimensions: 1 or [N_SENSOR<g>,N_Time<m>]
