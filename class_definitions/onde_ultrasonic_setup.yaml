@@ -193,6 +193,16 @@ fields:
       This value represents the instrument applied software gain 
       within the acquistion. This is the software gain for each A-scan    
     dimensions: '[ N_Ascan<m> ]'
+  REFRENCE_AMPLITUDE:
+    full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The reference amplitude used in the acquisition.'
+    description: |-
+      This value represents the instrument applied software gain 
+      within the acquistion. This is the software gain for each A-scan    
+    dimensions: '1'
   PRF:
     full_name: ONDE_ULTRASONIC_SETUP:PRF
     required: false
