@@ -2422,9 +2422,40 @@ event detected by the source gate and may therefore differ from one Ascan to
 another. For example, an Ascan dataset starting 10 µs before the first peak
 detected in a wider acquisition window references a gate with a START of
 -10 µs, synchronized on a gate covering the wider window with a DETECTION of
-FIRST_PEAK. The actual start time of each Ascan is stored in the ACTUAL_ASCAN_START field.</p>
+FIRST_PEAK. </p>
+<p>The actual start time of each Ascan can stored in the ACTUAL_ASCAN_START field. 
+If absent, it is assumed that all Ascans start at the same time, defined by the START attribute of the gate.</p>
 <h2 id="fields">Fields</h2>
 <div class="field-list">
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_dataset_ut_ascan-actual_ascan_start"><code>ACTUAL_ASCAN_START</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The actual start time of each Ascan.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_Ascan&lt;m&gt;]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>The actual start time of each Ascan in the dataset. This is useful when
+the Ascans are recorded or extracted from a time window that is defined
+relative to an event detected by a gate. If this field is absent, it is
+assumed that all Ascans start at the same time, defined by the START
+attribute of the gate.</p>
+</div>
+</details>
 <details class="field-details inherited-field">
 <summary>
 <div class="field-summary-header">
