@@ -175,7 +175,8 @@ ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:SIGNAL;Digitization of the emission 
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:ADC_BIT_DEPTH;This value represents the amount of bits used in the ADC  during the digitizing of the waveform in the acquistion.;O;A;H5T_INT;1;;;;
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN;This value represents the instrument hardware gain  within the acquistion. This is the total gain for each A-scan.     ;M;A;H5T_FLOAT;[ N_Ascan<m> ];;;;
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN;This value represents the instrument applied software gain  within the acquistion. This is the software gain for each A-scan    ;O;A;H5T_FLOAT;[ N_Ascan<m> ];;;;
-ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE;This value represents the instrument applied software gain  within the acquistion. This is the software gain for each A-scan    ;O;A;H5T_FLOAT;1;;;;
+ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE;This value represents the reference amplitude used in the calibration of the acquisition. ;O;A;H5T_FLOAT;1;;;;
+ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB;This value represents the reference gain in DB that was used in the calibration portion of the acquisition.    ;O;A;H5T_FLOAT;1;;;;
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:PRF;Pulse Repetition Frequency;O;D;H5T_FLOAT;[N_Ascan<m>] or [2];;;;
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:TCG_CURVE;TCG curve applied to the received signals. The amplitude correction is given for each time sample as a multiplying factor.;O;D;H5T_FLOAT;[N_Ascan<m>,N_Time<m> ];;;;
 ONDE_ULTRASONIC_SETUP;ONDE_ULTRASONIC_SETUP:PHASED_ARRAY_SETUP;;O;A;H5T_STD_REF_OBJ<ONDE_PHASED_ARRAY_SETUP>;1;;;;

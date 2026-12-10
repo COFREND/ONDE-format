@@ -2976,13 +2976,13 @@ RECTIFIED_NEGATIVE, RECTIFIED_FULL</p>
 <details class="field-details">
 <summary>
 <div class="field-summary-header">
-  <strong class="field-name" id="onde_ultrasonic_setup-refrence_amplitude"><code>REFRENCE_AMPLITUDE</code></strong>
+  <strong class="field-name" id="onde_ultrasonic_setup-reference_gain_db"><code>REFERENCE_GAIN_DB</code></strong>
   <span class="field-type" markdown="span">H5T_FLOAT</span>
   <span class="req-badge req-no">Optional</span>
 
 </div>
 
-<div class="field-summary-desc">The reference amplitude used in the acquisition.</div>
+<div class="field-summary-desc">The reference gain in dB used during the calibration of the acquisition.</div>
 
 <table class="field-meta-table">
 <tbody>
@@ -2995,8 +2995,32 @@ RECTIFIED_NEGATIVE, RECTIFIED_FULL</p>
 </table>
 </summary>
 <div class="field-content">
-<p>This value represents the instrument applied software gain 
-within the acquistion. This is the software gain for each A-scan    </p>
+<p>This value represents the reference gain in DB that was used in the calibration portion of the acquisition.    </p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_ultrasonic_setup-refrence_amplitude"><code>REFRENCE_AMPLITUDE</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The reference amplitude used in the calibration of the acquisition.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>1</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>This value represents the reference amplitude used in the calibration of the acquisition. </p>
 </div>
 </details>
 <details class="field-details">
