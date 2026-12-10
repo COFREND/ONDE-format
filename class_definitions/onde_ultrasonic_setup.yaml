@@ -198,10 +198,18 @@ fields:
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
-    short_description: 'The reference amplitude used in the acquisition.'
+    short_description: 'The reference amplitude used in the calibration of the acquisition.'
     description: |-
-      This value represents the instrument applied software gain 
-      within the acquistion. This is the software gain for each A-scan    
+      This value represents the reference amplitude used in the calibration of the acquisition. 
+    dimensions: '1'
+  REFERENCE_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The reference gain in dB used during the calibration of the acquisition.'
+    description: |-
+      This value represents the reference gain in DB that was used in the calibration portion of the acquisition.    
     dimensions: '1'
   PRF:
     full_name: ONDE_ULTRASONIC_SETUP:PRF
