@@ -23,7 +23,11 @@ description: |-
   another. For example, an Ascan dataset starting 10 µs before the first peak
   detected in a wider acquisition window references a gate with a START of
   -10 µs, synchronized on a gate covering the wider window with a DETECTION of
-  FIRST_PEAK. The actual start time of each Ascan is stored in the ACTUAL_ASCAN_START field.
+  FIRST_PEAK. 
+  
+  The actual start time of each Ascan can stored in the ACTUAL_ASCAN_START field. 
+  If absent, it is assumed that all Ascans start at the same time, defined by the START attribute of the gate.
+
 fields:
   DATA:
     full_name: ONDE_DATASET:DATA
@@ -36,6 +40,19 @@ fields:
       field is possible, in the event when Tscan or Cscan data is recorded but
       the underlying Ascan data is not.
     dimensions: 1 or [N_U<m>,N_V<m>,N_Ascan<m>,Ntime<m>]
+  ACTUAL_ASCAN_START:
+    full_name: ONDE_DATASET_UT_ASCAN:ACTUAL_ASCAN_START
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: "The actual start time of each Ascan."
+    description: |-
+      The actual start time of each Ascan in the dataset. This is useful when
+      the Ascans are recorded or extracted from a time window that is defined
+      relative to an event detected by a gate. If this field is absent, it is
+      assumed that all Ascans start at the same time, defined by the START
+      attribute of the gate.
+    dimensions: '[N_Ascan<m>]'
   GATE:
     full_name: ONDE_DATASET_UT_ASCAN:GATE
     required: false
