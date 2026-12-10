@@ -117,7 +117,7 @@ Definitions (derived from MFMC 2.0.0b specification)
 | N_Ascan\<m\>  | Number of A-Scans per dataframe in m-th dataset                         |
 | N_Prob\<m\>   | Number of probes used in m-th dataset                                   |
 | N_Comb\<k\>   | Number of probe/element combinations used in k-th focal law             |
-| N_Points\<k\> | Number of points used to describe the k-th focal law propagation_line   |
+| N_Points\<k\> | Number of points used to describe the k-th propagation_line   |
 | N_TSig\<m\>   | Number of time-points in the emission signal in the m-th dataset        |
 | N_COL\<m\>    | Number of columns in the image zone for a Tscan in the m-th dataset     |
 | N_ROW\<m\>    | Number of rows in the image zone for a Tscan in the m-th dataset        |
@@ -151,11 +151,11 @@ classDiagram
     setup <|-- setup_ut
     setup "1" o-- geometric_setup
     setup_ut "0..1" o-- ultrasonic_setup
-    ultrasonic_setup "1..n" o-- transmit_law
-    ultrasonic_setup "0..n" o-- receive_law
+    ultrasonic_setup "1..n" o-- transmit_config
+    ultrasonic_setup "0..n" o-- receive_config
     ultrasonic_setup "0..1" o-- phased_array_setup
-    transmit_law --> ut_probe
-    receive_law --> ut_probe
+    transmit_config --> ut_probe
+    receive_config --> ut_probe
     phased_array_setup --> ut_probe: emitter and receiving probes
     geometric_setup "1..n" o-- probe
     geometric_setup "1..n" o-- acquisition_trajectory
