@@ -2338,14 +2338,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../onde_ut_law/index.html" class="md-nav__link">
+      <a href="../onde_ut_reconstruction_setup/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_LAW
+    ONDE_UT_RECONSTRUCTION_SETUP
   
 
     
@@ -2365,14 +2365,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../onde_ut_reconstruction_setup/index.html" class="md-nav__link">
+      <a href="../onde_ut_tx_rx_config/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_RECONSTRUCTION_SETUP
+    ONDE_UT_TX_RX_CONFIG
   
 
     
@@ -2547,13 +2547,13 @@
 <h1 id="onde_ultrasonic_setup">ONDE_ULTRASONIC_SETUP</h1>
 <pre class="mermaid"><code>classDiagram
   ONDE_ULTRASONIC_SETUP o-- ONDE_PHASED_ARRAY_SETUP : PHASED_ARRAY_SETUP
-  ONDE_ULTRASONIC_SETUP o-- ONDE_UT_LAW : TRANSMIT_LAW
-  ONDE_ULTRASONIC_SETUP o-- ONDE_UT_LAW : RECEIVE_LAW
+  ONDE_ULTRASONIC_SETUP o-- ONDE_UT_TX_RX_CONFIG : TRANSMIT_CONFIG
+  ONDE_ULTRASONIC_SETUP o-- ONDE_UT_TX_RX_CONFIG : RECEIVE_CONFIG
   ONDE_SETUP_UT o-- ONDE_ULTRASONIC_SETUP : ULTRASONIC_SETUP
   click ONDE_PHASED_ARRAY_SETUP href "../onde_phased_array_setup/index.html"
   click ONDE_SETUP_UT href "../onde_setup/onde_setup_ut/index.html"
   click ONDE_ULTRASONIC_SETUP href "../onde_ultrasonic_setup/index.html"
-  click ONDE_UT_LAW href "../onde_ut_law/index.html"
+  click ONDE_UT_TX_RX_CONFIG href "../onde_ut_tx_rx_config/index.html"
   style ONDE_ULTRASONIC_SETUP stroke:#3f51b5,stroke-width:3px</code></pre>
 <h3 id="ultrasonic-setup">Ultrasonic setup</h3>
 <h4 id="acquisition-gate">Acquisition gate</h4>
@@ -2801,7 +2801,7 @@ reception. Multiplying factor that was applied at acquisition.</p>
 
 </div>
 
-<div class="field-summary-desc">Reference to the associated phased array setup.</div>
+<div class="field-summary-desc">Reference to an associated phased array setup.</div>
 
 <table class="field-meta-table">
 <tbody>
@@ -2842,8 +2842,8 @@ reception. Multiplying factor that was applied at acquisition.</p>
 <details class="field-details">
 <summary>
 <div class="field-summary-header">
-  <strong class="field-name" id="onde_ultrasonic_setup-receive_law"><code>RECEIVE_LAW</code></strong>
-  <span class="field-type" markdown="span">H5T_STD_REF_OBJ&lt;<a href="../onde_ut_law/index.html">ONDE_UT_LAW</a>&gt;</span>
+  <strong class="field-name" id="onde_ultrasonic_setup-receive_config"><code>RECEIVE_CONFIG</code></strong>
+  <span class="field-type" markdown="span">H5T_STD_REF_OBJ&lt;<a href="../onde_ut_tx_rx_config/index.html">ONDE_UT_TX_RX_CONFIG</a>&gt;</span>
   <span class="req-badge req-no">Optional</span>
 
 </div>
@@ -2862,10 +2862,9 @@ reception. Multiplying factor that was applied at acquisition.</p>
 </summary>
 <div class="field-content">
 <p>Each A-scan in a dataframe must be associated with both a transmit and a
-receive focal law through the datafields. These contain HDF5 references to
-the groups which provide the detailed description of each focal laws (the
-same structure is used for both transmit and receive focal laws).Mandatory
-for phased array setups.</p>
+receive configuration through the datafields. These contain HDF5 references to
+the groups which provide the detailed description of each configuration (focal 
+law for phased array and probe reference for monoelements).</p>
 </div>
 </details>
 <details class="field-details">
@@ -2950,13 +2949,13 @@ given for each time sample as a multiplying factor.</p>
 <details class="field-details">
 <summary>
 <div class="field-summary-header">
-  <strong class="field-name" id="onde_ultrasonic_setup-transmit_law"><code>TRANSMIT_LAW</code></strong>
-  <span class="field-type" markdown="span">H5T_STD_REF_OBJ&lt;<a href="../onde_ut_law/index.html">ONDE_UT_LAW</a>&gt;</span>
+  <strong class="field-name" id="onde_ultrasonic_setup-transmit_config"><code>TRANSMIT_CONFIG</code></strong>
+  <span class="field-type" markdown="span">H5T_STD_REF_OBJ&lt;<a href="../onde_ut_tx_rx_config/index.html">ONDE_UT_TX_RX_CONFIG</a>&gt;</span>
   <span class="req-badge req-yes">Required</span>
 
 </div>
 
-<div class="field-summary-desc">HDF5 reference to the transmit focal law group.</div>
+<div class="field-summary-desc">HDF5 reference to the transmit configuration group.</div>
 
 <table class="field-meta-table">
 <tbody>
@@ -2970,10 +2969,9 @@ given for each time sample as a multiplying factor.</p>
 </summary>
 <div class="field-content">
 <p>Each A-scan in a dataframe must be associated with both a transmit and a
-receive focal law through the datafields. These contain HDF5 references to
-the groups which provide the detailed description of each focal laws (the
-same structure is used for both transmit and receive focal
-laws). Mandatory for phased array setups.</p>
+receive configuration through the datafields. These contain HDF5 references to
+the groups which provide the detailed description of each configuration (focal 
+law for phased array and probe reference for monoelements).</p>
 </div>
 </details>
 <details class="field-details">

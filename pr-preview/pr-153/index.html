@@ -2183,14 +2183,14 @@
   
   
     <li class="md-nav__item">
-      <a href="onde_ut_law/index.html" class="md-nav__link">
+      <a href="onde_ut_reconstruction_setup/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_LAW
+    ONDE_UT_RECONSTRUCTION_SETUP
   
 
     
@@ -2210,14 +2210,14 @@
   
   
     <li class="md-nav__item">
-      <a href="onde_ut_reconstruction_setup/index.html" class="md-nav__link">
+      <a href="onde_ut_tx_rx_config/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_RECONSTRUCTION_SETUP
+    ONDE_UT_TX_RX_CONFIG
   
 
     
@@ -2414,7 +2414,7 @@ related to analysis, reporting…).</p>
 </tr>
 <tr>
 <td>N_Points(k)</td>
-<td>Number of points used to describe the k-th focal law propagation_line</td>
+<td>Number of points used to describe the k-th propagation_line</td>
 </tr>
 <tr>
 <td>N_TSig(m)</td>
@@ -2467,11 +2467,11 @@ concept.</p>
     setup &lt;|-- setup_ut
     setup "1" o-- geometric_setup
     setup_ut "0..1" o-- ultrasonic_setup
-    ultrasonic_setup "1..n" o-- transmit_law
-    ultrasonic_setup "0..n" o-- receive_law
+    ultrasonic_setup "1..n" o-- transmit_config
+    ultrasonic_setup "0..n" o-- receive_config
     ultrasonic_setup "0..1" o-- phased_array_setup
-    transmit_law --&gt; ut_probe
-    receive_law --&gt; ut_probe
+    transmit_config --&gt; ut_probe
+    receive_config --&gt; ut_probe
     phased_array_setup --&gt; ut_probe: emitter and receiving probes
     geometric_setup "1..n" o-- probe
     geometric_setup "1..n" o-- acquisition_trajectory

@@ -2287,14 +2287,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../onde_ut_law/index.html" class="md-nav__link">
+      <a href="../../../onde_ut_reconstruction_setup/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_LAW
+    ONDE_UT_RECONSTRUCTION_SETUP
   
 
     
@@ -2314,14 +2314,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../onde_ut_reconstruction_setup/index.html" class="md-nav__link">
+      <a href="../../../onde_ut_tx_rx_config/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONDE_UT_RECONSTRUCTION_SETUP
+    ONDE_UT_TX_RX_CONFIG
   
 
     
@@ -2558,6 +2558,36 @@ the extraction  can be either <em>TIME_OF_FLIGHT</em>, <em>AMPLITUDE</em>, <em>D
 <p>The field contains either an array containing the CScan data (3D hdf5 dataset) or a reference to this array (hdf5 reference stored as an attribute).
 Dimensions of this array are [N_U<m>, N_V<m>, N_Ascan<m>]
 In the case of monoelement scans, the third dimension is therefore of size 1.</p>
+</div>
+</details>
+<details class="field-details inherited-field">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_dataset_ut_cscan-data_valid"><code>DATA_VALID</code></strong>
+  <span class="field-type" markdown="span">H5T_ENUM that maps 0 to FALSE and 1 to TRUE on a 1 byte integer</span>
+  <span class="req-badge req-no">Optional</span>
+
+    <span class="inherited-badge" markdown="span">Inherited from <a href="../../index.html">ONDE_DATASET</a></span>
+
+</div>
+
+<div class="field-summary-desc">Data validity mask that indicates that the corresponding data element is valid if the mask is TRUE.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">D</span></td></tr>
+
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>This field is used to identify portions of the data array that do not correspond to valid data. For example, if acquisition failed for a particular A-scan, fill the corresponding entry(s) in the DATA_VALID array with FALSE.</p>
+<p>The DATA_VALID array should have the same number of dimensions as the DATA array, but some of these dimensions can be singleton (length 1) indicating broadcast along that dimension. For example, the final DATA dimension in an A-scan dataset corresponds to time. If the last dimension of the DATA_VALID array is length 1, then each A-scan is either all valid or all invalid. If the last dimension length instead matches the corresponding DATA dimension length, then that would allow each sample of the A-scan to be marked independently as valid or invalid. (Note that the ONDE_DATASET_UT_ASCAN specifies that there can be only one contiguous valid portion of each A-scan. For example, 000111000 would be acceptable, but not 011001100)</p>
+<p>In general, unless otherwise specified, invalid portions of the DATA field should be filled with zeros for integer data types or with not-a-number (NaN) for floating-point data types. If a large number of invalid entries are anticipated then consider using HDF5 compression for the DATA field (and perhaps also the DATA_VALID field) to avoid wasting storage space.</p>
+<p>If DATA_VALID is not specified, then it is assumed that all DATA entries are valid.</p>
 </div>
 </details>
 <details class="field-details inherited-field">
