@@ -190,32 +190,30 @@ fields:
     required: false
     storage: attribute
     hdf5_type: H5T_STD_REF_OBJ<ONDE_PHASED_ARRAY_SETUP>
-    short_description: 'Reference to the associated phased array setup.'
+    short_description: 'Reference to an associated phased array setup.'
     description: ''
     dimensions: '1'
-  TRANSMIT_LAW:
-    full_name: ONDE_ULTRASONIC_SETUP:TRANSMIT_LAW
+  TRANSMIT_CONFIG:
+    full_name: ONDE_ULTRASONIC_SETUP:TRANSMIT_CONFIG
     required: true
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_LAW>
-    short_description: 'HDF5 reference to the transmit focal law group.'
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_TX_RX_CONFIG>
+    short_description: 'HDF5 reference to the transmit configuration group.'
     description: |-
       Each A-scan in a dataframe must be associated with both a transmit and a
-      receive focal law through the datafields. These contain HDF5 references to
-      the groups which provide the detailed description of each focal laws (the
-      same structure is used for both transmit and receive focal
-      laws). Mandatory for phased array setups.
+      receive configuration through the datafields. These contain HDF5 references to
+      the groups which provide the detailed description of each configuration (focal 
+      law for phased array and probe reference for monoelements).
     dimensions: '[N_Ascan<m>] or [N_U<m>, N_V<m>, N_Ascan<m>]'
-  RECEIVE_LAW:
-    full_name: ONDE_ULTRASONIC_SETUP:RECEIVE_LAW
+  RECEIVE_CONFIG:
+    full_name: ONDE_ULTRASONIC_SETUP:RECEIVE_CONFIG
     required: false
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_LAW>
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_TX_RX_CONFIG>
     short_description: 'HDF5 reference to the receive focal law group.'
     description: |-
       Each A-scan in a dataframe must be associated with both a transmit and a
-      receive focal law through the datafields. These contain HDF5 references to
-      the groups which provide the detailed description of each focal laws (the
-      same structure is used for both transmit and receive focal laws).Mandatory
-      for phased array setups.
+      receive configuration through the datafields. These contain HDF5 references to
+      the groups which provide the detailed description of each configuration (focal 
+      law for phased array and probe reference for monoelements).
     dimensions: '[N_Ascan<m>] or [N_U<m>, N_V<m>, N_Ascan<m>]'
