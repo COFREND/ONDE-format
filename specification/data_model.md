@@ -292,12 +292,12 @@ The following example indicates how a simple class is represented in the csv tab
 Let `ONDE_MYCLASS` be a class with optional field `COORDINATES` (an XYZ triplet), a field `DIMENSION` and a field `TABLE` (of size `[DIMENSION, 3]`).
 The csv table will look like this:
 
-|Class|Name|Comment|M/O|D/A|Type|Dimensions|Min|Max|Accessory Class|
-|---|---|---|---|---|---|---|---|---|---|
-|ONDE_MYCLASS|ONDE:TYPE|["ONDE_MYCLASS"]|M|A|H5T_STRING|[1]|||||
-|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT|[3]||||
-|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER|1|1|||
-|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]||||
+|Class|Name|Comments|M or O|D or A|Type|Dims|Size or content|Min|Max|Accessory Class|
+|---|---|---|---|---|---|---|---|---|---|---|
+|ONDE_MYCLASS|ONDE:TYPE||M|A|H5T_STRING|[1]|["ONDE_MYCLASS"]||||
+|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT|[3]|||||
+|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER|1||1|||
+|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]|||||
 
 #### Representation of a subclass in the csv table
 
@@ -306,34 +306,37 @@ In the csv file, the class hierarchy is described in the Class column. The class
 Let `ONDE_MYSUBCLASS` be a subclass of `ONDE_MYCLASS`, adding the extra attribute `MY_VALUE`.
 The csv table will look like this:
 
-|Class|Name|Comment|M/O|D/A|Type|Dimensions|Min|Max|Accessory Class|
-|---|---|---|---|---|---|---|---|---|---|
-|ONDE_MYCLASS|ONDE:TYPE|["ONDE_MYCLASS"]|M|A|H5T_STRING|[1]|||||
-|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT||[3]||||
-|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER||1|1|||
-|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]||||
-|ONDE_MYSUBCLASS|ONDE:TYPE||M|A|H5T_STRING|["ONDE_MYCLASS","ONDE_MYSUBCLASS"]|[2]|||||
-|ONDE_MYSUBCLASS|ONDE_MYSUBCLASS:MY_VALUE||M|A|H5T_FLOAT|1||||
+|Class|Name|Comments|M or O|D or A|Type|Dims|Size or content|Min|Max|Accessory Class|
+|---|---|---|---|---|---|---|---|---|---|---|
+|ONDE_MYCLASS|ONDE:TYPE||M|A|H5T_STRING|[1]|["ONDE_MYCLASS"]||||
+|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT|[3]|||||
+|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER|1||1|||
+|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]|||||
+|ONDE_MYSUBCLASS|ONDE:TYPE||M|A|H5T_STRING|[2]|["ONDE_MYCLASS", "ONDE_MYSUBCLASS"]||||
+|ONDE_MYSUBCLASS|ONDE_MYSUBCLASS:MY_VALUE||M|A|H5T_FLOAT|1|||||
 
 The HDF5 file will contain an HDF5 group with attribute `ONDE_TYPE` (containing `["ONDE_MYCLASS","ONDE_MYSUBCLASS"]`), and with attributes `ONDE_MYCLASS:COORDINATES`, `ONDE_MYCLASS:DIMENSION`, `ONDE_MYSUBCLASS:MY_VALUE` and with an HDF5 dataset named `ONDE_MYCLASS:TABLE`.
 
 #### Representation of an accessory class in the csv table
 
-In the csv file, an accessory class is defined in the same way as any other class, with the exception that it has a `ONDE:ACCESSORY_CLASS` attribute refering to its own name.
-Another class will refer to this accessory class to aggregate its content through an `ONDE:TYPE_TAGS` attribute that contains a list of accessory classes.
+In the csv file, an accessory class is defined in the same way as any other class, with the exception that it has a `ONDE:ACCESSORY_CLASS` row referring to its own name and `True` in the *Accessory Class* column of its `ONDE:TYPE` row.
+Another class will refer to this accessory class to aggregate its content through an `ONDE:TYPE_TAGS` attribute that contains a list of accessory classes. This referencing class also has one `ONDE:ACCESSORY_CLASS` row for each of its accessory classes, giving the name of the accessory class and indicating in the *M or O* column whether the accessory class is mandatory or optional for the referencing class.
 
-Let `ONDE_MY_ACCESSORY_CLASS` be an accessory class having a string attribute `MY_STRING` aggregated in `ONDE_MYCLASS`.
+The `ONDE:ACCESSORY_CLASS` rows only describe the relationship between the classes. They do not correspond to an attribute in the HDF5 file.
+
+Let `ONDE_MY_ACCESSORY_CLASS` be an accessory class having a string attribute `MY_STRING`, aggregated in `ONDE_MYCLASS` as an optional accessory class.
 The csv table will look like this:
 
-|Class|Name|Comment|M/O|D/A|Type|Dimensions|Min|Max|Accessory Class|
-|---|---|---|---|---|---|---|---|---|---|
-|ONDE_MYCLASS|ONDE:TYPE|["ONDE_MYCLASS"]|M|A|H5T_STRING|[1]|||||
-|ONDE_MYCLASS|ONDE:TYPE_TAGS|["ONDE_MY_ACCESSORY_CLASS"]|M|A|H5T_STRING|[1]|||||
-|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT|[3]||||
-|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER|1|1|||
-|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]||||
-|ONDE_MY_ACCESSORY_CLASS|ONDE:TYPE|["ONDE_MY_ACCESSORY_CLASS"]|M|A|H5T_STRING|[1]|||True|
-|ONDE_MY_ACCESSORY_CLASS|ONDE:ACCESSORY_CLASS|"ONDE_MY_ACCESSORY_CLASS"|M|A|H5T_STRING|1|||||
-|ONDE_MY_ACCESSORY_CLASS|ONDE_MY_ACCESSORY_CLASS:MY_STRING||M|A|H5T_STRING|1||||
+|Class|Name|Comments|M or O|D or A|Type|Dims|Size or content|Min|Max|Accessory Class|
+|---|---|---|---|---|---|---|---|---|---|---|
+|ONDE_MYCLASS|ONDE:TYPE||M|A|H5T_STRING|[1]|["ONDE_MYCLASS"]||||
+|ONDE_MYCLASS|ONDE:ACCESSORY_CLASS|ONDE_MY_ACCESSORY_CLASS is an optional accessory class of ONDE_MYCLASS.|O|A|H5T_STRING|1|"ONDE_MY_ACCESSORY_CLASS"||||
+|ONDE_MYCLASS|ONDE:TYPE_TAGS||M|A|H5T_STRING|[*]|["ONDE_MY_ACCESSORY_CLASS"]||||
+|ONDE_MYCLASS|ONDE_MYCLASS:COORDINATES||O|A|H5T_FLOAT|[3]|||||
+|ONDE_MYCLASS|ONDE_MYCLASS:DIMENSION||M|A|H5T_INTEGER|1||1|||
+|ONDE_MYCLASS|ONDE_MYCLASS:TABLE||M|D|H5T_FLOAT|[ONDE_MYCLASS:DIMENSION,3]|||||
+|ONDE_MY_ACCESSORY_CLASS|ONDE:TYPE||M|A|H5T_STRING|[1]|["ONDE_MY_ACCESSORY_CLASS"]|||True|
+|ONDE_MY_ACCESSORY_CLASS|ONDE:ACCESSORY_CLASS|Defines the ONDE_MY_ACCESSORY_CLASS accessory class.|M|A|H5T_STRING|1|"ONDE_MY_ACCESSORY_CLASS"||||
+|ONDE_MY_ACCESSORY_CLASS|ONDE_MY_ACCESSORY_CLASS:MY_STRING||M|A|H5T_STRING|1|||||
 
 The HDF5 file will contain an HDF group with attribute `ONDE_TYPE` (containing `['ONDE_MYCLASS']`) and with attributes `ONDE_MYCLASS:COORDINATES`, `ONDE_MYCLASS:DIMENSION`, `ONDE_MY_ACCESSORY_CLASS:MY_STRING` and with an HDF5 dataset named `ONDE_MYCLASS:TABLE`.
