@@ -52,7 +52,7 @@ fields:
       relative to an event detected by a gate. If this field is absent, it is
       assumed that all Ascans start at the same time, defined by the START
       attribute of the gate.
-    dimensions: '[N_Ascan<m>]'
+    dimensions: '[N_U<m>,N_V<m>,N_Ascan<m>]'
   GATE:
     full_name: ONDE_DATASET_UT_ASCAN:GATE
     required: false
