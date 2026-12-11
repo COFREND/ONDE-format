@@ -26,7 +26,21 @@ description: |-
     The ADC_BIT_DEPTH is the number of bits used by the Analog-to-Digital Converter  to digitize the A-scan signal. 
     APPLIED_HARDWARE_GAIN represents the hardware gain setting used during the acquisiton of the waveform. APPLIED_SOFTWARE_GAIN
     represents the software gain setting used within the instrument during the waveform acquisiton.
-    
+
+    The following figure shows how the ultrasonic acquisition settings affect
+    `ONDE_DATASET:DATA` and how the dataset's dimension references are used to
+    display the recorded waveform. `ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN` is
+    applied before digitization and is already reflected in the stored samples.
+    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN` changes only the displayed
+    representation. The raw encoding bounds are described by
+    `ONDE_DATASET:MIN` and `ONDE_DATASET:MAX`, while
+    `ONDE_DATASET:AMPLITUDE_DIMENSION` and
+    `ONDE_DATASET:INDEX_DIMENSIONS` map the stored values and indices to
+    engineering units.
+
+    ![Digitizing and display scaling for recorded A-scan data](../images/media/dataset_digitizing_display_scaling.png "Digitizing and display scaling")
+
+     
     #### TCG curves
 
     The curve is specified in the TCG_CURVE field. It is provided for the entire
@@ -181,7 +195,7 @@ fields:
     short_description: 'The instrument hardware gain used during the acquisition.'
     description: |-
       This value represents the instrument hardware gain 
-      within the acquistion. This is the total gain for each A-scan.     
+      within the acquistion. It is assumed that the ascan data in ONDE_DATASET_UT already has this gain applied.
     dimensions: '[ N_Ascan<m> ]'
   ANALYSIS_GAIN:
     full_name: ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN
@@ -191,7 +205,7 @@ fields:
     short_description: 'The software gain setting used during data analysis and after acquisition.'
     description: |-
       This value represents the instrument applied software gain 
-      within the acquistion. This is the software gain for each A-scan    
+      within the acquistion. This software gain should be applied to ONDE_DATASET_UT when reconstructing displayable waveforms.
     dimensions: '[ N_Ascan<m> ]'
   REFRENCE_AMPLITUDE:
     full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE

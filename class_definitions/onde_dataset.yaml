@@ -7,6 +7,13 @@ description: |
 
   The DATE_AND_TIME and OPERATOR fields allow to give indication on the context of the acquisition. 
 
+  ### Digitizing and display scaling
+
+  The relationship between `ONDE_DATASET:DATA`, the raw encoding bounds,
+  dimension scaling, and the applicable ultrasonic acquisition and analysis
+  settings is described under
+  [Digitizer information](onde_ultrasonic_setup.md#digitizer-information).
+
   ### Notes on groups
 
     The following links provide explanatory notes for the ONDE groups that are described in the [YAML schemas](https://github.com/COFREND/ONDE-format/tree/main/class_definitions).
@@ -134,4 +141,3 @@ fields:
       This value represents the maximum possible raw or digitized value for the
       dataset used within the acquisition.
     dimensions: '1'
-  
