@@ -22,9 +22,10 @@ fields:
     full_name: ONDE_UT_TX_RX_CONFIG:PROBE
     required: true
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_PROBE>
-    short_description: 'A reference to the ultrasonic probe used in this focal law.'
-    description: ''
+    hdf5_type: H5T_INTEGER
+    short_description: 'The index of the PROBE in the PROBE_LIST available in ONDE_GEOMETRIC_SETUP.'
+    description: 'This field describes the probe number(s) on which the elements referred by ELEMENT are defined.
+     The PROBE_LIST is available in ONDE_GEOMETRIC_SETUP.'
     dimensions: '[N_Comb<k>]'
   ELEMENT:
     full_name: ONDE_UT_TX_RX_CONFIG:ELEMENT
