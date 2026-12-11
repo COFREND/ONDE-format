@@ -28,6 +28,11 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
             else:
                 classes_data.append(data)
             
+    # Accessory classes are the ones listed in the accessories of another class
+    accessory_classes = set()
+    for c_data in classes_data:
+        accessory_classes.update(c_data.get('accessories') or [])
+
     # Inject TYPE fields dynamically based on inheritance for classes
     def get_inheritance_chain_dict(c_name, visited=None):
         """returns inheritance list with base class first"""
@@ -44,6 +49,18 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
             chain = get_inheritance_chain_dict(parent, visited) + chain # list concatenation
         
         return chain
+
+    def get_accessory_class_field(acc_name, required, description):
+        """returns the ONDE:ACCESSORY_CLASS field referring to the given accessory class"""
+        return {
+            'full_name': 'ONDE:ACCESSORY_CLASS',
+            'required': required,
+            'storage': 'attribute',
+            'hdf5_type': 'H5T_STRING',
+            'description': description,
+            'dimensions': '1',
+            'allowed_values': f'"{acc_name}"'
+        }
 
     for c_data in classes_data:
         cls_name = c_data.get('onde_class', '')
@@ -66,6 +83,20 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
         
         fields = c_data.get('fields', {})
         new_fields = {'TYPE': type_field}
+
+        # An accessory class has an ONDE:ACCESSORY_CLASS row referring to its own name
+        if cls_name in accessory_classes:
+            new_fields['ACCESSORY_CLASS'] = get_accessory_class_field(
+                cls_name, True, f'Defines the {cls_name} accessory class.')
+
+        # A class has one ONDE:ACCESSORY_CLASS row per accessory class it aggregates,
+        # mandatory or optional depending on whether the accessory class is required
+        for acc_name, acc_data in (c_data.get('accessories') or {}).items():
+            required = bool(acc_data.get('required'))
+            status = 'a mandatory' if required else 'an optional'
+            new_fields[f'ACCESSORY_CLASS:{acc_name}'] = get_accessory_class_field(
+                acc_name, required, f'{acc_name} is {status} accessory class of {cls_name}.')
+
         new_fields.update(fields)
         c_data['fields'] = new_fields
             
@@ -136,6 +167,9 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                 if ref_target:
                     hdf5_type = f"{hdf5_type}<{ref_target}>"
                     
+                # An accessory class is flagged on its ONDE:TYPE row
+                is_accessory = cls_name in accessory_classes and field.get('full_name') == 'ONDE:TYPE'
+
                 row = [
                     cls_name,
                     field.get('full_name', ''),
@@ -147,7 +181,7 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
                     field.get('allowed_values', ''),
                     field.get('min_value', ''),
                     field.get('max_value', ''),
-                    ''
+                    'True' if is_accessory else ''
                 ]
                 
                 # Format without strict CSV quoting to preserve intended json-like arrays and pipe-separations
