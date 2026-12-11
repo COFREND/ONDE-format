@@ -1,6 +1,9 @@
 onde_class: ONDE_DIMENSION
 inherits: []
-description: ''
+description: |-
+  For an example of using dimension scale, offset, coordinate, and units to
+  interpret recorded A-scan values and sample indices, see the
+  [digitizing and display scaling diagram](onde_ultrasonic_setup.md#digitizer-information).
 fields:
   COORDINATE:
     full_name: ONDE_DIMENSION:COORDINATE
