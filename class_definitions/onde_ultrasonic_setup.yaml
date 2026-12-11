@@ -96,7 +96,7 @@ fields:
     description: |-
       Defines if the data are FULL_WAVE or RECTIFIED_POSITIVE,
       RECTIFIED_NEGATIVE, RECTIFIED_FULL
-    allowed_values: '"FULL_WAVE","RECTIFIED_POSITIVE","RECTIFIED_NEGATIVE","RECTIFIED_FULL"'
+    allowed_values: '"FULL_WAVE"|"RECTIFIED_POSITIVE"|"RECTIFIED_NEGATIVE"|"RECTIFIED_FULL"'
   FILTER_TYPE:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_TYPE
     required: false
@@ -106,7 +106,7 @@ fields:
     description: |-
       Defines the type of filtering applied to the signals: NO_FILTER,
       LOW_PASS, HIGH_PASS, BAND_PASS, OTHER
-    allowed_values: '"NO_FILTER","LOW_PASS","HIGH_PASS","BAND_PASS","OTHER"'
+    allowed_values: '"NO_FILTER"|"LOW_PASS"|"HIGH_PASS"|"BAND_PASS"|"OTHER"'
   FILTER_PARAMETERS:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_PARAMETERS
     required: false
