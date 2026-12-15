@@ -47,7 +47,7 @@ fields:
     storage: attribute
     hdf5_type: H5T_STRING
     description: |
-      The UUID field is a mandatory  universally unique identifier. This field is intended to uniquely identify this dataset among all others that have ever been created or ever will be created, even those with exactly the same content. This field is stored as a string.
+      The UUID field is a mandatory (for datasets) universally unique identifier. This field is intended to uniquely identify this dataset among all others that have ever been created or ever will be created, even those with exactly the same content. This field is stored as a string.
 
       For compatibility with future improvements to the specification, readers should treat the strings as opaque sequences of characters. Readers should  be able to accommodate strings of up to 512 characters and  consisting of the following ASCII characters: 0-9, a-z, A-Z, and the following 19 symbols: ";/?:@&=+$,-_.!~*'()" (not including the double quote).
 
