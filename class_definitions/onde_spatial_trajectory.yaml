@@ -24,7 +24,7 @@ description: |-
 fields:
   TRAJECTORY:
     full_name: ONDE_SPATIAL_TRAJECTORY:TRAJECTORY
-    required: false
+    required: true
     storage: dataset
     hdf5_type: H5T_FLOAT
     short_description: A 3D array detailing the positions and orientations of the acquisition frame across the trajectory. Each point is defined by 3D coordinates and a quaternion.
