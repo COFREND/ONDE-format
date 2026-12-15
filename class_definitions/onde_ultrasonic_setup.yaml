@@ -18,20 +18,39 @@ description: |-
 
     #### Gain
 
-    GAIN indicates the total gain for each A-scan during reception. It is a
-    multiplying factor that was applied at acquisition.
+    `ACQUISITION_GAIN_DB` indicates the total gain applied by the acquisition
+    system to each A-scan. It is expressed in decibels (dB) and is already
+    reflected in `ONDE_DATASET:DATA`. Its equivalent linear amplitude
+    multiplier is `10^(ACQUISITION_GAIN_DB / 20)`.
+
+    When available, `ANALOG_GAIN_DB` records the portion applied before the
+    analog-to-digital converter (ADC), and `DIGITAL_GAIN_DB` records the portion
+    applied by the acquisition system after the ADC. These component fields are
+    optional; `ACQUISITION_GAIN_DB` is always required. When both components
+    are provided, their sum must equal `ACQUISITION_GAIN_DB`. If only one
+    component is provided, the omitted component is unknown and must not be
+    assumed to be zero.
+
+    `ANALYSIS_GAIN_DB` is optional display or post-processing gain. It is not
+    included in `ACQUISITION_GAIN_DB` and does not modify the stored samples.
+    A viewer applies it only when requested.
     
     #### Digitizer Information
-    Each acquisition may have an associated ADC_BIT_DEPTH.
-    The ADC_BIT_DEPTH is the number of bits used by the Analog-to-Digital Converter  to digitize the A-scan signal. 
-    APPLIED_HARDWARE_GAIN represents the hardware gain setting used during the acquisiton of the waveform. APPLIED_SOFTWARE_GAIN
-    represents the software gain setting used within the instrument during the waveform acquisiton.
+    Each acquisition may have an associated `ADC_BIT_DEPTH`. `ADC_BIT_DEPTH`
+    is the number of bits used by the analog-to-digital converter to digitize
+    the A-scan signal. `ANALOG_GAIN_DB`, when available, describes the gain
+    applied before conversion. `DIGITAL_GAIN_DB`, when available, describes
+    gain applied by the acquisition system after conversion. Their required
+    total is recorded in `ACQUISITION_GAIN_DB`.
 
-    The following figure shows how the ultrasonic acquisition settings affect
+    The first figure shows how the ultrasonic acquisition settings affect
     `ONDE_DATASET:DATA` and how the dataset's dimension references are used to
-    display the recorded waveform. `ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN` is
-    applied before digitization and is already reflected in the stored samples.
-    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN` changes only the displayed
+    display the recorded waveform. The analog component of
+    `ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN_DB` is applied before digitization,
+    while its digital component is applied by the acquisition system after
+    digitization. The total acquisition gain is already reflected in the stored
+    samples.
+    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB` changes only the displayed
     representation. The raw encoding bounds are described by
     `ONDE_DATASET:MIN` and `ONDE_DATASET:MAX`, while
     `ONDE_DATASET:AMPLITUDE_DIMENSION` and
@@ -40,12 +59,28 @@ description: |-
 
     ![Digitizing and display scaling for recorded A-scan data](../images/media/dataset_digitizing_display_scaling.png "Digitizing and display scaling")
 
+    The second figure shows how `ONDE_DATASET:AMPLITUDE_DIMENSION`,
+    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB`,
+    `ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE`, and
+    `ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB` relate the scaled waveform to a
+    percent full-screen-height display. `REFERENCE_AMPLITUDE` records the
+    percentage assigned to the measured reference echo. It does not by itself
+    convert raw sample codes into percent full-screen height; the conversion
+    also requires calibrated amplitude scaling or a measured reference-echo
+    amplitude.
+
+    ![Reference-amplitude calibration and percent full-screen-height display](../images/media/reference_amplitude_fsh_scaling.png "Reference-amplitude calibration and percent full-screen-height display")
+
      
     #### TCG curves
 
     The curve is specified in the TCG_CURVE field. It is provided for the entire
-    acquisition gate. The amplification must be cumulated to the global one
-    defined by the GAIN attribute.
+    acquisition gate. It records the time-varying linear amplitude multiplier
+    applied in addition to the global gain recorded by `ACQUISITION_GAIN_DB`.
+    When a combined linear multiplier is needed, the global gain contribution
+    is `10^(ACQUISITION_GAIN_DB / 20)`. Because the applied acquisition gain and
+    TCG are already reflected in `ONDE_DATASET:DATA`, they must not be applied a
+    second time merely to reconstruct the recorded waveform.
 
     #### Laws
 
@@ -116,7 +151,7 @@ fields:
     description: |-
       Defines if the data are FULL_WAVE or RECTIFIED_POSITIVE,
       RECTIFIED_NEGATIVE, RECTIFIED_FULL
-    allowed_values: '"FULL_WAVE","RECTIFIED_POSITIVE","RECTIFIED_NEGATIVE","RECTIFIED_FULL"'
+    allowed_values: '"FULL_WAVE"|"RECTIFIED_POSITIVE"|"RECTIFIED_NEGATIVE"|"RECTIFIED_FULL"'
   FILTER_TYPE:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_TYPE
     required: false
@@ -126,7 +161,7 @@ fields:
     description: |-
       Defines the type of filtering applied to the signals: NO_FILTER,
       LOW_PASS, HIGH_PASS, BAND_PASS, OTHER
-    allowed_values: '"NO_FILTER","LOW_PASS","HIGH_PASS","BAND_PASS","OTHER"'
+    allowed_values: '"NO_FILTER"|"LOW_PASS"|"HIGH_PASS"|"BAND_PASS"|"OTHER"'
   FILTER_PARAMETERS:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_PARAMETERS
     required: false
@@ -179,42 +214,78 @@ fields:
     dimensions: '[N_TSig<m>,2]'
   ADC_BIT_DEPTH:
     full_name: ONDE_ULTRASONIC_SETUP:ADC_BIT_DEPTH
-    required: false
+    required: true
     storage: attribute
     hdf5_type: H5T_INT
-    short_description: 'The amount of bits used in ADC of waveform'
+    short_description: 'The number of bits used by the ADC to digitize the waveform.'
     description: |-
-      This value represents the amount of bits used in the ADC 
-      during the digitizing of the waveform in the acquistion.
+      This value represents the number of bits used by the ADC to digitize the
+      waveform during acquisition.
     dimensions: '1'
-  ACQUISITION_GAIN:
-    full_name: ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN
+  ANALOG_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ANALOG_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The analog gain applied to the ultrasonic signal before the ADC.'
+    description: |-
+      This optional value records, in dB, the portion of acquisition gain
+      applied to the waveform before it is digitized by the ADC. If both
+      ANALOG_GAIN_DB and DIGITAL_GAIN_DB are provided, their sum must equal
+      ACQUISITION_GAIN_DB.
+    dimensions: '[N_Ascan<m>]'
+  DIGITAL_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:DIGITAL_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The digital gain applied by the acquisition system after the ADC.'
+    description: |-
+      This optional value records, in dB, the portion of acquisition gain
+      applied by the acquisition system after the waveform is digitized by the
+      ADC. If both ANALOG_GAIN_DB and DIGITAL_GAIN_DB are provided, their sum
+      must equal ACQUISITION_GAIN_DB.
+    dimensions: '[N_Ascan<m>]'
+  ACQUISITION_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN_DB
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
-    short_description: 'The instrument hardware gain used during the acquisition.'
+    short_description: 'The total gain applied by the acquisition system.'
     description: |-
-      This value represents the instrument hardware gain 
-      within the acquistion. It is assumed that the ascan data in ONDE_DATASET_UT already has this gain applied.
-    dimensions: '[ N_Ascan<m> ]'
-  ANALYSIS_GAIN:
-    full_name: ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN
+      This required value records, in dB, the total gain applied by the
+      acquisition system. It includes both analog gain applied before the ADC
+      and digital gain applied by the acquisition system after the ADC.
+      ANALOG_GAIN_DB and DIGITAL_GAIN_DB are optional component values. When
+      both components are provided, their sum must equal ACQUISITION_GAIN_DB.
+      If only one component is provided, the omitted component is unknown and
+      must not be assumed to be zero. The A-scan samples in ONDE_DATASET:DATA
+      already reflect this acquisition gain.
+    dimensions: '[N_Ascan<m>]'
+  ANALYSIS_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
     short_description: 'The software gain setting used during data analysis and after acquisition.'
     description: |-
-      This value represents the instrument applied software gain 
-      within the acquistion. This software gain should be applied to ONDE_DATASET_UT when reconstructing displayable waveforms.
-    dimensions: '[ N_Ascan<m> ]'
-  REFRENCE_AMPLITUDE:
+      This optional value records, in dB, software gain used for display or
+      post-processing after acquisition. It is not part of
+      ACQUISITION_GAIN_DB and does not modify ONDE_DATASET:DATA. A viewer may
+      apply this gain when requested; it must not apply it automatically when
+      reconstructing the recorded waveform.
+    dimensions: '[N_Ascan<m>]'
+  REFERENCE_AMPLITUDE:
     full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
-    short_description: 'The reference amplitude used in the calibration of the acquisition.'
+    short_description: 'The reference amplitude as a percentage of full-screen height. The default value is 80.0%.'
     description: |-
-      This value represents the reference amplitude used in the calibration of the acquisition. 
+      This value represents the reference amplitude as a percentage of the
+      A-scan full-screen height. Percentage values use the range 0.0 to 100.0;
+      for example, 80 percent full-screen height is stored as 80.0, not 0.8.
+      The default value is 80.0.
     dimensions: '1'
   REFERENCE_GAIN_DB:
     full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB
@@ -223,7 +294,10 @@ fields:
     hdf5_type: H5T_FLOAT
     short_description: 'The reference gain in dB used during the calibration of the acquisition.'
     description: |-
-      This value represents the reference gain in DB that was used in the calibration portion of the acquisition.    
+      This value represents the reference gain in dB that was used during
+      acquisition calibration. The reference gain is useful for inspections
+      requiring the establishment of a reference gain and the addition or
+      subtraction of an adjustment gain.
     dimensions: '1'
   PRF:
     full_name: ONDE_ULTRASONIC_SETUP:PRF
@@ -242,7 +316,7 @@ fields:
     description: |-
       TCG curve applied to the received signals. The amplitude correction is
       given for each time sample as a multiplying factor.
-    dimensions: '[N_Ascan<m>,N_Time<m> ]'
+    dimensions: '[N_Ascan<m>,N_Time<m>]'
   PHASED_ARRAY_SETUP:
     full_name: ONDE_ULTRASONIC_SETUP:PHASED_ARRAY_SETUP
     required: false
