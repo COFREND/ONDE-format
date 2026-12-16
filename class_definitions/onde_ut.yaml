@@ -4,6 +4,7 @@ description: |
 
   This class specifies the UT file type and provides a place for including top level fields. It explicitly references all of the classes that are expected in this file type.
 expected_classes:
+  - ONDE
   - ONDE_DATASET
   - ONDE_DATASET_UT
   - ONDE_DATASET_UT_ASCAN
