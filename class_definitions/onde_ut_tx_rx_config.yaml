@@ -1,27 +1,34 @@
-onde_class: ONDE_UT_LAW
+onde_class: ONDE_UT_TX_RX_CONFIG
 inherits: [ ]
 description: |-
-  ### Law
+  ### Transmit or Receive Configuration
+  
+  This class describes the configuration of a given transmit or receive configuration.
   
   For multielements, these groups describe the settings of a given transmit or receive law. PROBE and ELEMENT give the
-  probe and element number to which the DELAY and WEIGHTING apply.
+  probe and element number to which the DELAY_LAW and WEIGHTING_LAW values apply.
+
+  The monoelement case is a special case of the multielement case where only one element is used. 
+  In this case, the PROBE and ELEMENT fields are still present but contain only one value.
+  The DELAY_LAW and WEIGHTING_LAW fields can be omitted.
   
   The format also allows to store an information about the corresponding ultrasonic path.
-  
   PROPAGATION_LINE represents the ultrasonic ray along which the data is to be represented in a true visualisation. It
   contains at least two points in the Probe Coordinates Frame corresponding to the start and end of the ray. (x,y,z)
   positions in Probe Coordinate Frame and time of flight are stored.
+  
 fields:
   PROBE:
-    full_name: ONDE_UT_LAW:PROBE
+    full_name: ONDE_UT_TX_RX_CONFIG:PROBE
     required: true
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_PROBE>
-    short_description: 'A reference to the ultrasonic probe used in this focal law.'
-    description: ''
+    hdf5_type: H5T_INTEGER
+    short_description: 'The index of the PROBE in the PROBE_LIST available in ONDE_GEOMETRIC_SETUP.'
+    description: 'This field describes the probe number(s) on which the elements referred by ELEMENT are defined.
+     The PROBE_LIST is available in ONDE_GEOMETRIC_SETUP.'
     dimensions: '[N_Comb<k>]'
   ELEMENT:
-    full_name: ONDE_UT_LAW:ELEMENT
+    full_name: ONDE_UT_TX_RX_CONFIG:ELEMENT
     required: true
     storage: dataset
     hdf5_type: H5T_INTEGER
@@ -29,7 +36,7 @@ fields:
     description: ''
     dimensions: '[N_Comb<k>]'
   DELAY:
-    full_name: ONDE_UT_LAW:DELAY
+    full_name: ONDE_UT_TX_RX_CONFIG:DELAY_LAW
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
@@ -40,7 +47,7 @@ fields:
       delay for all Probe Element Combinations.
     dimensions: '[N_Comb<k>]'
   WEIGHTING:
-    full_name: ONDE_UT_LAW:WEIGHTING
+    full_name: ONDE_UT_TX_RX_CONFIG:WEIGHTING_LAW
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT
@@ -50,7 +57,7 @@ fields:
       in the focal law. The default is one for all Probe Element Combinations.
     dimensions: '[N_Comb<k>]'
   PROPAGATION_LINE:
-    full_name: ONDE_UT_LAW:PROPAGATION_LINE
+    full_name: ONDE_UT_TX_RX_CONFIG:PROPAGATION_LINE
     required: false
     storage: dataset
     hdf5_type: H5T_FLOAT

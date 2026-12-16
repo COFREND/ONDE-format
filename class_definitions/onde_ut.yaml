@@ -4,6 +4,7 @@ description: |
 
   This class specifies the UT file type and provides a place for including top level fields. It explicitly references all of the classes that are expected in this file type.
 expected_classes:
+  - ONDE
   - ONDE_DATASET
   - ONDE_DATASET_UT
   - ONDE_DATASET_UT_ASCAN
@@ -38,7 +39,7 @@ expected_classes:
   - ONDE_SPATIAL_TRAJECTORY
   - ONDE_ACQUISITION_GRID
   - ONDE_ULTRASONIC_SETUP
-  - ONDE_UT_LAW
+  - ONDE_UT_TX_RX_CONFIG
   - ONDE_PHASED_ARRAY_SETUP
   - ONDE_PHASED_ARRAY_ANGLE
   - ONDE_PHASED_ARRAY_SSCAN

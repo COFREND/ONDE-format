@@ -21,6 +21,9 @@ Classes define fields that can be:
 
 The linkage between ONDE objects can be represented in the form of a graph of interconnections. This graph is directed and acyclic, meaning that the linkage from one object to another has a direction, and that loops of linkages are not allowed.
 
+### Implied base class
+Each ONDE class implicitly derives from an implied base class "ONDE". This base class defines basic fields for class identification ("ONDE:TYPE" and "ONDE:TYPE_TAGS") as well as other fields that may be applied to any object, such as labels ("ONDE:LABEL") and unique identifiers ("ONDE:UUID"). Additional such fields may be added in future versions of this specification. 
+
 ## HDF5 implementation
 
 ### File type

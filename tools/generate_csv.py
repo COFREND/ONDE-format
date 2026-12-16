@@ -25,6 +25,9 @@ def generate_csv(output_csv='build/ONDE_fields.csv'):
         if data is not None:
             if 'modality' in data:
                 modalities_data.append(data)
+            elif data["onde_class"] == "ONDE":
+                # omit the implied ONDE base class from the csv
+                pass
             else:
                 classes_data.append(data)
             

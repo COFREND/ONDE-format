@@ -1,82 +1,137 @@
 onde_class: ONDE_ULTRASONIC_SETUP
 inherits: [ ]
 description: |-
-  
-  ### Ultrasonic setup
-  
-  #### Acquisition gate
-  
-  The acquisition gate is implicitly defined by:
-  
-  - the value of Ascan_Astart
-  - the sampling frequency
-  - the dimension of data N_Time<m>
-  
-  t0 : ASCAN_ASTART
-  
-  tend : ASCAN_ASTART + (N_Time<m> - 1) / ASCAN_SAMPLE_RATE
-  
-  #### Gain
-  
-  GAIN indicates the total gain for each A-scan during reception. It is a
-  multiplying factor that was applied at acquisition.
-  
-  #### TCG curves
-  
-  The curve is specified in the TCG_CURVE field. It is provided for the entire
-  acquisition gate. The amplification must be cumulated to the global one
-  defined by the GAIN attribute.
-  
-  #### Laws
-  
-  Each A-scan in a dataframe must be associated with both a transmit and a
-  receive focal law through the RECEIVE_LAW and TRANSMIT_LAW datafields. These
-  contain HDF5 references to the groups which provide the detailed description
-  of each focal laws (the same structure is used for both transmit and receive
-  focal laws). PRF indicates the pulse repetition frequency for each Tx/Rx
-  combination.
-  
-  #### Dynamic laws
-  
-  In order to allow advanced setups with different laws defined for each
-  acquisition position, the cardinality of the transmission and reception can
-  be either a 1D-array (same laws applied for each dataframe) or 2D
-  (differentiated laws).
-  
-  #### Filter Parameters
-  
-  The filtering parameters take different values following the filter type.
-  
-  - For FILTER_TYPE HIGH_PASS or LOW_PASS this is a single value giving the
-    -3 dB cut-off frequency
-  - For FILTER_TYPE BAND_PASS this should contain two values for the lower and
-    upper -3 dB cut-off frequencies
-  - For FILTER_TYPE OTHER, this should be an [3, N_U<m>, N_V<m>] matrix where
-    the first row is frequency and the second and third rows provide the real
-    and imaginary parts of the filter's transfer function at that frequency.
-  
-  #### Combination between offsets and trajectories
-  
-  The offsets and directions provided in the dataset blocks can be combined to
-  the data of the trajectory block in order to share common trajectories
-  between different probes (as is common in TOFD controls for example). In
-  this case, the trajectories links point to the same trajectory objects and
-  the offsets/rotation between the trajectory and the probe PCF describe the
-  relative positions of the different probes with respect to the trajectory
-  frame. A typical example is illustrated in
-  [Figure 23](onde_ultrasonic_setup.md), with a trajectory frame given at the
-  Probe Center Separation and offsets used to define the PCF locations. If the
-  offset is not provided, the PCF and trajectory frame are assumed to be the
-  same.
-  
-  ![Example of offset and trajectory combination in the case of a TOFD inspection](../images/media/tofd_inspection_trajectory.png "Figure 23")
-  
-  *[Figure 23](onde_ultrasonic_setup.md): Example of offset and trajectory combination in the case of a TOFD inspection*
-  
-  #### Variable gates
-  
-  Variable gates are not handled in this version —it can be emulated by
-  zero-padding the data block.
+
+    ### Ultrasonic setup
+
+    #### Acquisition gate
+
+    The acquisition gate is implicitly defined by:
+
+    - the value of Ascan_Astart
+    - the sampling frequency
+    - the dimension of data N_Time<m>
+
+    t0 : ASCAN_ASTART
+
+    tend : ASCAN_ASTART + (N_Time<m> - 1) / ASCAN_SAMPLE_RATE
+
+    #### Gain
+
+    `ACQUISITION_GAIN_DB` indicates the total gain applied by the acquisition
+    system to each A-scan. It is expressed in decibels (dB) and is already
+    reflected in `ONDE_DATASET:DATA`. Its equivalent linear amplitude
+    multiplier is `10^(ACQUISITION_GAIN_DB / 20)`.
+
+    When available, `ANALOG_GAIN_DB` records the portion applied before the
+    analog-to-digital converter (ADC), and `DIGITAL_GAIN_DB` records the portion
+    applied by the acquisition system after the ADC. These component fields are
+    optional; `ACQUISITION_GAIN_DB` is always required. When both components
+    are provided, their sum must equal `ACQUISITION_GAIN_DB`. If only one
+    component is provided, the omitted component is unknown and must not be
+    assumed to be zero.
+
+    `ANALYSIS_GAIN_DB` is optional display or post-processing gain. It is not
+    included in `ACQUISITION_GAIN_DB` and does not modify the stored samples.
+    A viewer applies it only when requested.
+    
+    #### Digitizer Information
+    Each acquisition may have an associated `ADC_BIT_DEPTH`. `ADC_BIT_DEPTH`
+    is the number of bits used by the analog-to-digital converter to digitize
+    the A-scan signal. `ANALOG_GAIN_DB`, when available, describes the gain
+    applied before conversion. `DIGITAL_GAIN_DB`, when available, describes
+    gain applied by the acquisition system after conversion. Their required
+    total is recorded in `ACQUISITION_GAIN_DB`.
+
+    The first figure shows how the ultrasonic acquisition settings affect
+    `ONDE_DATASET:DATA` and how the dataset's dimension references are used to
+    display the recorded waveform. The analog component of
+    `ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN_DB` is applied before digitization,
+    while its digital component is applied by the acquisition system after
+    digitization. The total acquisition gain is already reflected in the stored
+    samples.
+    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB` changes only the displayed
+    representation. The raw encoding bounds are described by
+    `ONDE_DATASET:MIN` and `ONDE_DATASET:MAX`, while
+    `ONDE_DATASET:AMPLITUDE_DIMENSION` and
+    `ONDE_DATASET:INDEX_DIMENSIONS` map the stored values and indices to
+    engineering units.
+
+    ![Digitizing and display scaling for recorded A-scan data](../images/media/dataset_digitizing_display_scaling.png "Digitizing and display scaling")
+
+    The second figure shows how `ONDE_DATASET:AMPLITUDE_DIMENSION`,
+    `ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB`,
+    `ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE`, and
+    `ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB` relate the scaled waveform to a
+    percent full-screen-height display. `REFERENCE_AMPLITUDE` records the
+    percentage assigned to the measured reference echo. It does not by itself
+    convert raw sample codes into percent full-screen height; the conversion
+    also requires calibrated amplitude scaling or a measured reference-echo
+    amplitude.
+
+    ![Reference-amplitude calibration and percent full-screen-height display](../images/media/reference_amplitude_fsh_scaling.png "Reference-amplitude calibration and percent full-screen-height display")
+
+     
+    #### TCG curves
+
+    The curve is specified in the TCG_CURVE field. It is provided for the entire
+    acquisition gate. It records the time-varying linear amplitude multiplier
+    applied in addition to the global gain recorded by `ACQUISITION_GAIN_DB`.
+    When a combined linear multiplier is needed, the global gain contribution
+    is `10^(ACQUISITION_GAIN_DB / 20)`. Because the applied acquisition gain and
+    TCG are already reflected in `ONDE_DATASET:DATA`, they must not be applied a
+    second time merely to reconstruct the recorded waveform.
+
+    #### Laws
+
+    Each A-scan in a dataframe must be associated with both a transmit and a
+    receive focal law through the RECEIVE_LAW and TRANSMIT_LAW datafields. These
+    contain HDF5 references to the groups which provide the detailed description
+    of each focal laws (the same structure is used for both transmit and receive
+    focal laws). PRF indicates the pulse repetition frequency for each Tx/Rx
+    combination.
+
+    #### Dynamic laws
+
+    In order to allow advanced setups with different laws defined for each
+    acquisition position, the cardinality of the transmission and reception can
+    be either a 1D-array (same laws applied for each dataframe) or 2D
+    (differentiated laws).
+
+    #### Filter Parameters
+
+    The filtering parameters take different values following the filter type.
+
+    - For FILTER_TYPE HIGH_PASS or LOW_PASS this is a single value giving the
+      -3 dB cut-off frequency
+    - For FILTER_TYPE BAND_PASS this should contain two values for the lower and
+      upper -3 dB cut-off frequencies
+    - For FILTER_TYPE OTHER, this should be an [3, N_U<m>, N_V<m>] matrix where
+      the first row is frequency and the second and third rows provide the real
+      and imaginary parts of the filter's transfer function at that frequency.
+
+    #### Combination between offsets and trajectories
+
+    The offsets and directions provided in the dataset blocks can be combined to
+    the data of the trajectory block in order to share common trajectories
+    between different probes (as is common in TOFD controls for example). In
+    this case, the trajectories links point to the same trajectory objects and
+    the offsets/rotation between the trajectory and the probe PCF describe the
+    relative positions of the different probes with respect to the trajectory
+    frame. A typical example is illustrated in
+    [Figure 23](onde_ultrasonic_setup.md), with a trajectory frame given at the
+    Probe Center Separation and offsets used to define the PCF locations. If the
+    offset is not provided, the PCF and trajectory frame are assumed to be the
+    same.
+
+    ![Example of offset and trajectory combination in the case of a TOFD inspection](../images/media/tofd_inspection_trajectory.png "Figure 23")
+
+    *[Figure 23](onde_ultrasonic_setup.md): Example of offset and trajectory combination in the case of a TOFD inspection*
+
+    #### Variable gates
+
+    Variable gates are not handled in this version —it can be emulated by
+    zero-padding the data block.
 
 fields:
   LABEL:
@@ -96,7 +151,7 @@ fields:
     description: |-
       Defines if the data are FULL_WAVE or RECTIFIED_POSITIVE,
       RECTIFIED_NEGATIVE, RECTIFIED_FULL
-    allowed_values: '"FULL_WAVE","RECTIFIED_POSITIVE","RECTIFIED_NEGATIVE","RECTIFIED_FULL"'
+    allowed_values: '"FULL_WAVE"|"RECTIFIED_POSITIVE"|"RECTIFIED_NEGATIVE"|"RECTIFIED_FULL"'
   FILTER_TYPE:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_TYPE
     required: false
@@ -106,7 +161,7 @@ fields:
     description: |-
       Defines the type of filtering applied to the signals: NO_FILTER,
       LOW_PASS, HIGH_PASS, BAND_PASS, OTHER
-    allowed_values: '"NO_FILTER","LOW_PASS","HIGH_PASS","BAND_PASS","OTHER"'
+    allowed_values: '"NO_FILTER"|"LOW_PASS"|"HIGH_PASS"|"BAND_PASS"|"OTHER"'
   FILTER_PARAMETERS:
     full_name: ONDE_ULTRASONIC_SETUP:FILTER_PARAMETERS
     required: false
@@ -157,16 +212,93 @@ fields:
       signals). If missing impulse emission at time 0.0 is assumed. 2D Array
       with one row for time and one for amplitude.
     dimensions: '[N_TSig<m>,2]'
-  GAIN:
-    full_name: ONDE_ULTRASONIC_SETUP:GAIN
+  ADC_BIT_DEPTH:
+    full_name: ONDE_ULTRASONIC_SETUP:ADC_BIT_DEPTH
     required: true
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: 'The total gain applied for each A-scan during reception.'
+    storage: attribute
+    hdf5_type: H5T_INT
+    short_description: 'The number of bits used by the ADC to digitize the waveform.'
     description: |-
-      This indicates the total gain for each A-scan during
-      reception. Multiplying factor that was applied at acquisition.
-    dimensions: '[ N_Ascan<m> ]'
+      This value represents the number of bits used by the ADC to digitize the
+      waveform during acquisition.
+    dimensions: '1'
+  ANALOG_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ANALOG_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The analog gain applied to the ultrasonic signal before the ADC.'
+    description: |-
+      This optional value records, in dB, the portion of acquisition gain
+      applied to the waveform before it is digitized by the ADC. If both
+      ANALOG_GAIN_DB and DIGITAL_GAIN_DB are provided, their sum must equal
+      ACQUISITION_GAIN_DB.
+    dimensions: '[N_Ascan<m>]'
+  DIGITAL_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:DIGITAL_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The digital gain applied by the acquisition system after the ADC.'
+    description: |-
+      This optional value records, in dB, the portion of acquisition gain
+      applied by the acquisition system after the waveform is digitized by the
+      ADC. If both ANALOG_GAIN_DB and DIGITAL_GAIN_DB are provided, their sum
+      must equal ACQUISITION_GAIN_DB.
+    dimensions: '[N_Ascan<m>]'
+  ACQUISITION_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ACQUISITION_GAIN_DB
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The total gain applied by the acquisition system.'
+    description: |-
+      This required value records, in dB, the total gain applied by the
+      acquisition system. It includes both analog gain applied before the ADC
+      and digital gain applied by the acquisition system after the ADC.
+      ANALOG_GAIN_DB and DIGITAL_GAIN_DB are optional component values. When
+      both components are provided, their sum must equal ACQUISITION_GAIN_DB.
+      If only one component is provided, the omitted component is unknown and
+      must not be assumed to be zero. The A-scan samples in ONDE_DATASET:DATA
+      already reflect this acquisition gain.
+    dimensions: '[N_Ascan<m>]'
+  ANALYSIS_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:ANALYSIS_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The software gain setting used during data analysis and after acquisition.'
+    description: |-
+      This optional value records, in dB, software gain used for display or
+      post-processing after acquisition. It is not part of
+      ACQUISITION_GAIN_DB and does not modify ONDE_DATASET:DATA. A viewer may
+      apply this gain when requested; it must not apply it automatically when
+      reconstructing the recorded waveform.
+    dimensions: '[N_Ascan<m>]'
+  REFERENCE_AMPLITUDE:
+    full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_AMPLITUDE
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The reference amplitude as a percentage of full-screen height. The default value is 80.0%.'
+    description: |-
+      This value represents the reference amplitude as a percentage of the
+      A-scan full-screen height. Percentage values use the range 0.0 to 100.0;
+      for example, 80 percent full-screen height is stored as 80.0, not 0.8.
+      The default value is 80.0.
+    dimensions: '1'
+  REFERENCE_GAIN_DB:
+    full_name: ONDE_ULTRASONIC_SETUP:REFERENCE_GAIN_DB
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: 'The reference gain in dB used during the calibration of the acquisition.'
+    description: |-
+      This value represents the reference gain in dB that was used during
+      acquisition calibration. The reference gain is useful for inspections
+      requiring the establishment of a reference gain and the addition or
+      subtraction of an adjustment gain.
+    dimensions: '1'
   PRF:
     full_name: ONDE_ULTRASONIC_SETUP:PRF
     required: false
@@ -184,38 +316,36 @@ fields:
     description: |-
       TCG curve applied to the received signals. The amplitude correction is
       given for each time sample as a multiplying factor.
-    dimensions: '[N_Ascan<m>,N_Time<m> ]'
+    dimensions: '[N_Ascan<m>,N_Time<m>]'
   PHASED_ARRAY_SETUP:
     full_name: ONDE_ULTRASONIC_SETUP:PHASED_ARRAY_SETUP
     required: false
     storage: attribute
     hdf5_type: H5T_STD_REF_OBJ<ONDE_PHASED_ARRAY_SETUP>
-    short_description: 'Reference to the associated phased array setup.'
+    short_description: 'Reference to an associated phased array setup.'
     description: ''
     dimensions: '1'
-  TRANSMIT_LAW:
-    full_name: ONDE_ULTRASONIC_SETUP:TRANSMIT_LAW
+  TRANSMIT_CONFIG:
+    full_name: ONDE_ULTRASONIC_SETUP:TRANSMIT_CONFIG
     required: true
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_LAW>
-    short_description: 'HDF5 reference to the transmit focal law group.'
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_TX_RX_CONFIG>
+    short_description: 'HDF5 reference to the transmit configuration group.'
     description: |-
       Each A-scan in a dataframe must be associated with both a transmit and a
-      receive focal law through the datafields. These contain HDF5 references to
-      the groups which provide the detailed description of each focal laws (the
-      same structure is used for both transmit and receive focal
-      laws). Mandatory for phased array setups.
+      receive configuration through the datafields. These contain HDF5 references to
+      the groups which provide the detailed description of each configuration (focal 
+      law for phased array and probe reference for monoelements).
     dimensions: '[N_Ascan<m>] or [N_U<m>, N_V<m>, N_Ascan<m>]'
-  RECEIVE_LAW:
-    full_name: ONDE_ULTRASONIC_SETUP:RECEIVE_LAW
+  RECEIVE_CONFIG:
+    full_name: ONDE_ULTRASONIC_SETUP:RECEIVE_CONFIG
     required: false
     storage: dataset
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_LAW>
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_TX_RX_CONFIG>
     short_description: 'HDF5 reference to the receive focal law group.'
     description: |-
       Each A-scan in a dataframe must be associated with both a transmit and a
-      receive focal law through the datafields. These contain HDF5 references to
-      the groups which provide the detailed description of each focal laws (the
-      same structure is used for both transmit and receive focal laws).Mandatory
-      for phased array setups.
+      receive configuration through the datafields. These contain HDF5 references to
+      the groups which provide the detailed description of each configuration (focal 
+      law for phased array and probe reference for monoelements).
     dimensions: '[N_Ascan<m>] or [N_U<m>, N_V<m>, N_Ascan<m>]'
