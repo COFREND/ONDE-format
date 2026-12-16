@@ -1,0 +1,78 @@
+onde_class: ONDE
+inherits: []
+description: |
+  ## Implied ONDE base class
+  The fields defined here are implicitly available in all ONDE objects. As such, this is an implied base class that implicitly precedes the first entry in ONDE:TYPE.
+
+  Fields defined here can have more specific requirements defined in subclasses. The definitions below are generic to all classes.
+
+  Future versions of the ONDE specification may add additional fields to this implied base class.
+
+
+
+fields:
+  TYPE:
+    full_name: ONDE:TYPE
+    required: true
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: 'onde_class: ONDE'
+inherits: []
+description: |
+  ## Implied ONDE base class
+  The fields defined here are implicitly available in all ONDE objects. As such, this is an implied base class that implicitly precedes the first entry in ONDE:TYPE.
+
+  Fields defined here can have more specific requirements defined in subclasses. The definitions below are generic to all classes.
+
+  Future versions of the ONDE specification may add additional fields to this implied base class.
+
+
+
+fields:
+  TYPE:
+    full_name: ONDE:TYPE
+    required: true
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: 'Specifies the ONDE class and its inheritance hierarchy.'
+    dimensions: '[*]'
+    description: |
+      The ONDE:TYPE attribute dictates the semantic meaning of the HDF5 group. It contains a 1D array of strings that traces the class inheritance (not including this implied ONDE base class) from the root class down to the specific class.
+
+
+  TYPE_TAGS:
+    full_name: ONDE:TYPE_TAGS
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: 'Accessory classes for this object.'
+    description: 'Lists all accessory classes defined for this object. Order is not significant.'
+    dimensions: '[*]'
+
+
+  LABEL:
+    full_name: ONDE:LABEL
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: 'A name or label representing this object.'
+    description: 'A name for this object.'
+    dimensions: '1'
+
+
+
+  UUID:
+    full_name: ONDE:UUID
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    description: |
+      The UUID field is a universally unique identifier. This field is intended to uniquely identify this object among all others that have ever been created or ever will be created, even those with exactly the same content. This field is stored as a string. In this version of the specification it is mandatory for ONDE:DATASET objects and unneeded elsewhere.
+
+      For compatibility with future improvements to the specification, readers should treat the strings as opaque sequences of characters. Readers should  be able to accommodate strings of up to 512 characters and  consisting of the following ASCII characters: 0-9, a-z, A-Z, and the following 19 symbols: ";/?:@&=+$,-_.!~*'()" (not including the double quote).
+
+      This version of the ONDE specification defines a single format for the UUID based on ISO/IEC 9834-8/ITU X.667. The UUID should consist of the string "urn:uuid:" followed by the hexadecimal representation of a 128 bit unique identifier. The hexadecimal representation should use only lower case letters, and there should be dashes ("-") after the 8th, 12th, 16th, and  20th hexadecimal digits. For example, "urn:uuid:01234567-89ab-cdef-0123-456789abcdef".
+
+      The recommended procedure for generating the 128 bit identifier is to follow [ISO/IEC 9834-8/ITU X.667](https://www.itu.int/rec/T-REC-X.667-201210-I/en), however any procedure (such as applying a cryptographic hash to unique information such as equipment serial number combined with time) that can guarantee an infintesmial probability of multiple objects being given the same UUID is sufficient.
+      
+    dimensions: '1'
