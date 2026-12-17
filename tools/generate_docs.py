@@ -19,6 +19,7 @@ import glob
 import shutil
 import subprocess
 import generate_csv
+import generate_yaml
 
 try:
     from pydantic import BaseModel, ValidationError
@@ -208,6 +209,10 @@ def main():
     # Generate CSV to the root of the site
     csv_output = os.path.join(docs_dir, 'ONDE_fields.csv')
     generate_csv.generate_csv(csv_output)
+
+    # Generate the combined YAML to the root of the site
+    yaml_output = os.path.join(docs_dir, 'ONDE_data_model.yaml')
+    generate_yaml.generate_yaml(yaml_output)
     
     # Enable Math rendering via MathJax
     js_dir = os.path.join(docs_dir, 'javascripts')

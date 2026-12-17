@@ -65,7 +65,9 @@ related to analysis, reporting…).
 - The formal Single Source of Truth for the data model is defined via YAML files, which are compiled to generate this
   documentation. A unified CSV export is also provided (see [ONDE_fields.csv](ONDE_fields.csv)). This CSV file is
   provided for simplified use in automated tooling where the individual YAML files may become too cumbersome for quick
-  import or validation purposes.
+  import or validation purposes. The individual YAML files are also provided merged into a single YAML file (see
+  [ONDE_data_model.yaml](ONDE_data_model.yaml)), with the classes in the same order as in the CSV file, so that software
+  only needs to read one file.
 
 ## Tables legend
 

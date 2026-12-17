@@ -25,10 +25,11 @@ jobs:
       - name: Install ONDE Dependencies
         run: pip install pydantic pyyaml mkdocs-material
         
-      - name: Generate ONDE Documentation and CSV
+      - name: Generate ONDE Documentation, CSV and Combined YAML
         run: |
           python tools/generate_docs.py
           python tools/generate_csv.py
+          python tools/generate_yaml.py
           
       - name: Capture PR Metadata
         run: |
