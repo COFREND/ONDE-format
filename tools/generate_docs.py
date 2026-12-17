@@ -78,6 +78,7 @@ classDiagram
 {% endif %}
 <table class="field-meta-table">
   <tbody>
+    {% if f.prefix %}<tr><td>Prefix:</td><td><code>{{ f.prefix | e }}</code></td></tr>{% endif %}
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
@@ -128,6 +129,7 @@ MODALITY_TEMPLATE = """\
 {% endif %}
 <table class="field-meta-table">
   <tbody>
+    {% if f.prefix %}<tr><td>Prefix:</td><td><code>{{ f.prefix | e }}</code></td></tr>{% endif %}
     <tr><td>Storage:</td><td><span markdown="span">{{ f.storage }}</span></td></tr>
     {% if f.dimensions %}<tr><td>Dimensions:</td><td><code>{{ f.dimensions | e }}</code></td></tr>{% endif %}
     {% if f.allowed %}<tr><td>Allowed:</td><td><code>{{ f.allowed | e }}</code></td></tr>{% endif %}
@@ -628,6 +630,7 @@ details.field-details[open] > summary {
             
             meta = {
                 'full_name': f.full_name,
+                'prefix': f.full_name.rpartition(':')[0],
                 'req_str': 'Yes' if f.required else 'No',
                 'storage': f.storage or '',
                 'html_type': html_type,
@@ -785,6 +788,7 @@ details.field-details[open] > summary {
                     
                     meta = {
                         'full_name': field.full_name,
+                        'prefix': field.full_name.rpartition(':')[0],
                         'req_str': 'Yes' if field.required else 'No',
                         'storage': field.storage or '',
                         'html_type': html_type,
