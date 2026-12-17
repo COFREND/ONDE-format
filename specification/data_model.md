@@ -5,6 +5,7 @@ The ONDE Data Model is defined by classes, which group together named fields. Wh
 
 - the principles used to define the classes (including subclasses and accessory classes) and the fields in the data model,
 - the transcription of this data model in the reference csv file (see [ONDE_fields.csv](ONDE_fields.csv)). This CSV file is provided for simplified use in automated tooling where the individual YAML files may become too cumbersome for quick import or validation purposes.
+- the merging of the individual YAML files into a single YAML file (see [ONDE_data_model.yaml](ONDE_data_model.yaml)), provided so that software only needs to read one file to get the complete data model.
 - the way in which this data model translates into an HDF5 implementation in the ONDE file.
 
 
@@ -180,6 +181,16 @@ fields:
 ```
 
 When this accessory is aggregated in an `ONDE_MYCLASS` group, the HDF5 group will contain an `ONDE:TYPE_TAGS` attribute listing `["ONDE_MY_ACCESSORY_CLASS"]`, and the fields of the accessory class will be present alongside the fields of the base class.
+
+### Combined YAML file
+
+For software that needs the complete data model, the individual YAML files are also provided merged into a single file (see [ONDE_data_model.yaml](ONDE_data_model.yaml)). This file is a single YAML document containing a list with one entry per YAML file of the `class_definitions/` directory. Each entry holds the unmodified content of that file, so the representation described above applies to each entry. The modality definition comes first, followed by the classes in the same order as in the CSV file. The implied `ONDE` base class, which is left out of the CSV file, is included.
+
+To generate the combined file, users can run the provided Python script:
+```bash
+python tools/generate_yaml.py
+```
+This will output a `ONDE_data_model.yaml` file in the `build/` directory.
 
 ### Legacy CSV Specification
 

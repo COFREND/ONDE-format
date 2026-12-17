@@ -44,6 +44,19 @@ python tools/generate_csv.py
 
 The generated CSV file will be available at `build/ONDE_fields.csv` locally.
 
+## Combined YAML Export for Automated Tooling
+
+The individual YAML files of the `class_definitions/` directory are also provided merged into a single YAML file, so that software only needs to read one file to get the complete data model of a given version of the specification. The file is a single YAML document containing a list with one entry per source file; each entry holds the unmodified content of that file. The modality definition comes first, followed by the classes in the same order as in the CSV export. The implied `ONDE` base class, which is left out of the CSV export, is included.
+
+You can download the latest generated file directly from the documentation site here: [https://COFREND.github.io/ONDE-format/ONDE_data_model.yaml](https://COFREND.github.io/ONDE-format/ONDE_data_model.yaml).
+
+You can also generate the file manually at any time by running:
+```bash
+python tools/generate_yaml.py
+```
+
+The generated file will be available at `build/ONDE_data_model.yaml` locally.
+
 ## Instructions for contributors
 
 New proposals can be submitted by using the github *Issue* functionality. Note that when modifying the specification, you should edit the corresponding `.yaml` files in the `class_definitions/` directory.
