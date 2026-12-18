@@ -63,6 +63,8 @@ fields:
       the location of the origin of the frame in the surface representation, and the third being
       the angle of rotation of the frame with respect to the surface representation.
       The angle is expressed in degrees, and is positive for counter-clockwise rotations.
+      Default value is (0,0,0) which corresponds to the surface representation frame.
+      
     dimensions: '[3]'
   U_GRID_DATA:
     full_name: ONDE_ACQUISITION_GRID:U_GRID_DATA
