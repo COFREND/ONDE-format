@@ -59,7 +59,11 @@ fields:
     short_description: The 2D coordinate frame defining the encoding directions on the surface.
     description: 2D Frame defining the U_GRID and V_GRID directions of the encoding
       in the surface representation of the specimen (X,Y) for planar specimens, (X,THETA)
-      for cylindrical specimens. (1,0,) is assumed if missing
+      for cylindrical specimens. The frame is provided with three values, the first two being
+      the location of the origin of the frame in the surface representation, and the third being
+      the angle of rotation of the frame with respect to the surface representation.
+      The angle is expressed in degrees, and is positive for counter-clockwise rotations.
+      Default value is (0,0,0) which corresponds to the surface representation frame.
     dimensions: '[3]'
   U_GRID_DATA:
     full_name: ONDE_ACQUISITION_GRID:U_GRID_DATA
