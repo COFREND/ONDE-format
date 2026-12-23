@@ -26,16 +26,16 @@ fields:
     full_name: ONDE_PHASED_ARRAY_SETUP:EMITTER_PROBE
     required: true
     storage: attribute
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_PROBE>
-    short_description: "Reference to the emitting phased array probe used in this setup."
+    hdf5_type: H5T_INTEGER
+    short_description: "The index of the emitting PROBE in the PROBE_LIST available in ONDE_GEOMETRIC_SETUP."
     description: ''
     dimensions: '1'
   RECEIVING_PROBE:
     full_name: ONDE_PHASED_ARRAY_SETUP:RECEIVING_PROBE
     required: true
     storage: attribute
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_UT_PROBE>
-    short_description: "Reference to the receiving phased array probe used in this setup."
+    hdf5_type: H5T_INTEGER
+    short_description: "The index of the receiving PROBE in the PROBE_LIST available in ONDE_GEOMETRIC_SETUP."
     description: ''
     dimensions: '1'
   SEQUENCE_ANGLE_MODE:
