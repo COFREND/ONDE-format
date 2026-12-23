@@ -5,7 +5,7 @@ description: |-
     #### Conventions for 2D CAD components
 
     The dxf file gives, in the (X, Z) frame, the 2D CAD description of the component, either for a planar or a cylindrical
-    extrusion. For 2D extruded components, extrusion is provided by EXTRUSION_TYPE (plane or sylindrical) and
+    extrusion. For 2D extruded components, extrusion is provided by EXTRUSION_TYPE (plane or cylindrical) and
     EXTRUSION_DIMENSION for the length for plane extrusion, the diameter for cylindrical ones.
 
     The CAD field contains a dxf file for 2D CADs.

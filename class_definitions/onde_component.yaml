@@ -20,11 +20,11 @@ description: |-
     For cylindrical components, the dimensions are given by CYLINDER_DIMENSIONS,
     with a triplet for outer diameter, thickness, and length.
 
-    /* TODO: update with weld descriptions */
-
-    For 2D extruded components and welds, extrusion is provided by
-    EXTRUSION_TYPE (plane or cylindrical) and EXTRUSION_DIMENSION for the length
-    for plane extrusion, the diameter for cylindrical ones.
+    For 2D CAD components, extrusion is provided by EXTRUSION_TYPE (plane or
+    cylindrical) and EXTRUSION_DIMENSION for the length for plane extrusion, the
+    diameter for cylindrical ones. Welds are extruded according to
+    ONDE_WELD:EXTRUSION_TYPE and their dimensions are given by
+    ONDE_WELD:COMPONENT_DIMENSIONS (see [ONDE_WELD](onde_weld.md)).
 
     The CAD field can contain a STEP or STL file for 3D CADs, a dxf file for 2D
     CADs.
