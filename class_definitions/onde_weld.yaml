@@ -1,7 +1,37 @@
 onde_class: ONDE_WELD
 inherits:
 - ONDE_COMPONENT
-description: ''
+description: |
+ ### Weld
+
+  The ONDE_WELD class provides a parametric description of common welds (typically V or U
+  grooves) as an alternative to a full CAD description of the weld profile. The weld
+  geometry is described in the (X, Z) plane of the specimen frame and extruded along the
+  weld axis according to EXTRUSION_TYPE (plane or cylindrical).
+
+  ![Summary of the weld parameters on a cross-section of a symmetric V-groove weld](../images/media/Vweld_description.png "Figure 28")
+
+  *[Figure 28](onde_weld.md): Summary of the ONDE_WELD parameters on a cross-section of a symmetric V-groove weld (illustrative values).*
+
+  The upper cap and lower cap are optional and can be omitted by setting their heights to zero. 
+  The shape is assumed to be a half ellipse for both caps.
+
+  For U-groove welds, the hotpass is defined as a quarter ellipse.
+
+ ![Summary of the weld parameters on a cross-section of a symmetric U-groove weld](../images/media/Uweld_description.png "Figure 28")
+
+ *[Figure 29](onde_weld.md): Summary of the ONDE_WELD parameters on a cross-section of a symmetric U-groove weld (illustrative values).*
+
+ ### Frame convention
+
+  By convention, the origin of the weld frame is centered in width (X = 0 at mid-width:
+  the weld is located at the exact center of the component, see COMPONENT_DIMENSIONS) and
+  is aligned on the outer face of the component in height (Z = 0 on the outer face, with
+  Z pointing towards the inner face). The upper cap therefore lies above the outer face
+  and the lower cap below the inner face. The component thickness is the sum of the pass
+  heights (WELD_FILL_HEIGHT + WELD_HOT_PASS_HEIGHT + WELD_LAND_HEIGHT + WELD_ROOT_HEIGHT).
+
+
 fields:
   EXTRUSION_TYPE:
     full_name: ONDE_WELD:EXTRUSION_TYPE
@@ -84,7 +114,15 @@ fields:
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: ''
-    short_description: 'The angle of the hot pass layer in the weld.'
+    short_description: 'For V-groove welds, the angle of the hot pass layer in the weld.'
+    dimensions: '1'
+  WELD_HOT_PASS_WIDTH:
+    full_name: ONDE_WELD:WELD_HOT_PASS_WIDTH
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: ''
+    short_description: 'For U-groove welds, the width of the hot pass layer on the profile.'
     dimensions: '1'
   WELD_HOT_PASS_HEIGHT:
     full_name: ONDE_WELD:WELD_HOT_PASS_HEIGHT
