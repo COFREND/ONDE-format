@@ -128,7 +128,7 @@ fields:
     description: 'For V-groove welds, the angle of the groove side wall in the hot pass layer, in degrees, measured from the direction normal to the outer face.'
     short_description: 'The angle of the hot pass layer in the weld (in degrees).'
     dimensions: '1'
-   WELD_HOT_PASS_WIDTH:
+  WELD_HOT_PASS_WIDTH:
     full_name: ONDE_WELD:WELD_HOT_PASS_WIDTH
     required: false
     storage: attribute
