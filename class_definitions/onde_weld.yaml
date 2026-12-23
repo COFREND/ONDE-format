@@ -79,124 +79,224 @@ fields:
     short_description: 'Specifies the shape type of the weld groove (e.g., V or U).'
     dimensions: '1'
     allowed_values: '"V"|"U"'
-  WELD_SYMMETRY:
-    full_name: ONDE_WELD:WELD_SYMMETRY
-    required: true
-    storage: attribute
-    hdf5_type: H5T_STRING
-    description: 'Symmetry of the groove with respect to the mid-width plane of the component: "SYMMETRIC" when both sides are identical, "STRAIGHT_LEFT" or "STRAIGHT_RIGHT" for a single-sided groove.'
-    short_description: 'Describes the symmetry configuration of the weld geometry.'
-    dimensions: '1'
-    allowed_values: '"SYMMETRIC"|"STRAIGHT_LEFT"|"STRAIGHT_RIGHT"'
-  WELD_UPPER_CAP_WIDTH:
-    full_name: ONDE_WELD:WELD_UPPER_CAP_WIDTH
+  WELD_LEFT_UPPER_CAP_WIDTH:
+    full_name: ONDE_WELD:WELD_LEFT_UPPER_CAP_WIDTH
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Width of the weld cap on the outer face, measured along X at Z = 0 (see Figure 28).'
-    short_description: 'The width of the upper cap of the weld.'
+    short_description: 'The width of the upper cap of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_UPPER_CAP_HEIGHT:
-    full_name: ONDE_WELD:WELD_UPPER_CAP_HEIGHT
+  WELD_LEFT_UPPER_CAP_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_UPPER_CAP_HEIGHT
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Height of the weld cap above the outer face, measured along Z.'
-    short_description: 'The height of the upper cap of the weld.'
+    short_description: 'The height of the upper cap of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_FILL_ANGLE:
+  WELD_LEFT_FILL_ANGLE:
     full_name: ONDE_WELD:WELD_FILL_ANGLES
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Angle of the groove side wall in the fill layer, in degrees, measured from the direction normal to the outer face.'
-    short_description: 'The angle of the fill pass for the weld (in degrees).'
+    short_description: 'The angle of the fill pass for the weld (in degrees) on the left part of the profile.'
     dimensions: '[*]'
-  WELD_FILL_HEIGHT:
-    full_name: ONDE_WELD:WELD_FILL_HEIGHTS
+  WELD_LEFT_FILL_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_FILL_HEIGHTS
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Thickness of the fill layer, measured along Z from the outer face.'
-    short_description: 'The height of the fill pass for the weld.'
+    short_description: 'The height of the fill pass for the weld on the left part of the profile.'
     dimensions: '[*]'
-  WELD_HOT_PASS_ANGLE:
-    full_name: ONDE_WELD:WELD_HOT_PASS_ANGLE
+  WELD_LEFT_HOT_PASS_ANGLE:
+    full_name: ONDE_WELD:WELD_LEFT_HOT_PASS_ANGLE
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'For V-groove welds, the angle of the groove side wall in the hot pass layer, in degrees, measured from the direction normal to the outer face.'
-    short_description: 'The angle of the hot pass layer in the weld (in degrees).'
+    short_description: 'The angle of the hot pass layer in the weld (in degrees) on the left part of the profile.'
     dimensions: '1'
-  WELD_HOT_PASS_WIDTH:
-    full_name: ONDE_WELD:WELD_HOT_PASS_WIDTH
+  WELD_LEFT_HOT_PASS_WIDTH:
+    full_name: ONDE_WELD:WELD_LEFT_HOT_PASS_WIDTH
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'For U-groove welds, the width of the hot pass layer.'
-    short_description: 'The width of the hot pass layer in the weld.'
+    short_description: 'The width of the hot pass layer in the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_HOT_PASS_HEIGHT:
-    short_description: 'The angle of the hot pass layer in the weld (in degrees).'
-    dimensions: '1'
-  WELD_HOT_PASS_HEIGHT:
-    full_name: ONDE_WELD:WELD_HOT_PASS_HEIGHT
+  WELD_LEFT_HOT_PASS_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_HOT_PASS_HEIGHT
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Thickness of the hot pass layer, measured along Z. This part of the profile is straight for V-groove welds and curved for U-groove welds.'
-    short_description: 'The height of the hot pass layer in the weld.'
+    short_description: 'The height of the hot pass layer in the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_LAND_OFFSET:
-    full_name: ONDE_WELD:WELD_LAND_OFFSET
+  WELD_LEFT_LAND_OFFSET:
+    full_name: ONDE_WELD:WELD_LEFT_LAND_OFFSET
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
-    description: 'Lateral offset along X of the root land with respect to the weld centerline (X = 0); zero for "SYMMETRIC" welds.'
-    short_description: 'The offset measurement for the root land of the weld.'
+    description: 'Lateral offset along X of the root land with respect to the weld centerline (X = 0).'
+    short_description: 'The offset measurement for the root land of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_LAND_HEIGHT:
-    full_name: ONDE_WELD:WELD_LAND_HEIGHT
+  WELD_LEFT_LAND_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_LAND_HEIGHT
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Thickness of the root land layer, measured along Z.'
-    short_description: 'The height of the root land of the weld.'
+    short_description: 'The height of the root land of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_ROOT_ANGLE:
-    full_name: ONDE_WELD:WELD_ROOT_ANGLES
+  WELD_LEFT_ROOT_ANGLE:
+    full_name: ONDE_WELD:WELD_LEFT_ROOT_ANGLES
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Angle of the root pass walls, in degrees, measured from the direction normal to the faces.'
-    short_description: 'The angle of the root pass for the weld (in degrees).'
+    short_description: 'The angle of the root pass for the weld (in degrees) on the left part of the profile.'
     dimensions: '[*]'
-  WELD_ROOT_HEIGHT:
-    full_name: ONDE_WELD:WELD_ROOT_HEIGHTS
+  WELD_LEFT_ROOT_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_ROOT_HEIGHTS
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Thickness of the root pass layer at the inner face, measured along Z.'
-    short_description: 'The height of the root pass for the weld.'
+    short_description: 'The height of the root pass for the weld on the left part of the profile.'
     dimensions: '[*]'
-  WELD_LOWER_CAP_HEIGHT:
-    full_name: ONDE_WELD:WELD_LOWER_CAP_HEIGHT
+  WELD_LEFT_LOWER_CAP_HEIGHT:
+    full_name: ONDE_WELD:WELD_LEFT_LOWER_CAP_HEIGHT
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Height of the weld cap below the inner face, measured along Z.'
-    short_description: 'The height of the lower cap of the weld.'
+    short_description: 'The height of the lower cap of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_LOWER_CAP_WIDTH:
-    full_name: ONDE_WELD:WELD_LOWER_CAP_WIDTH
+  WELD_LEFT_LOWER_CAP_WIDTH:
+    full_name: ONDE_WELD:WELD_LEFT_LOWER_CAP_WIDTH
     required: true
     storage: attribute
     hdf5_type: H5T_FLOAT
     description: 'Width of the weld cap on the inner face, measured along X at Z = component thickness.'
-    short_description: 'The width of the lower cap of the weld.'
+    short_description: 'The width of the lower cap of the weld on the left part of the profile.'
     dimensions: '1'
-  WELD_HAZ_WIDTH:
-    full_name: ONDE_WELD:WELD_HAZ_WIDTH
+  WELD_LEFT_HAZ_WIDTH:
+    full_name: ONDE_WELD:WELD_LEFT_HAZ_WIDTH
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Width of the heat-affected zone on each side of the weld, measured along X from the groove edge (see Figure 28).'
+    short_description: 'The width of the heat-affected zone (HAZ) of the weld.'
+    dimensions: '1'
+  WELD_RIGHT_UPPER_CAP_WIDTH:
+    full_name: ONDE_WELD:WELD_RIGHT_UPPER_CAP_WIDTH
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Width of the weld cap on the outer face, measured along X at Z = 0 (see Figure 28).'
+    short_description: 'The width of the upper cap of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_UPPER_CAP_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_UPPER_CAP_HEIGHT
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Height of the weld cap above the outer face, measured along Z.'
+    short_description: 'The height of the upper cap of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_FILL_ANGLE:
+    full_name: ONDE_WELD:WELD_RIGHT_FILL_ANGLES
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Angle of the groove side wall in the fill layer, in degrees, measured from the direction normal to the outer face.'
+    short_description: 'The angle of the fill pass for the weld (in degrees) on the right part of the profile.'
+    dimensions: '[*]'
+  WELD_RIGHT_FILL_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_FILL_HEIGHTS
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Thickness of the fill layer, measured along Z from the outer face.'
+    short_description: 'The height of the fill pass for the weld on the right part of the profile.'
+    dimensions: '[*]'
+  WELD_RIGHT_HOT_PASS_ANGLE:
+    full_name: ONDE_WELD:WELD_RIGHT_HOT_PASS_ANGLE
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'For V-groove welds, the angle of the groove side wall in the hot pass layer, in degrees, measured from the direction normal to the outer face.'
+    short_description: 'The angle of the hot pass layer in the weld (in degrees) on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_HOT_PASS_WIDTH:
+    full_name: ONDE_WELD:WELD_RIGHT_HOT_PASS_WIDTH
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'For U-groove welds, the width of the hot pass layer.'
+    short_description: 'The width of the hot pass layer in the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_HOT_PASS_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_HOT_PASS_HEIGHT
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Thickness of the hot pass layer, measured along Z. This part of the profile is straight for V-groove welds and curved for U-groove welds.'
+    short_description: 'The height of the hot pass layer in the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_LAND_OFFSET:
+    full_name: ONDE_WELD:WELD_RIGHT_LAND_OFFSET
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Lateral offset along X of the root land with respect to the weld centerline (X = 0).'
+    short_description: 'The offset measurement for the root land of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_LAND_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_LAND_HEIGHT
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Thickness of the root land layer, measured along Z.'
+    short_description: 'The height of the root land of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_ROOT_ANGLE:
+    full_name: ONDE_WELD:WELD_RIGHT_ROOT_ANGLES
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Angle of the root pass walls, in degrees, measured from the direction normal to the faces.'
+    short_description: 'The angle of the root pass for the weld (in degrees) on the right part of the profile.'
+    dimensions: '[*]'
+  WELD_RIGHT_ROOT_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_ROOT_HEIGHTS
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Thickness of the root pass layer at the inner face, measured along Z.'
+    short_description: 'The height of the root pass for the weld on the right part of the profile.'
+    dimensions: '[*]'
+  WELD_RIGHT_LOWER_CAP_HEIGHT:
+    full_name: ONDE_WELD:WELD_RIGHT_LOWER_CAP_HEIGHT
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Height of the weld cap below the inner face, measured along Z.'
+    short_description: 'The height of the lower cap of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_LOWER_CAP_WIDTH:
+    full_name: ONDE_WELD:WELD_RIGHT_LOWER_CAP_WIDTH
+    required: true
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    description: 'Width of the weld cap on the inner face, measured along X at Z = component thickness.'
+    short_description: 'The width of the lower cap of the weld on the right part of the profile.'
+    dimensions: '1'
+  WELD_RIGHT_HAZ_WIDTH:
+    full_name: ONDE_WELD:WELD_RIGHT_HAZ_WIDTH
     required: false
     storage: attribute
     hdf5_type: H5T_FLOAT
