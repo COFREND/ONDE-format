@@ -5,117 +5,20 @@ description: |-
     #### Grid trajectory
 
     In order to facilitate the interpretation of trajectories for common cases for which the acquisition grid (1D or 2D) is
-    defined, the specification allows to complement the generic TRAJECTORY field (which is mandatory) with grid data. The
-    component must be a plane or a cylinder.
+    defined, the specification allows to complement the generic ONDE_SPATIAL_TRAJECTORY with grid data defined in both 3D spatial and 1D/2D U,V parameterization plane or cylinder coordinates. 
 
-    At this stage, the specification does not cover the possibility to describe cylindrical or plane grid trajectories on
-    CAD specimens, this will be addressed in future versions.
-
-    #### Grid origin
-
-    The origin and the orientation of the grid (Dx,Dy,alpha) are provided in (x,y) coordinates in the case of a plane specimen, in (x,
-    theta) coordinates in the case of a cylinder specimen, theta being the radial direction on the unfolded surface. They are expressed as a 2D transform from the surface component
-    frame in UV_GRID_FRAME. For cylindrical components, it is necessary to specify if the inner or the outer surface is
-    concerned, which is achieved by setting GRID_CYLINDER_DEFINITION to INNER or OUTER.
-
-    This surface component frame is the 2D projection of the component frame on the considered surface (along z for plane
-    specimens, along r for cylinder specimens).
+   
 
     #### Grid positions
 
-    The grid positions which are targeted during the acquisition are given by U_GRID_DATA and V_GRID_DATA: these specify a
-    cartesian grid. The actual values of the coder at each point of the grid are stored in U_ENCODER and V_ENCODER. For 1D
-    acquisitions, V_GRID_DATA and V_ENCODER are not to be used.
+
+    The grid positions which are targeted during the acquisition are given by U_PLANNED and V_PLANNED: these are constrained to specify a
+    cartesian grid. The actual values of the positions at each point of the grid are stored in U_ACTUAL and V_ACTUAL. For 1D
+    acquisitions, V_PLANNED and V_ACTUAL are not to be used.
 
     PROBE_DIRECTION gives the orientation of the probe at each point. It is assumed to be unique for the whole grid.
 
     ![Obtained versus specified coder positions](../images/media/coder_positions.png "Figure 22")
 
     *[Figure 22](onde_acquisition_grid.md): Obtained versus specified coder positions*
-fields:
-  REFERENCE_SPECIMEN:
-    full_name: ONDE_ACQUISITION_GRID:REFERENCE_SPECIMEN
-    required: true
-    storage: attribute
-    hdf5_type: H5T_STD_REF_OBJ<ONDE_COMPONENT>
-    short_description: The reference specimen associated with the acquisition grid.
-    description: When defining an acquisition grid, it is necessary to define a reference
-      specimen that is either a cylinder or a plane.
-    dimensions: '1'
-  CYLINDER_DEFINITION:
-    full_name: ONDE_ACQUISITION_GRID:CYLINDER_DEFINITION
-    required: false
-    storage: attribute
-    hdf5_type: H5T_STRING
-    short_description: Specifies whether the grid is on the inner or outer surface.
-    description: Defines whether the grid is expressed in the inner surface of the
-      cylinder or on the outer surface
-    allowed_values: '"INNER"|"OUTER"'
-  UV_GRID_FRAME:
-    full_name: ONDE_ACQUISITION_GRID:UV_GRID_FRAME
-    required: false
-    storage: attribute
-    hdf5_type: H5T_FLOAT
-    short_description: The 2D coordinate frame defining the encoding directions on the surface.
-    description: 2D Frame defining the U_GRID and V_GRID directions of the encoding
-      in the surface representation of the specimen (X,Y) for planar specimens, (X,THETA)
-      for cylindrical specimens. The frame is provided with three values, the first two being
-      the location of the origin of the frame in the surface representation, and the third being
-      the angle of rotation of the frame with respect to the surface representation.
-      The angle is expressed in degrees, and is positive for counter-clockwise rotations.
-      Default value is (0,0,0) which corresponds to the surface representation frame.
-    dimensions: '[3]'
-  U_GRID_DATA:
-    full_name: ONDE_ACQUISITION_GRID:U_GRID_DATA
-    required: true
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: The targeted grid positions along the first axis (U).
-    description: The specified values of the first coder at the different positions
-    dimensions: '[N_U<m>]'
-  V_GRID_DATA:
-    full_name: ONDE_ACQUISITION_GRID:V_GRID_DATA
-    required: false
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: The targeted grid positions along the second axis (V).
-    description: The specified values of the second coder at the different positions.
-      If missing while U_GRID_DATA is present, 1D array of data is assumed.
-    dimensions: '[N_V<m>]'
-  SCAN_TYPE:
-    full_name: ONDE_ACQUISITION_GRID:SCAN_TYPE
-    required: true
-    storage: attribute
-    hdf5_type: H5T_STRING
-    short_description: Indicates the scanning pattern used for the acquisition grid.
-    description: |-
-      Defines whether the data is ordered in the same direction for each scan
-      (COMB) or is inversed every second scan (RASTER)
-    dimensions: '1'
-    allowed_values: '"COMB"|"RASTER"'
-  U_ENCODER:
-    full_name: ONDE_ACQUISITION_GRID:U_ENCODER
-    required: false
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: The actual measured encoder values along the U axis.
-    description: Obtained encoder values on the u axis
-    dimensions: '[N_V<m>,N_U<m>]'
-  V_ENCODER:
-    full_name: ONDE_ACQUISITION_GRID:V_ENCODER
-    required: false
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: The actual measured encoder values along the V axis.
-    description: Obtained encoder values on the v axis
-    dimensions: '[N_V<m>,N_U<m>]'
-  PROBE_DIRECTION:
-    full_name: ONDE_ACQUISITION_GRID:PROBE_DIRECTION
-    required: false
-    storage: dataset
-    hdf5_type: H5T_FLOAT
-    short_description: The orientation of the probe within the grid's local coordinate system.
-    description: |-
-      For grid data, direction of the probe in the (u, v, w) coordinate system.
-      Defaults to identity matrix.
-    dimensions: '[3,3]'
+fields: {}

@@ -1,23 +1,185 @@
 onde_class: ONDE_ACQUISITION_TRAJECTORY
+
 inherits: []
 description: |-
     ### Acquisition trajectory
 
-    The acquisition trajectory can be either explicitly described or defined as
-    a series of acquisitions with no spatial locations (which corresponds to a
-    time trigger). In the former case, the ONDE_ACQUISITION_TRAJECTORY class is
-    subtyped in the ONDE_SPATIAL_TRAJECTORY class, which describes the spatial
-    trajectory of the acquisition frame. In the latter case, the
-    ONDE_ACQUISITION_TRAJECTORY class is subtyped in the ONDE_TIME_TRAJECTORY
-    class, which describes the temporal trajectory of the acquisition frame.
+    The ONDE_ACQUISITION_TRAJECTORY represents within
+    an acquisition process the motion of a trajectory frame, positioning at least one ONDE_PROBE via its ONDE_GEOMETRIC_SETUP:PROBE_COORDINATE_FRAME. ONDE_ACQUISITION_TRAJECTORY should not be
+    instantiated directly, but instead select one of the two subclasses:
+    ONDE_SPATIAL_TRAJECTORY or ONDE_TIME_TRAJECTORY. The selection is determined
+    by how it is decided to store an A-scan or other data entry. If the storage
+    decision is based on reaching a particular location, then use
+    ONDE_SPATIAL_TRAJECTORY. If instead, the storage decision is based on time
+    (presumably with some kind of anticipated motion) then use
+    ONDE_TIME_TRAJECTORY. Multiple different acquisition trajectories within a single acquisition process are allowed, for example to accommodate through transition mode ultrasound with two separate robots, however they should all share the same subclass. In such circumstances the (U,V) information should be stored with the ONDE_ACQUISITION_TRAJECTORY corresponding to the receiving sensor that provided the measured data.
+
+    The acquisition trajectory can capture positions in two different contexts: Three-dimensional physical (X,Y,Z) space, and a two-dimensional (U,V) parameterization. For one-dimensional scans, The (U,V) parameterization can be reduced to one dimension by holding V to the constant value of zero.
+    
+    The TRAJECTORY_PLANNED and TRAJECTORY_ACTUAL fields specify the position and orientation of the trajectory frame relative to the global reference frame of the acquisition process. They are both optional in the base class and in general should be provided if the relevant information is available. If  TRAJECTORY_PLANNED is assigned, then TRAJECTORY_ACTUAL must also be given, although it may just be a reference to the same information, if the measurement hardware did not report an actual trajectory.
+
 
     #### Frame used for trajectory definition
 
-    The trajectory is given in the global reference frame.
+    The trajectory is given in the global reference frame. Coordinates of a probe can then be found from the trajectory coordinates via  the corresponding entry in ONDE_GEOMETRIC_SETUP:PROBE_COORDINATE_FRAME.
 
-    #### Generic description
+    #### Parameterization (U,V) coordinates
+    A surface parameterization identifies locations on an object as a function of two variables: U and V. The parameterization is optional, except in the ACQUISITION_GRID subclass where it is used to define the grid.  At this stage, the specification does not cover the possibility to describe CAD based parameterizations, this will be addressed in future versions.
+    
+    In this version of ONDE, only two kinds of parameterizations are supported: planar and cylindrical. (Future versions of ONDE might allow more general parameterizations, including ones that are non-uniform or stretch and distort space, like the various map projections used in geography.) The parameterization is selected via the REFERENCE_SPECIMEN field, which must reference an instance of either ONDE_PLANE or ONDE_CYLINDER. The REFERENCE_SPECIMEN does not need to match the geometry specified in ONDE_GEOMETRIC_SETUP:COMPONENT, but it should correspond to either a planar region or a cylindrical region of the physical component.
 
-    A generic description of the trajectory is given in the TRAJECTORY field. It
-    describes successive positions under the shape of frames, each giving a
-    position and an orientation.
-fields: {}
+    Since parameterizations are in the context of the specimen surface, extrinsic characteristics of the measurement like probe standoff distance are not relevant to the location in parameterization coordinates. 
+
+    The parameterization documents the surface location being measured, such as the intersection of the probe beam with the specimen surface. If parameterization coordinates are defined for the measurement, then as much information as possible should be stored in the relevant fields. However, information that is simply not available should be omitted. Example: Data is acquired on a 1-D time-based but spatially unregistered trajectory on a flat surface with an encoder. Use ONDE_TIME_TRAJECTORY with a planar REFERENCE_SPECIMEN but omit the COMPONENT_FRAME of the REFERENCE_SPECIMEN because the registration is unknown. There is no planned trajectory or U,V information. Encoder data is stored in U_ACTUAL, V_ACTUAL is all zeros.
+
+    For the planar REFERENCE_SPECIMEN, the corresponding COMPONENT_FRAME defines an (X,Y,Z) frame shifted and rotated from the global reference. Omitting the shifted and rotated Z (only the Z=0 plane is of interest), this defines a 2D frame. The U,V origin is given by the first two elements of UV_GRID_FRAME, and the third element  the angle alpha, represents clockwise rotation of the U,V basis vectors relative to the shifted and rotated (X,Y,Z) frame as documented in figure 4 of the ONDE overview. Note that you can interchange U and V by flipping the COMPONENT_FRAME 180 deg. around X or Y and then doing another 90 deg. rotation. 
+
+    For the cylindrical REFERENCE_SPECIMEN, the COMPONENT_FRAME specifies a 3D frame for the cylinder with its origin on the central axis and X increasing along the cylinder, per the figure on the ONDE_COMPONENT page. As with the planar case, an intermediate 2D frame is defined, with the first coordinate X corresponding to position along the cylinder and the second coordinate theta corresponding to angle, measured from the Y axis of the COMPONENT_FRAME positive towards  its  Z axis. The first two elements of UV_GRID_FRAME specify the X and theta coordinates origin of the U,V frame in terms of the intermediate 2D frame. Unlike the planar case, arbitrary rotations of the U,V relative to the intermediate 2D frame are not allowed. The third coordinate has only two possible values: 0 and 180. A value of 0 specifies that the U and V directions are exactly the same as the X and theta directions of the intermediate frame. A value of 180 specifies that the +V direction is opposite to the +theta direction (Note that this is NOT a 180 deg rotation; a 180 deg rotation would also flip the sense of U).  When REFERENCE_SPECIMEN is a cylinder, then CYLINDER_DEFINITION must also be specified to indicate whether the surface is a free inner surface, such as a bore, or a free outer surface such as the outside of a solid cylinder.
+    #### Adjacency and N_U<m>,N_V<m> indices
+    The N_U<m>,N_V<m> indices of the data array tabulate the two spatial scanning dimensions of the ONDE_DATASET:DATA array. They are separate and distinct from the U,V  parameterization coordinates,  except for the ONDE_ACQUISITION_GRID subclass,  which requires the parameterization and the indices to match.
+
+    Two-dimensional scanning is supported by ONDE to facilitate viewing data as a two-dimensional spatial image grid, as is common, for example with UT C-scans. However, because scanning is often back and forth (SCAN_TYPE RASTER) as opposed to unidirectional (SCAN_TYPE COMB), in RASTER mode, adjacent scans need to be reversed before their data will line up. Specifically, alternate passes down the N_V<m> index need to be reversed prior to interpretation as a data grid.
+
+    Once such reversal (if needed) has been accomplished, the physical locations corresponding to adjacent index values should generally be approximately adjacent, and the data is usually suitable for rendering as a color mapped image over the N_U<m> N_V<m> indices.
+
+    When the scanning process only meaningfully provides adjacency over a single dimension, such as with time-based trajectories, then only the N_U<m> index should be used and N_V<m>=1 essentially disabling the second dimension.
+
+    #### One-dimensional parameterization 
+    When only a single spatial dimension is measured, such as for a 1D scan, or for time-based trajectories with a single encoder, the parameterization can be set up as with the 2D case above, but with only the U coordinate being used. In such circumstances, only the N_U<m> index should be used, as discussed above.
+
+    #### Required information
+    All information is marked as optional in the ONDE_ACQUISITION_TRAJECTORY base class. ONDE_SPATIAL_TRAJECTORY demands either 3D spatial or 1D/2D parameterization coordinates. ONDE_ACQUISITION_GRID modifies that to make it mandatory to provide both 3D spatial coordinates and a 2D parameterization that aligns with the acquisition grid.
+
+    #### Limitations
+    This version of ONDE does not provide a way to describe 3D motion of the component (specimen). Motion of the component is very common in testing of cylindrical geometries, where the component would be rotated and the probe held fixed or scanned along the axis of the cylinder.
+
+    That said, this version of ONDE does provide a way to capture such cylindrical scanning, but only in parameterization coordinates, not 3D positions on the specimen. The recommended approach is to use ONDE_ACQUISITION_GRID with the specimen suitably defined in ONDE_GEOMETRIC_SETUP:COMPONENT and ONDE_ACQUISITION_TRAJECTORY:REFERENCE_SPECIMEN, but with WITH ONDE_COMPONENT:COMPONENT_FRAME left blank. Leaving the COMPONENT_FRAME blank documents the uncertain position of the specimen (because it moves during the test). The 3D spatial information stored in ONDE_ACQUISITION_GRID will only document motion of the probe. However, the 2D parameterization coordinates stored in the U_PLANNED/V_PLANNED and U_ACTUAL/V_ACTUAL fields can place the data where it belongs on the cylindrical specimen geometry.
+
+    #### Trajectory representation
+    The array describing the list of positions and
+    orientations is stored in the TRAJECTORY_PLANNED and TRAJECTORY_ACTUAL
+    fields. They are 3D arrays of size [N_U<m>, N_V<m>, 7], where N_U and N_V are
+    the number of positions along the U and V directions, respectively. The last
+    dimension of size 7 corresponds to the position (x, y, z) and the orientation
+    (quaternion q0, q1, q2, q3) of the acquisition frame at each position.
+  
+
+    #### Notes
+    N_V will be set to 1 for 1D trajectories (whether 1D spatial trajectories or time trajectories).
+    
+fields:
+  TRAJECTORY_PLANNED:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:TRAJECTORY_PLANNED
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: A 3D array detailing the intended positions and orientations of the acquisition frame across the trajectory. Each point is defined by 3D coordinates and a quaternion.
+    description: |-
+      List of positions and quaternions giving the positions and orientations of
+      the trajectory frame at the different positions. If the scan was performed with intentional positioning coordinates, those should be documented here.
+    dimensions: '[N_U<m>,N_V<m>,7]'
+  TRAJECTORY_ACTUAL:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:TRAJECTORY_ACTUAL
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: A 3D array detailing the actual positions and orientations of the acquisition frame across the trajectory. Each point is defined by 3D coordinates and a quaternion.
+    description: |-
+      List of positions and quaternions giving the positions and orientations of
+      the trajectory frame at the different positions. If the acquisition instrumentation is capable of recording measurement locations, those locations should be documented here. This field is required if TRAJECTORY_PLANNED is given, although it can be a reference to the same object as the planned trajectory in the circumstance where the acquisition equipment does not provide actual locations.
+    dimensions: '[N_U<m>,N_V<m>,7]'    
+  REFERENCE_SPECIMEN:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:REFERENCE_SPECIMEN
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STD_REF_OBJ<ONDE_COMPONENT>
+    short_description: The reference specimen associated with the acquisition grid.
+    description: When defining an acquisition grid, it is necessary to define a reference
+      specimen that is either a cylinder or a plane.
+    dimensions: '1'
+  REFERENCE_CONTEXT:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:REFERENCE_CONTEXT
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: Value must be "SPECIMEN"
+    description: This field has only one value in this version of ONDE, its default value "SPECIMEN". Future versions of ONDE may define other values in order to define parameterizations in a context other than the specimen surface.
+    dimensions: '1'
+  CYLINDER_DEFINITION:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:CYLINDER_DEFINITION
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: Specifies whether the free surface of the U,V parameterization is an inner surface such as a bore or inner wall of a pipe versus an outer surface such as on a solid rod or the outer wall of a pipe.
+    description: Defines whether the surface being parameterized is an inner surface or an outer surface. Required if REFERENCE_SPECIMEN is an AN ONDE_CYLINDER.
+    allowed_values: '"INNER"|"OUTER"'
+  UV_GRID_FRAME:
+    full_name: ONDE_ACQUISITION_GRID:UV_GRID_FRAME
+    required: false
+    storage: attribute
+    hdf5_type: H5T_FLOAT
+    short_description: The 2D coordinate frame defining the encoding directions on the surface.
+    description: 2D frame defining the U and V directions of the encoding
+      in the surface representation of the specimen (X,Y) for planar specimens, (X,THETA)
+      for cylindrical specimens. The frame is provided with three values, the first two being
+      the location of the origin of the frame in a  2d  surface representation derived from the component frame. For planar specimens, the third value is the angle of rotation of the frame with respect to the surface representation, angle is expressed in degrees, and is positive for clockwise rotations  as documented in figure 4 of the ONDE overview. For cylindrical specimens, the third value is either 0 or 180, with the former having no effect and the latter indicating negation of the theta axis. See the specification of ONDE_ACQUISITION_TRAJECTORY for more details.
+      Default value is (0,0,0) which corresponds to the surface representation of the component frame.
+    dimensions: '[3]'
+
+  U_PLANNED:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:U_PLANNED
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: The targeted positions along the first axis (U) of parameterization space.
+    description: The intended values of the U coordinate at the different scan positions. Broadcast along singleton axes so that if the second dimension is unit length, the U values apply across the V dimension. For  ONDE_ACQUISITION_GRID,  U_PLANNED must be the same for every V index (or broadcast over V), thereby, uniquely defining the U grid lines.
+    dimensions: '[N_U<m>,N_V<m>]'
+  V_PLANNED:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:V_PLANNED
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: The targeted positions along the second axis (V) of parameterization space.
+    description: The specified values of the second coder at the different positions. Broadcast along singleton axes so that if the first dimension is unit length, the V values apply across the U dimension. 
+      If missing while U_PLANNED is present, the planned V coordinate of all data points is assumed to be 0.0. 
+    dimensions: '[N_U<m>,N_V<m>]'
+
+  U_ACTUAL:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:U_ACTUAL
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: The actual measured position along the U axis of the parameterization.
+    description: Obtained encoder values on the u axis. As with the planned value, singleton dimensions imply broadcasting. This field is required if U_PLANNED is specified, but using the same data is acceptable if no better information is available.
+    dimensions: '[N_U<m>,N_V<m>]'
+  V_ACTUAL:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:V_ACTUAL
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: The actual measured position along the V axis of the paramerization.
+    description: Obtained encoder values on the v axis. If missing while U_ACTUAL is present, the actual V coordinate of all data points is assumed to be 0.0. As with the planned value, singleton dimensions imply broadcasting. This field is required if V_PLANNED is specified, but using the same data is acceptable if no better information is available.
+    dimensions: '[N_U<m>,N_V<m>]'
+
+  PROBE_DIRECTION:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:PROBE_DIRECTION
+    required: false
+    storage: dataset
+    hdf5_type: H5T_FLOAT
+    short_description: The orientation of the probe within the (U,V,W) parameterization coordinate system.
+    description: |-
+      Treating W as the cross product of U and V, direction of the probe in the (U, V, W) coordinate system, represented as a quaternion. This applies to the receive probe only, as the parameterization is only defined in the context of receive. The probe coordinate frame defines the incident wave as coming in the -Z direction relative to the probe. This quaternion rotates those coordinates into (U,V,W).
+    dimensions: '[4]'
+
+  SCAN_TYPE:
+    full_name: ONDE_ACQUISITION_TRAJECTORY:SCAN_TYPE
+    required: false
+    storage: attribute
+    hdf5_type: H5T_STRING
+    short_description: Indicates the scanning pattern used for the acquisition grid.
+    description: |-
+      Defines whether the data is ordered in the same direction for each scan
+      (COMB) or is inversed every second scan (RASTER). Only significant when N_V<m> is greater than one. Default value is COMB. RASTER indicates that the N_V<m> index should be reversed every time the N_U<m> is incremented in order to place the data on a grid.
+    dimensions: '1'
+    allowed_values: '"COMB"|"RASTER"'
+
