@@ -2,10 +2,12 @@ onde_class: ONDE_TIME_TRAJECTORY
 inherits:
 - ONDE_ACQUISITION_TRAJECTORY
 description: |-
-    #### Time encoding
-
-    For acquisition having no spatial encoding, the format allows to describe time encoding. This is achieved by setting the
-    TRAJECTORY_TYPE field. In the case of time encoding, the ACQUISITION_RATE must be specified.
+    ### Time-based trajectories
+    ONDE_TIME_TRAJECTORY
+    is appropriate for acquisitions where the decision to record data is based primarily on time. For example, a manual scan with triggering at a preselected repetition rate where every acquired waveform (or every n'th waveform) is stored. It is also appropriate for automated scanning where the data recording is based on time, such as a robotic path acquisition where triggering is time-driven and all waveforms are recorded.
+    As with spatial trajectories, time trajectories can record positions in both U,V (parameterization) coordinates and X,Y,Z (spatial) coordinates, but in this case storing spatial positions is optional.
+    A time trajectory can use at most one spatial index (N_U<m>). The second spatial index (N_V<m>) should be length 1 and unused. A time trajectory can store  3D spatial positioning and/or 1D or 2D parameterization coordinates if positioning data is available.
+    The ACQUISITION_RATE specifies the nominal time between acquisitions. See ONDE_ACQUISITION_TRAJECTORY base class for information on storing any spatial positions.
 fields:
   ACQUISITION_RATE:
     full_name: ONDE_TIME_TRAJECTORY:ACQUISITION_RATE
@@ -13,5 +15,5 @@ fields:
     storage: attribute
     hdf5_type: H5T_FLOAT
     short_description: "Defines the acquisition rate for time encoded trajectories."
-    description: For time encoded trajectories, defines the acquisition rate
+    description: For time encoded trajectories, defines the acquisition rate in Hz.
     dimensions: '1'

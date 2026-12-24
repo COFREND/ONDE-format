@@ -126,8 +126,8 @@ fields:
     hdf5_type: H5T_FLOAT
     short_description: Transformation defining the component's frame relative to the global reference.
     description: |-
-      Definition of the specimen frame in the reference frame. If not provided,
-      default value is identity with the reference frame.
+      Definition of the specimen frame in the reference frame. If not provided, the orientation of the specimen is interpreted as undefined. Unspecified position and orientation of the specimen may indicate the specimen has not been registered to the acquisition equipment.  Future versions of the specification might provide a way to accommodate specimens that move or rotate during the acquisition process, which would require a new field that would take the place of COMPONENT_FRAME in situations where the specimen might move.
+      An identity with the global reference frame can be specified with the following sequence: 0,0,0,1,0,0,0.
     dimensions: '[7]'
   COMMENT:
     full_name: ONDE_COMPONENT:COMMENT
