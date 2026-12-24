@@ -1,0 +1,2885 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../onde/index.html">
+      
+      
+        <link rel="next" href="onde_spatial_trajectory/index.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>ONDE_ACQUISITION_TRAJECTORY - ONDE Format Specification</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#onde_acquisition_trajectory" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="ONDE Format Specification" class="md-header__button md-logo" aria-label="ONDE Format Specification" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ONDE Format Specification
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ONDE_ACQUISITION_TRAJECTORY
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="ONDE Format Specification" class="md-nav__button md-logo" aria-label="ONDE Format Specification" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ONDE Format Specification
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../implementations/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Implementations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementations/onde_ut.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_ACQUISITION_TRAJECTORY
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_ACQUISITION_TRAJECTORY
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="onde_spatial_trajectory/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_SPATIAL_TRAJECTORY
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_SPATIAL_TRAJECTORY
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onde_spatial_trajectory/onde_acquisition_grid/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_ACQUISITION_GRID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onde_time_trajectory/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_TIME_TRAJECTORY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_binaryfile/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_BINARYFILE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_BINARYFILE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_binaryfile/onde_binaryfile_embedded/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_BINARYFILE_EMBEDDED
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_component/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_COMPONENT
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_COMPONENT
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_component/onde_2dcad/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_2DCAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_component/onde_3dcad/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_3DCAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_component/onde_cylinder/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_CYLINDER
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_component/onde_plane/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PLANE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_component/onde_weld/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_WELD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_computation/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_COMPUTATION
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_COMPUTATION
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_computation/onde_ut_extraction/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_EXTRACTION
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_dataset/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DATASET
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_DATASET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_dataset/onde_dataset_ut/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DATASET_UT
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_DATASET_UT
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_dataset/onde_dataset_ut/onde_dataset_ut_ascan/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DATASET_UT_ASCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_dataset/onde_dataset_ut/onde_dataset_ut_cscan/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DATASET_UT_CSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_dataset/onde_dataset_ut/onde_dataset_ut_tscan/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DATASET_UT_TSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_dimension/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DIMENSION
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_geometric_setup/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_GEOMETRIC_SETUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_material_ut/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_MATERIAL_UT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_phased_array_setup/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_SETUP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_PHASED_ARRAY_SETUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_angle/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_ANGLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_compound/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_COMPOUND
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_escan/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_ESCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_fmc/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_FMC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_pwi/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_PWI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_phased_array_setup/onde_phased_array_sscan/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PHASED_ARRAY_SSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_probe/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_PROBE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_PROBE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_probe/onde_ut_probe/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_PROBE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14_2" id="__nav_14_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_UT_PROBE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_probe/onde_ut_probe/onde_linear_ut_probe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_LINEAR_UT_PROBE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_probe/onde_ut_probe/onde_matrix_ut_probe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_MATRIX_UT_PROBE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_probe/onde_ut_probe/onde_mono_ut_probe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_MONO_UT_PROBE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_setup/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_SETUP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_15" id="__nav_15_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_SETUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_setup/onde_setup_ut/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_SETUP_UT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ultrasonic_setup/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_ULTRASONIC_SETUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_ut_coupling/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_COUPLING
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_17" id="__nav_17_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_UT_COUPLING
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_coupling/onde_direct/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DIRECT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_coupling/onde_immersion/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_IMMERSION
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../onde_ut_coupling/onde_wedge/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_WEDGE
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_17_4" id="__nav_17_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_17_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ONDE_WEDGE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_coupling/onde_wedge/onde_dual_wedge/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_DUAL_WEDGE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_coupling/onde_wedge/onde_single_wedge/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_SINGLE_WEDGE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_elements/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_ELEMENTS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_gate/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_GATE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_reconstruction_setup/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_RECONSTRUCTION_SETUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onde_ut_tx_rx_config/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONDE_UT_TX_RX_CONFIG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#acquisition-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acquisition trajectory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acquisition trajectory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frame-used-for-trajectory-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frame used for trajectory definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameterization-uv-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameterization (U,V) coordinates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjacency-and-n_un_v-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjacency and N_U,N_V indices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-dimensional-parameterization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-dimensional parameterization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trajectory-representation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trajectory representation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="onde_acquisition_trajectory">ONDE_ACQUISITION_TRAJECTORY</h1>
+<pre class="mermaid"><code>classDiagram
+  ONDE_ACQUISITION_TRAJECTORY &lt;|-- ONDE_SPATIAL_TRAJECTORY
+  ONDE_ACQUISITION_TRAJECTORY &lt;|-- ONDE_TIME_TRAJECTORY
+  ONDE_ACQUISITION_TRAJECTORY o-- ONDE_COMPONENT : REFERENCE_SPECIMEN
+  ONDE_GEOMETRIC_SETUP o-- ONDE_ACQUISITION_TRAJECTORY : ACQUISITION_TRAJECTORY
+  click ONDE_ACQUISITION_TRAJECTORY href "../onde_acquisition_trajectory/index.html"
+  click ONDE_COMPONENT href "../onde_component/index.html"
+  click ONDE_GEOMETRIC_SETUP href "../onde_geometric_setup/index.html"
+  click ONDE_SPATIAL_TRAJECTORY href "../onde_acquisition_trajectory/onde_spatial_trajectory/index.html"
+  click ONDE_TIME_TRAJECTORY href "../onde_acquisition_trajectory/onde_time_trajectory/index.html"
+  style ONDE_ACQUISITION_TRAJECTORY stroke:#3f51b5,stroke-width:3px</code></pre>
+<h3 id="acquisition-trajectory">Acquisition trajectory</h3>
+<p>The ONDE_ACQUISITION_TRAJECTORY represents within
+an acquisition process the motion of a trajectory frame, positioning at least one ONDE_PROBE via its ONDE_GEOMETRIC_SETUP:PROBE_COORDINATE_FRAME. ONDE_ACQUISITION_TRAJECTORY should not be
+instantiated directly, but instead select one of the two subclasses:
+ONDE_SPATIAL_TRAJECTORY or ONDE_TIME_TRAJECTORY. The selection is determined
+by how it is decided to store an A-scan or other data entry. If the storage
+decision is based on reaching a particular location, then use
+ONDE_SPATIAL_TRAJECTORY. If instead, the storage decision is based on time
+(presumably with some kind of anticipated motion) then use
+ONDE_TIME_TRAJECTORY. Multiple different acquisition trajectories within a single acquisition process are allowed, for example to accommodate through transition mode ultrasound with two separate robots, however they should all share the same subclass. In such circumstances the (U,V) information should be stored with the ONDE_ACQUISITION_TRAJECTORY corresponding to the receiving sensor that provided the measured data.</p>
+<p>The acquisition trajectory can capture positions in two different contexts: Three-dimensional physical (X,Y,Z) space, and a two-dimensional (U,V) parameterization. For one-dimensional scans, The (U,V) parameterization can be reduced to one dimension by holding V to the constant value of zero.</p>
+<p>The TRAJECTORY_PLANNED and TRAJECTORY_ACTUAL fields specify the position and orientation of the trajectory frame relative to the global reference frame of the acquisition process. They are both optional in the base class and in general should be provided if the relevant information is available. If  TRAJECTORY_PLANNED is assigned, then TRAJECTORY_ACTUAL must also be given, although it may just be a reference to the same information, if the measurement hardware did not report an actual trajectory.</p>
+<h4 id="frame-used-for-trajectory-definition">Frame used for trajectory definition</h4>
+<p>The trajectory is given in the global reference frame. Coordinates of a probe can then be found from the trajectory coordinates via  the corresponding entry in ONDE_GEOMETRIC_SETUP:PROBE_COORDINATE_FRAME.</p>
+<h4 id="parameterization-uv-coordinates">Parameterization (U,V) coordinates</h4>
+<p>A surface parameterization identifies locations on an object as a function of two variables: U and V. The parameterization is optional, except in the ACQUISITION_GRID subclass where it is used to define the grid.  At this stage, the specification does not cover the possibility to describe CAD based parameterizations, this will be addressed in future versions.</p>
+<p>In this version of ONDE, only two kinds of parameterizations are supported: planar and cylindrical. (Future versions of ONDE might allow more general parameterizations, including ones that are non-uniform or stretch and distort space, like the various map projections used in geography.) The parameterization is selected via the REFERENCE_SPECIMEN field, which must reference an instance of either ONDE_PLANE or ONDE_CYLINDER. The REFERENCE_SPECIMEN does not need to match the geometry specified in ONDE_GEOMETRIC_SETUP:COMPONENT, but it should correspond to either a planar region or a cylindrical region of the physical component.</p>
+<p>Since parameterizations are in the context of the specimen surface, extrinsic characteristics of the measurement like probe standoff distance are not relevant to the location in parameterization coordinates. </p>
+<p>The parameterization documents the surface location being measured, such as the intersection of the probe beam with the specimen surface. If parameterization coordinates are defined for the measurement, then as much information as possible should be stored in the relevant fields. However, information that is simply not available should be omitted. Example: Data is acquired on a 1-D time-based but spatially unregistered trajectory on a flat surface with an encoder. Use ONDE_TIME_TRAJECTORY with a planar REFERENCE_SPECIMEN but omit the COMPONENT_FRAME of the REFERENCE_SPECIMEN because the registration is unknown. There is no planned trajectory or U,V information. Encoder data is stored in U_ACTUAL, V_ACTUAL is all zeros.</p>
+<p>For the planar REFERENCE_SPECIMEN, the corresponding COMPONENT_FRAME defines an (X,Y,Z) frame shifted and rotated from the global reference. Omitting the shifted and rotated Z (only the Z=0 plane is of interest), this defines a 2D frame. The U,V origin is given by the first two elements of UV_GRID_FRAME, and the third element  the angle alpha, represents clockwise rotation of the U,V basis vectors relative to the shifted and rotated (X,Y,Z) frame as documented in figure 4 of the ONDE overview. Note that you can interchange U and V by flipping the COMPONENT_FRAME 180 deg. around X or Y and then doing another 90 deg. rotation. </p>
+<p>For the cylindrical REFERENCE_SPECIMEN, the COMPONENT_FRAME specifies a 3D frame for the cylinder with its origin on the central axis and X increasing along the cylinder, per the figure on the ONDE_COMPONENT page. As with the planar case, an intermediate 2D frame is defined, with the first coordinate X corresponding to position along the cylinder and the second coordinate theta corresponding to angle, measured from the Y axis of the COMPONENT_FRAME positive towards  its  Z axis. The first two elements of UV_GRID_FRAME specify the X and theta coordinates origin of the U,V frame in terms of the intermediate 2D frame. Unlike the planar case, arbitrary rotations of the U,V relative to the intermediate 2D frame are not allowed. The third coordinate has only two possible values: 0 and 180. A value of 0 specifies that the U and V directions are exactly the same as the X and theta directions of the intermediate frame. A value of 180 specifies that the +V direction is opposite to the +theta direction (Note that this is NOT a 180 deg rotation; a 180 deg rotation would also flip the sense of U).  When REFERENCE_SPECIMEN is a cylinder, then CYLINDER_DEFINITION must also be specified to indicate whether the surface is a free inner surface, such as a bore, or a free outer surface such as the outside of a solid cylinder.</p>
+<h4 id="adjacency-and-n_un_v-indices">Adjacency and N_U<m>,N_V<m> indices</h4>
+<p>The N_U<m>,N_V<m> indices of the data array tabulate the two spatial scanning dimensions of the ONDE_DATASET:DATA array. They are separate and distinct from the U,V  parameterization coordinates,  except for the ONDE_ACQUISITION_GRID subclass,  which requires the parameterization and the indices to match.</p>
+<p>Two-dimensional scanning is supported by ONDE to facilitate viewing data as a two-dimensional spatial image grid, as is common, for example with UT C-scans. However, because scanning is often back and forth (SCAN_TYPE RASTER) as opposed to unidirectional (SCAN_TYPE COMB), in RASTER mode, adjacent scans need to be reversed before their data will line up. Specifically, alternate passes down the N_V<m> index need to be reversed prior to interpretation as a data grid.</p>
+<p>Once such reversal (if needed) has been accomplished, the physical locations corresponding to adjacent index values should generally be approximately adjacent, and the data is usually suitable for rendering as a color mapped image over the N_U<m> N_V<m> indices.</p>
+<p>When the scanning process only meaningfully provides adjacency over a single dimension, such as with time-based trajectories, then only the N_U<m> index should be used and N_V<m>=1 essentially disabling the second dimension.</p>
+<h4 id="one-dimensional-parameterization">One-dimensional parameterization</h4>
+<p>When only a single spatial dimension is measured, such as for a 1D scan, or for time-based trajectories with a single encoder, the parameterization can be set up as with the 2D case above, but with only the U coordinate being used. In such circumstances, only the N_U<m> index should be used, as discussed above.</p>
+<h4 id="required-information">Required information</h4>
+<p>All information is marked as optional in the ONDE_ACQUISITION_TRAJECTORY base class. ONDE_SPATIAL_TRAJECTORY demands either 3D spatial or 1D/2D parameterization coordinates. ONDE_ACQUISITION_GRID modifies that to make it mandatory to provide both 3D spatial coordinates and a 2D parameterization that aligns with the acquisition grid.</p>
+<h4 id="limitations">Limitations</h4>
+<p>This version of ONDE does not provide a way to describe 3D motion of the component (specimen). Motion of the component is very common in testing of cylindrical geometries, where the component would be rotated and the probe held fixed or scanned along the axis of the cylinder.</p>
+<p>That said, this version of ONDE does provide a way to capture such cylindrical scanning, but only in parameterization coordinates, not 3D positions on the specimen. The recommended approach is to use ONDE_ACQUISITION_GRID with the specimen suitably defined in ONDE_GEOMETRIC_SETUP:COMPONENT and ONDE_ACQUISITION_TRAJECTORY:REFERENCE_SPECIMEN, but with WITH ONDE_COMPONENT:COMPONENT_FRAME left blank. Leaving the COMPONENT_FRAME blank documents the uncertain position of the specimen (because it moves during the test). The 3D spatial information stored in ONDE_ACQUISITION_GRID will only document motion of the probe. However, the 2D parameterization coordinates stored in the U_PLANNED/V_PLANNED and U_ACTUAL/V_ACTUAL fields can place the data where it belongs on the cylindrical specimen geometry.</p>
+<h4 id="trajectory-representation">Trajectory representation</h4>
+<p>The array describing the list of positions and
+orientations is stored in the TRAJECTORY_PLANNED and TRAJECTORY_ACTUAL
+fields. They are 3D arrays of size [N_U<m>, N_V<m>, 7], where N_U and N_V are
+the number of positions along the U and V directions, respectively. The last
+dimension of size 7 corresponds to the position (x, y, z) and the orientation
+(quaternion q0, q1, q2, q3) of the acquisition frame at each position.</p>
+<h4 id="notes">Notes</h4>
+<p>N_V will be set to 1 for 1D trajectories (whether 1D spatial trajectories or time trajectories).</p>
+<h2 id="fields">Fields</h2>
+<div class="field-list">
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-cylinder_definition"><code>CYLINDER_DEFINITION</code></strong>
+  <span class="field-type" markdown="span">H5T_STRING</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">Specifies whether the free surface of the U,V parameterization is an inner surface such as a bore or inner wall of a pipe versus an outer surface such as on a solid rod or the outer wall of a pipe.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+
+    <tr><td>Allowed:</td><td><code>&#34;INNER&#34;|&#34;OUTER&#34;</code></td></tr>
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>Defines whether the surface being parameterized is an inner surface or an outer surface. Required if REFERENCE_SPECIMEN is an AN ONDE_CYLINDER.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-probe_direction"><code>PROBE_DIRECTION</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The orientation of the probe within the (U,V,W) parameterization coordinate system.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[4]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>Treating W as the cross product of U and V, direction of the probe in the (U, V, W) coordinate system, represented as a quaternion. This applies to the receive probe only, as the parameterization is only defined in the context of receive. The probe coordinate frame defines the incident wave as coming in the -Z direction relative to the probe. This quaternion rotates those coordinates into (U,V,W).</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-reference_context"><code>REFERENCE_CONTEXT</code></strong>
+  <span class="field-type" markdown="span">H5T_STRING</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">Value must be "SPECIMEN"</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>1</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>This field has only one value in this version of ONDE, its default value "SPECIMEN". Future versions of ONDE may define other values in order to define parameterizations in a context other than the specimen surface.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-reference_specimen"><code>REFERENCE_SPECIMEN</code></strong>
+  <span class="field-type" markdown="span">H5T_STD_REF_OBJ&lt;<a href="../onde_component/index.html">ONDE_COMPONENT</a>&gt;</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The reference specimen associated with the acquisition grid.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>1</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>When defining an acquisition grid, it is necessary to define a reference specimen that is either a cylinder or a plane.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-scan_type"><code>SCAN_TYPE</code></strong>
+  <span class="field-type" markdown="span">H5T_STRING</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">Indicates the scanning pattern used for the acquisition grid.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>1</code></td></tr>
+    <tr><td>Allowed:</td><td><code>&#34;COMB&#34;|&#34;RASTER&#34;</code></td></tr>
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>Defines whether the data is ordered in the same direction for each scan
+(COMB) or is inversed every second scan (RASTER). Only significant when N_V<m> is greater than one. Default value is COMB. RASTER indicates that the N_V<m> index should be reversed every time the N_U<m> is incremented in order to place the data on a grid.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-trajectory_actual"><code>TRAJECTORY_ACTUAL</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">A 3D array detailing the actual positions and orientations of the acquisition frame across the trajectory. Each point is defined by 3D coordinates and a quaternion.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;,7]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>List of positions and quaternions giving the positions and orientations of
+the trajectory frame at the different positions. If the acquisition instrumentation is capable of recording measurement locations, those locations should be documented here. This field is required if TRAJECTORY_PLANNED is given, although it can be a reference to the same object as the planned trajectory in the circumstance where the acquisition equipment does not provide actual locations.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-trajectory_planned"><code>TRAJECTORY_PLANNED</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">A 3D array detailing the intended positions and orientations of the acquisition frame across the trajectory. Each point is defined by 3D coordinates and a quaternion.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;,7]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>List of positions and quaternions giving the positions and orientations of
+the trajectory frame at the different positions. If the scan was performed with intentional positioning coordinates, those should be documented here.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-type"><code>TYPE</code></strong>
+  <span class="field-type" markdown="span">H5T_STRING</span>
+  <span class="req-badge req-yes">Required</span>
+
+</div>
+
+<div class="field-summary-desc">Specifies the ONDE class and its inheritance hierarchy.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>1</code></td></tr>
+    <tr><td>Allowed:</td><td><code>[&#34;ONDE_ACQUISITION_TRAJECTORY&#34;]</code></td></tr>
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>The <code>ONDE:TYPE</code> attribute dictates the semantic meaning of the HDF5 group. It contains a 1D array of strings that traces the class inheritance from the root class down to this specific class.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-uv_grid_frame"><code>UV_GRID_FRAME</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The 2D coordinate frame defining the encoding directions on the surface.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">attribute</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[3]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>2D frame defining the U and V directions of the encoding in the surface representation of the specimen (X,Y) for planar specimens, (X,THETA) for cylindrical specimens. The frame is provided with three values, the first two being the location of the origin of the frame in a  2d  surface representation derived from the component frame. For planar specimens, the third value is the angle of rotation of the frame with respect to the surface representation, angle is expressed in degrees, and is positive for clockwise rotations  as documented in figure 4 of the ONDE overview. For cylindrical specimens, the third value is either 0 or 180, with the former having no effect and the latter indicating negation of the theta axis. See the specification of ONDE_ACQUISITION_TRAJECTORY for more details. Default value is (0,0,0) which corresponds to the surface representation of the component frame.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-u_actual"><code>U_ACTUAL</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The actual measured position along the U axis of the parameterization.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>Obtained encoder values on the u axis. As with the planned value, singleton dimensions imply broadcasting. This field is required if U_PLANNED is specified, but using the same data is acceptable if no better information is available.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-u_planned"><code>U_PLANNED</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The targeted positions along the first axis (U) of parameterization space.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>The intended values of the U coordinate at the different scan positions. Broadcast along singleton axes so that if the second dimension is unit length, the U values apply across the V dimension. For  ONDE_ACQUISITION_GRID,  U_PLANNED must be the same for every V index (or broadcast over V), thereby, uniquely defining the U grid lines.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-v_actual"><code>V_ACTUAL</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The actual measured position along the V axis of the paramerization.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>Obtained encoder values on the v axis. If missing while U_ACTUAL is present, the actual V coordinate of all data points is assumed to be 0.0. As with the planned value, singleton dimensions imply broadcasting. This field is required if V_PLANNED is specified, but using the same data is acceptable if no better information is available.</p>
+</div>
+</details>
+<details class="field-details">
+<summary>
+<div class="field-summary-header">
+  <strong class="field-name" id="onde_acquisition_trajectory-v_planned"><code>V_PLANNED</code></strong>
+  <span class="field-type" markdown="span">H5T_FLOAT</span>
+  <span class="req-badge req-no">Optional</span>
+
+</div>
+
+<div class="field-summary-desc">The targeted positions along the second axis (V) of parameterization space.</div>
+
+<table class="field-meta-table">
+<tbody>
+    <tr><td>Storage:</td><td><span markdown="span">dataset</span></td></tr>
+    <tr><td>Dimensions:</td><td><code>[N_U&lt;m&gt;,N_V&lt;m&gt;]</code></td></tr>
+
+
+
+  </tbody>
+</table>
+</summary>
+<div class="field-content">
+<p>The specified values of the second coder at the different positions. Broadcast along singleton axes so that if the first dimension is unit length, the V values apply across the U dimension. If missing while U_PLANNED is present, the planned V coordinate of all data points is assumed to be 0.0.</p>
+</div>
+</details>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
